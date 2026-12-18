@@ -20,4 +20,6 @@ Then open `http://127.0.0.1:8000`.
 Deploy the repository root to Cloudflare Pages with no build command.
 
 ## Technology
-Python provides the local preview server. The real-time scene runs in the browser using JavaScript, Three.js, and custom GLSL shaders. This is intentional: iOS and Android browsers render WebGL directly, while Python is not a native browser graphics runtime.
+The current deployed scene is a static HTML page using **Canvas 2D and vanilla JavaScript** for its particle animation. It has no npm build step and Cloudflare Pages serves the repository root directly. Three.js, GLSL shaders, GSAP, and Lottie are available as future toolkit options, but are not yet runtime dependencies in this build.
+
+Python provides the optional local preview server. iOS Safari and Android browsers render the scene natively in the browser.
