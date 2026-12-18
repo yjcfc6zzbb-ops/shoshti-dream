@@ -32,20 +32,79 @@ button:active{transform:scale(.97)}
 @media(min-height:800px){#stage{height:min(62svh,590px)}#code{height:112px}}
 @media(max-width:390px){main{padding-left:10px;padding-right:10px}#stage{min-height:300px;height:53svh}#code{height:88px;font-size:8px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+/* Luxury cinematic scroll experience */
+html{scroll-behavior:auto}
+body{background:#050409;overscroll-behavior-y:none}
+#story{width:100%;max-width:none;padding:0;display:block;position:relative}
+.scroll-progress{position:fixed;z-index:20;top:0;left:0;right:0;height:2px;background:rgba(255,255,255,.08)}
+.scroll-progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,#8d4b63,#f1c6b8);box-shadow:0 0 12px #d98ca4}
+.cinema{height:100svh;min-height:620px;position:sticky;top:0;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#24101b,#09070e 60%,#030307);isolation:isolate}
+#stage{position:absolute;inset:0;width:100%;height:100%;min-height:0;border:0;border-radius:0;background:transparent;box-shadow:none;z-index:-1}
+#art{width:100%;height:100%;display:block}
+.vignette{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(3,3,8,.68),transparent 25%,transparent 55%,rgba(3,3,8,.82)),radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.5) 100%)}
+.topline{position:absolute;z-index:3;top:calc(22px + env(safe-area-inset-top));left:6vw;right:6vw;display:flex;justify-content:space-between;font:9px ui-monospace,monospace;letter-spacing:.22em;color:#d9b8c1}
+.hero-copy{position:absolute;z-index:3;top:12%;left:0;right:0;text-align:center;pointer-events:none}
+.eyebrow,.chapter-no{font:9px ui-monospace,monospace;letter-spacing:.24em;color:#d39baa}
+.hero-copy h1{font:400 clamp(36px,7vw,76px)/1.25 Amiri,serif;margin:10px 0;color:#fff2ed;text-shadow:0 8px 35px #000}
+.hero-copy h1 em,.chapter-inner h2 em{font-style:normal;color:#e8b6c2}
+.hint{font-size:11px;color:#d3b8c0;letter-spacing:.04em}
+.hud{position:absolute;z-index:4;left:clamp(16px,6vw,72px);right:clamp(16px,6vw,72px);bottom:calc(32px + env(safe-area-inset-bottom));max-width:470px;margin:auto}
+.hud-label{display:flex;justify-content:space-between;font:9px ui-monospace,monospace;letter-spacing:.18em;color:#d7b8c2;margin-bottom:8px}
+.hud-track{height:1px;background:#ffffff26;margin-bottom:13px}.hud-track i{display:block;height:100%;width:0;background:#edb5c2;box-shadow:0 0 12px #edb5c2}
+.terminal{width:100%;border:1px solid rgba(255,190,205,.14);border-radius:12px;overflow:hidden;background:rgba(5,5,10,.56);backdrop-filter:blur(14px);direction:ltr}
+.terminal-head{height:28px;padding:0 11px;display:flex;align-items:center;gap:6px;border-bottom:1px solid rgba(255,255,255,.07);font:8px ui-monospace,monospace;letter-spacing:.12em;color:#b99ba8}
+#code{height:62px;overflow:hidden;padding:6px 11px;font:8px/1.7 ui-monospace,monospace;color:#897985}
+.code-line{white-space:nowrap;opacity:.22;transition:opacity .25s,color .25s}.code-line.active{opacity:1;color:#ffd1d8;text-shadow:0 0 12px rgba(255,130,160,.24)}
+.code-line b{display:inline-block;width:22px;color:#695766;font-weight:400}
+.controls{display:flex;justify-content:center;gap:9px;margin-top:9px}
+button{border:1px solid rgba(244,190,195,.35);background:rgba(255,255,255,.045);backdrop-filter:blur(10px);color:#ffe4df;border-radius:99px;padding:8px 15px;font:600 10px Cairo,sans-serif}
+button:active{transform:scale(.97)}
+.scroll-cue{position:absolute;z-index:4;bottom:calc(23px + env(safe-area-inset-bottom));right:6vw;display:flex;align-items:center;gap:9px;writing-mode:vertical-rl;font:8px ui-monospace,monospace;letter-spacing:.2em;color:#c9a6b1;opacity:.7}
+.scroll-cue b{height:38px;width:1px;background:linear-gradient(#e4a9b9,transparent)}
+.chapters{position:relative;z-index:5;margin-top:-100svh;pointer-events:none}
+.chapter{height:100svh;min-height:620px;display:flex;align-items:center;padding:8vw;position:relative}
+.chapter:nth-child(odd){justify-content:flex-start}.chapter:nth-child(even){justify-content:flex-end;text-align:right}
+.chapter-inner{width:min(390px,80vw);padding:25px 26px;border:1px solid rgba(245,200,210,.13);border-radius:18px;background:linear-gradient(135deg,rgba(12,8,16,.72),rgba(12,8,16,.28));backdrop-filter:blur(12px);box-shadow:0 20px 70px #0005;opacity:0;transform:translateY(35px);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.chapter.is-active .chapter-inner{opacity:1;transform:translateY(0)}
+.chapter-inner h2{font:400 clamp(30px,5vw,48px)/1.35 Amiri,serif;color:#fff1ed;margin:14px 0}
+.chapter-inner p{font-size:12px;line-height:2;color:#d6c1c7;margin:0;max-width:32em}
+.final-mark{display:block;margin-top:28px;font:20px Georgia,serif;letter-spacing:.3em;color:#e6b3c0}
+@media(max-width:600px){
+ .cinema{min-height:560px}.topline{font-size:7px;letter-spacing:.14em;top:calc(17px + env(safe-area-inset-top))}
+ .hero-copy{top:13%}.hero-copy h1{font-size:clamp(34px,10vw,48px)}
+ .hud{left:14px;right:14px;bottom:calc(25px + env(safe-area-inset-bottom));max-width:390px}
+ .scroll-cue{display:none}.chapter{min-height:560px;padding:7vw 5vw}
+ .chapter-inner{width:min(330px,88vw);padding:20px}
+ .chapter-inner h2{font-size:34px}.chapter-inner p{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.chapter-inner{transition:none}}
+
 </style>
 </head>
 <body>
-<main>
-<div class="brand">A LITTLE UNIVERSE · MADE FOR SHOSHTI</div>
-<h1>باقة ورد بتتكوّن من أجلك يا شوشتي</h1>
-<p class="sub">كل نقطة بتلاقي مكانها… لحتى تصير وردة</p>
-<section id="stage"><canvas id="art" aria-label="أنيميشن باقة ورد تتكون من آلاف الجزيئات"></canvas></section>
-<section class="terminal">
- <div class="terminal-head"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>BOUQUET.JS — PARTICLE FORMATION</span><span>LIVE</span></div>
- <div id="code"></div>
-</section>
-<div class="signature">halilcolak.dev · PARTICLE ART</div>
-<div class="controls"><button id="replay">↻ أعيدي تكوين الباقة</button><button id="pause">إيقاف الحركة</button></div>
+<div class="scroll-progress"><i id="progress"></i></div>
+<main id="story">
+  <div class="cinema">
+    <div class="vignette"></div>
+    <div class="topline"><span>SHOSHTI DREAM</span><span>AN EXPERIENCE MADE FOR YOU</span></div>
+    <div class="hero-copy"><p class="eyebrow">A WORLD THAT UNFOLDS WITH YOU</p><h1>كل حكاية حلوة<br><em>إلها بداية</em></h1><p class="hint">اسحبي بهدوء واكتشفي الحكاية</p></div>
+    <section id="stage"><canvas id="art" aria-label="باقة ورد سينمائية تتكون من جزيئات مضيئة"></canvas></section>
+    <div class="hud">
+      <div class="hud-label"><span>SCENE 01 / BLOOM</span><span id="scene-percent">00%</span></div>
+      <div class="hud-track"><i id="hud-progress"></i></div>
+      <div class="terminal"><div class="terminal-head"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>THE ART OF BLOOM</span><span>LIVE</span></div><div id="code"></div></div>
+      <div class="controls"><button id="replay">↺ العودة للبداية</button><button id="pause">إيقاف الحركة</button></div>
+    </div>
+    <div class="scroll-cue"><span>SCROLL TO EXPLORE</span><b></b></div>
+  </div>
+  <div class="chapters">
+    <section class="chapter chapter-one"><div class="chapter-inner"><span class="chapter-no">01 — THE FIRST LIGHT</span><h2>من نقطة ضوء<br>تبدأ الحكاية</h2><p>كل تفصيلة صغيرة بتلاقي مكانها، وكل لحظة بتقربنا من مشهد أجمل.</p></div></section>
+    <section class="chapter chapter-two"><div class="chapter-inner"><span class="chapter-no">02 — IN FULL BLOOM</span><h2>ولما يزهر<br>الجمال</h2><p>بتتفتح الوردة على مهل، كأن الوقت قرر يبطّئ عشان يترك للجمال فرصته.</p></div></section>
+    <section class="chapter chapter-three"><div class="chapter-inner"><span class="chapter-no">03 — LITTLE WONDERS</span><h2>حتى التفاصيل<br>إلها سحرها</h2><p>ضوء عابر، جناح فراشة، وشيء جميل ما بينوصف بالكلام.</p></div></section>
+    <section class="chapter chapter-four"><div class="chapter-inner"><span class="chapter-no">04 — A MOMENT TO KEEP</span><h2>مشهد صغير<br>يستاهل ينحفظ</h2><p>خذي وقتك… الحكاية لسه بتكشف عن أجمل ما فيها.</p></div></section>
+    <section class="chapter chapter-five"><div class="chapter-inner"><span class="chapter-no">05 — JUST FOR YOU</span><h2>إلى شوشتي<br><em>بكل الحب</em></h2><p>هذا العالم إله صاحبة واحدة… انتي.</p><span class="final-mark">S · ♡ · S</span></div></section>
+  </div>
 </main>
 <script>
 (()=>{'use strict';
@@ -62,7 +121,7 @@ const lines=[
 "butterfly.pixelate({ color: '#65c9ff' });",
 "render({ light: 'soft', depth: true });"
 ];
-let W=0,H=0,D=1,particles=[],butterfly=[],start=performance.now(),paused=false,pausedAt=0,raf=0,last=0,lastFrame=0,line=0,clock=0;
+let W=0,H=0,D=1,particles=[],butterfly=[],start=performance.now(),paused=false,pausedAt=0,raf=0,last=0,lastFrame=0,line=0,clock=0,scrollProgress=0,frozenProgress=0;
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const ease=v=>{v=clamp(v);return v*v*(3-2*v)};
 const rnd=(a,b)=>a+Math.random()*(b-a);
@@ -145,9 +204,20 @@ function butterflyDraw(t,progress){
  butterfly.forEach(p=>{const wing=1+flap*.18;const x=bx+(p.x-.5)*W*wing,y=by+(p.y-.22)*H+Math.sin(t*2+p.phase)*2;ctx.fillStyle='#74cfff';ctx.globalAlpha=.7+.3*Math.sin(t*4+p.phase);ctx.fillRect(x,y,p.size,p.size)});
  ctx.globalAlpha=1;ctx.shadowBlur=0;
 }
+function updateScroll(){
+ const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+ scrollProgress=clamp(scrollY/max);
+ document.getElementById('progress').style.width=(scrollProgress*100)+'%';
+ document.getElementById('hud-progress').style.width=(scrollProgress*100)+'%';
+ document.getElementById('scene-percent').textContent=String(Math.round(scrollProgress*100)).padStart(2,'0')+'%';
+ const chapters=[...document.querySelectorAll('.chapter')];
+ chapters.forEach((el,i)=>{const a=i/chapters.length,b=(i+1)/chapters.length;el.classList.toggle('is-active',scrollProgress>=a+.035&&scrollProgress<=b+.12)});
+}
+window.addEventListener('scroll',updateScroll,{passive:true});
+window.addEventListener('resize',updateScroll);
 function draw(now){
  raf=requestAnimationFrame(draw);if(paused||now-lastFrame<33)return;lastFrame=now;
- const t=(now-start)/1000,cycle=t%17,progress=ease((cycle-.35)/7.2);
+ const t=scrollProgress*17,cycle=t,progress=ease((cycle-.35)/7.2);
  ctx.clearRect(0,0,W,H);
  const bg=ctx.createRadialGradient(W*.5,H*.46,1,W*.5,H*.5,Math.max(W,H)*.8);bg.addColorStop(0,'#21101b');bg.addColorStop(.6,'#100a14');bg.addColorStop(1,'#08070d');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
  // camera push-in and pull-back gives the bouquet a cinematic reveal
@@ -173,14 +243,13 @@ function draw(now){
  for(let i=0;i<15;i++){const phase=(cycle*.055+i*.071)%1,x=(i*79+Math.sin(cycle*.8+i)*16)%W,y=H*(.12+phase*.8);ctx.save();ctx.translate(x,y);ctx.rotate(cycle*.6+i);ctx.globalAlpha=.36*(1-phase*.55);ctx.fillStyle=i%2?'#ef769b':'#ffc0cb';ctx.beginPath();ctx.ellipse(0,0,2.5,5,0,0,Math.PI*2);ctx.fill();ctx.restore()}
  ctx.restore();ctx.globalAlpha=1;ctx.shadowBlur=0;
  // reset the whole sequence every 17 seconds; first 15 seconds are the main animation
- if(cycle>15.8){start=now-(t-cycle)*1000}
- // code line progression
+  // code line progression
  if(now-last>1000){last=now;line=(line+1)%lines.length;codeBox.innerHTML=lines.map((s,i)=>'<div class="code-line '+(i===line?'active':'')+'"><b>'+String(i+1).padStart(2,'0')+'</b>'+s.replaceAll('&','&amp;').replaceAll('<','&lt;')+'</div>').join('')}
 }
-document.getElementById('replay').onclick=()=>{start=performance.now();line=0;last=0};
+document.getElementById('replay').onclick=()=>{window.scrollTo({top:0,behavior:'smooth'});line=0;last=0};
 document.getElementById('pause').onclick=e=>{paused=!paused;if(paused){pausedAt=performance.now();e.currentTarget.textContent='متابعة الحركة'}else{start+=performance.now()-pausedAt;e.currentTarget.textContent='إيقاف الحركة';last=performance.now()}};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!paused)start+=0});
-build();resize();last=performance.now();raf=requestAnimationFrame(draw);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&raf)cancelAnimationFrame(raf);else if(!document.hidden)raf=requestAnimationFrame(draw)});
+build();resize();updateScroll();last=performance.now();raf=requestAnimationFrame(draw);
 })();
 </script>
 </body></html>
