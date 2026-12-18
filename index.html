@@ -167,6 +167,7 @@ canvas.addEventListener('pointerdown',e=>burst(e.clientX,e.clientY));
 $('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'متابعة':'إيقاف الحركة';if(!paused)last=performance.now()};
 $('restart').onclick=()=>{t=0;paused=false;last=performance.now();sparks=[];$('pause').textContent='إيقاف الحركة'};
 document.addEventListener('visibilitychange',()=>{last=performance.now()});
+makeTargets(); // Build the particle clouds before the first frame.
 last=performance.now();raf=requestAnimationFrame(frame);
 })();
 </script>
