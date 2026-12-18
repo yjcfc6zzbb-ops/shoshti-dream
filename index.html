@@ -41,7 +41,7 @@ html,body{margin:0;width:100%;background:#09070e;color:#fff;font-family:Cairo,sy
 <section class="journey" id="journey"><div class="stage mood-spring" id="stage">
 <div class="bg-layer bg-spring" id="bgSpring"></div><div class="bg-layer bg-summer" id="bgSummer"></div><div class="bg-layer bg-autumn" id="bgAutumn"></div><div class="bg-layer bg-winter" id="bgWinter"></div><div class="scrim"></div><div class="weather" id="weather" aria-hidden="true"></div>
 <canvas id="roseCanvas" aria-label="بوكيه ورد يتكوّن تدريجيًا من الجزيئات مع التمرير"></canvas>
-<div class="topline"><span>SHOSHTI DREAM</span><span>A BOUQUET · FOUR SEASONS</span></div><div class="season-badge" id="seasonBadge">الربيع</div>
+<div class="topline"><span>SHOSHTI DREAM</span><span>A REAL BOUQUET · FOUR SEASONS</span></div><div class="season-badge" id="seasonBadge">الربيع</div>
 <svg class="butterfly" id="butterfly" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 32C24 18 8 14 8 28c0 10 12 14 24 4Z" fill="#7dd3fc"/><path d="M32 32c8-14 24-18 24-4 0 10-12 14-24 4Z" fill="#0ea5e9"/><path d="M32 34c-6 6-14 14-10 20 5 6 10-4 10-20Z" fill="#bae6fd"/><path d="M32 34c6 6 14 14 10 20-5 6-10-4-10-20Z" fill="#38bdf8"/><rect x="30.5" y="22" width="3" height="22" rx="1.5" fill="#0f172a"/></svg>
 <div class="copy"><div class="eyebrow">A ROSE MADE OF LITTLE MOMENTS</div>
 <div class="season-text" id="tSpring"><h2>الربيع</h2><p>هون بلشت البذرة تكبر لحالها من أول حديث بيننا شوشتي</p></div>
@@ -66,58 +66,68 @@ function add(x,y,type,size,palette=0){
 }
 function buildRose(){
  points=[];
- // Five blooms, gathered like a hand-tied bouquet.
+ // A full, overlapping bouquet: seven large blooms arranged in a rounded dome.
  const blooms=[
-  {x:.50,y:.285,r:.105,palette:0},
-  {x:.365,y:.365,r:.078,palette:1},
-  {x:.635,y:.365,r:.079,palette:2},
-  {x:.425,y:.205,r:.066,palette:3},
-  {x:.575,y:.205,r:.067,palette:4}
+  {x:.50,y:.315,r:.158,palette:0},
+  {x:.345,y:.405,r:.137,palette:1},
+  {x:.655,y:.405,r:.137,palette:2},
+  {x:.405,y:.235,r:.126,palette:3},
+  {x:.595,y:.235,r:.126,palette:4},
+  {x:.475,y:.475,r:.116,palette:2},
+  {x:.565,y:.465,r:.116,palette:1}
  ];
- const perPetal=mobile?8:14;
+ const perPetal=mobile?10:15;
  blooms.forEach((b,bi)=>{
-  const layers=[{n:9,rr:.69,len:.70,w:.31},{n:8,rr:.49,len:.61,w:.28},{n:7,rr:.30,len:.49,w:.24},{n:6,rr:.13,len:.34,w:.20}];
+  const layers=[
+   {base:.02,len:.34,width:.48,count:9},
+   {base:.22,len:.38,width:.40,count:9},
+   {base:.45,len:.34,width:.32,count:8},
+   {base:.68,len:.25,width:.25,count:7}
+  ];
   layers.forEach((layer,li)=>{
-   for(let i=0;i<layer.n;i++){
-    const a=i*Math.PI*2/layer.n+li*.31+bi*.19;
+   for(let i=0;i<layer.count;i++){
+    const a=i*Math.PI*2/layer.count+li*.24+bi*.13;
     for(let k=0;k<perPetal;k++){
-     const u=Math.sqrt(Math.random()),v=rnd(-1,1);
-     const along=(u-.5)*2*layer.len*b.r;
-     const across=v*layer.w*b.r*Math.sin(Math.PI*u);
-     const x=b.x+Math.cos(a)*layer.rr*b.r*.30+Math.cos(a+Math.PI/2)*across+Math.cos(a)*along*.30;
-     const y=b.y+Math.sin(a)*layer.rr*b.r*.16+Math.sin(a+Math.PI/2)*across*.23+Math.sin(a)*along*.24;
-     add(x,y,li===3?'inner':'petal',rnd(.7,1.35),b.palette);
+     const t=Math.random(),side=rnd(-1,1)*layer.width*Math.sin(Math.PI*t);
+     const rr=b.r*(layer.base+layer.len*t);
+     const ang=a+side;
+     const x=b.x+Math.cos(ang)*rr;
+     const y=b.y+Math.sin(ang)*rr*.78;
+     add(x,y,li===3?'inner':'petal',rnd(1.05,2.0),b.palette);
     }
    }
   });
-  for(let i=0;i<(mobile?24:42);i++){
-   const a=Math.random()*Math.PI*2,rr=Math.sqrt(Math.random())*b.r*.045;
-   add(b.x+Math.cos(a)*rr,b.y+Math.sin(a)*rr*.55,'gold',rnd(.8,1.35),b.palette);
+  // Dense golden pollen hearts make each bloom read as a flower, not a dot.
+  for(let i=0;i<(mobile?45:70);i++){
+   const a=Math.random()*Math.PI*2,rr=Math.sqrt(Math.random())*b.r*.105;
+   add(b.x+Math.cos(a)*rr,b.y+Math.sin(a)*rr*.78,'gold',rnd(1.0,1.8),b.palette);
   }
  });
- // Stems converge into one tied bouquet instead of a single flower stalk.
  const line=(x1,y1,x2,y2,n,type,size,palette=0)=>{
-  for(let i=0;i<n;i++){const t=Math.random();add(x1+(x2-x1)*t+rnd(-.0015,.0015),y1+(y2-y1)*t,type,rnd(size*.65,size*1.25),palette)}
+  for(let i=0;i<n;i++){const t=Math.random();add(x1+(x2-x1)*t+rnd(-.001,.001),y1+(y2-y1)*t,type,rnd(size*.7,size*1.25),palette)}
  };
- blooms.forEach((b,i)=>{
-  const endX=.5+(b.x-.5)*.23;
-  line(b.x,b.y+b.r*.42,endX,.765,mobile?62:105,'stem',1.15,i);
- });
- // Leaves around the stems.
- line(.49,.57,.365,.505,mobile?55:90,'leaf',1.1);
- line(.51,.60,.645,.525,mobile?55:90,'leaf',1.1);
- line(.49,.66,.405,.605,mobile?42:70,'leaf',1.0);
- line(.51,.66,.595,.60,mobile?42:70,'leaf',1.0);
- line(.49,.57,.365,.505,mobile?20:35,'vein',.65);
- line(.51,.60,.645,.525,mobile?20:35,'vein',.65);
- // A soft ribbon ties the stems together.
- line(.445,.695,.555,.695,mobile?28:48,'ribbon',1.25);
- line(.445,.695,.465,.725,mobile?12:20,'ribbon',1.0);
- line(.555,.695,.535,.725,mobile?12:20,'ribbon',1.0);
- // A restrained halo of pollen around the bouquet.
- for(let i=0;i<(mobile?35:60);i++){
-  const a=Math.random()*Math.PI*2,rr=rnd(.12,.20);
-  add(.5+Math.cos(a)*rr,.34+Math.sin(a)*rr*.55,'spark',rnd(.45,.9));
+ // Stems meet inside the wrapping paper.
+ blooms.forEach((b,i)=>line(b.x,b.y+b.r*.48,.5+(b.x-.5)*.22,.755,mobile?46:70,'stem',1.35,i));
+ // Broad leaf silhouettes, made from particles around a curved centerline.
+ const leaf=(x1,y1,x2,y2,n,palette=0)=>{
+  const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),nx=-dy/len,ny=dx/len;
+  for(let i=0;i<n;i++){
+   const t=Math.random(),w=(Math.random()*2-1)*.027*Math.sin(Math.PI*t);
+   add(x1+dx*t+nx*w,y1+dy*t+ny*w,'leaf',rnd(1.0,1.8),palette);
+  }
+  line(x1,y1,x2,y2,mobile?15:24,'vein',.85,palette);
+ };
+ leaf(.49,.64,.30,.53, mobile?90:145,0);
+ leaf(.51,.65,.70,.53, mobile?90:145,1);
+ leaf(.47,.69,.37,.62, mobile?65:105,2);
+ leaf(.53,.69,.63,.62, mobile?65:105,3);
+ // A few outer petals/leaves frame the silhouette.
+ leaf(.36,.50,.27,.44,mobile?45:75,1);
+ leaf(.64,.50,.73,.44,mobile?45:75,2);
+ // Small sparkles stay outside the bouquet.
+ for(let i=0;i<(mobile?28:45);i++){
+  const a=Math.random()*Math.PI*2,rr=rnd(.29,.39);
+  add(.5+Math.cos(a)*rr,.34+Math.sin(a)*rr*.62,'spark',rnd(.55,1.0));
  }
 }
 function resize(){
@@ -141,36 +151,60 @@ function color(p){
  if(p.type==='inner')return palettes[p.palette%5][Math.floor(p.seed*2)];
  return palettes[p.palette%5][Math.floor(p.seed*5)];
 }
-function render(now){
- raf=requestAnimationFrame(render);const t=now*.001;clock=t;
- ctx.clearRect(0,0,W,H);
- const g=ctx.createRadialGradient(W*.5,H*.43,2,W*.5,H*.46,Math.max(W,H)*.62);
- g.addColorStop(0,'rgba(245,173,197,.13)');g.addColorStop(.5,'rgba(90,34,65,.07)');g.addColorStop(1,'rgba(5,4,10,0)');
- ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+function drawWrapping(gather){
+ if(gather<.02)return;
+ const g=clamp((gather-.12)/.88);
+ ctx.save();ctx.globalAlpha=g;
+ // Soft shadow beneath the bouquet.
+ ctx.fillStyle='rgba(12,5,14,.24)';ctx.beginPath();ctx.ellipse(W*.5,H*.755,W*.19,H*.035,0,0,Math.PI*2);ctx.fill();
+ // Main folded cone: broad at the flowers, narrowing toward the tied base.
+ const paper=ctx.createLinearGradient(W*.31,H*.55,W*.64,H*.85);
+ paper.addColorStop(0,'#f4d9ce');paper.addColorStop(.48,'#d9a9a5');paper.addColorStop(1,'#a96f7b');
+ ctx.fillStyle=paper;ctx.strokeStyle='rgba(255,238,225,.72)';ctx.lineWidth=1.2;
+ ctx.beginPath();ctx.moveTo(W*.29,H*.555);ctx.quadraticCurveTo(W*.5,H*.585,W*.71,H*.555);ctx.lineTo(W*.565,H*.845);ctx.quadraticCurveTo(W*.5,H*.87,W*.435,H*.845);ctx.closePath();ctx.fill();ctx.stroke();
+ // Side folds give the wrap its unmistakable layered-paper shape.
+ ctx.fillStyle='rgba(255,241,228,.48)';ctx.beginPath();ctx.moveTo(W*.29,H*.555);ctx.lineTo(W*.435,H*.845);ctx.lineTo(W*.465,H*.77);ctx.closePath();ctx.fill();
+ ctx.fillStyle='rgba(92,43,63,.16)';ctx.beginPath();ctx.moveTo(W*.71,H*.555);ctx.lineTo(W*.565,H*.845);ctx.lineTo(W*.535,H*.77);ctx.closePath();ctx.fill();
+ ctx.strokeStyle='rgba(255,238,225,.48)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(W*.34,H*.59);ctx.lineTo(W*.46,H*.80);ctx.moveTo(W*.66,H*.59);ctx.lineTo(W*.54,H*.80);ctx.stroke();
+ // Satin bow and knot, placed over the gathered stems.
+ const bx=W*.5,by=H*.715;
+ ctx.fillStyle='#9d405d';ctx.strokeStyle='#f5d0c2';ctx.lineWidth=1;
+ ctx.beginPath();ctx.moveTo(bx-3,by);ctx.bezierCurveTo(bx-55,by-39,bx-54,by+20,bx-5,by+5);ctx.bezierCurveTo(bx-18,by+29,bx-12,by+41,bx,by+12);ctx.bezierCurveTo(bx+12,by+41,bx+18,by+29,bx+5,by+5);ctx.bezierCurveTo(bx+54,by+20,bx+55,by-39,bx+3,by);ctx.closePath();ctx.fill();ctx.stroke();
+ ctx.fillStyle='#f2c9b8';ctx.beginPath();ctx.ellipse(bx,by+3,6,8,0,0,Math.PI*2);ctx.fill();
+ ctx.restore();
+}
+function render(){
+ const t=performance.now()*.001;
  const gather=reduced?1:ease(state.gather),scatter=1-gather;
- const zoom=1+.045*gather;
+ ctx.clearRect(0,0,W,H);
+ const g=ctx.createRadialGradient(W*.5,H*.40,2,W*.5,H*.43,Math.max(W,H)*.62);
+ g.addColorStop(0,'rgba(245,173,197,.12)');g.addColorStop(.5,'rgba(90,34,65,.06)');g.addColorStop(1,'rgba(5,4,10,0)');
+ ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ const zoom=1+.025*gather;
  ctx.save();ctx.translate(W*.5,H*.48);ctx.scale(zoom,zoom);ctx.translate(-W*.5,-H*.48);
  for(const p of points){
-  const sx=W*(.5+Math.cos(p.angle+t*.16*p.drift)*(.12+p.radius*.38));
-  const sy=H*(.43+Math.sin(p.angle+t*.13*p.drift)*(.10+p.radius*.36));
-  const curl=Math.sin(t*1.5+p.phase)*scatter*(mobile?2.4:4.2);
+  const sx=W*(.5+Math.cos(p.angle+t*.12*p.drift)*(.12+p.radius*.38));
+  const sy=H*(.43+Math.sin(p.angle+t*.10*p.drift)*(.10+p.radius*.36));
+  const curl=Math.sin(t*1.25+p.phase)*scatter*(mobile?1.3:2.0);
   const x=sx+(p.x*W-sx)*gather+curl;
-  const y=sy+(p.y*H-sy)*gather+Math.cos(t*1.25+p.phase)*scatter*(mobile?2.2:3.8);
-  const alpha=.18+.82*gather;
-  const pulse=.78+.22*Math.sin(t*2.1+p.phase);
-  const size=p.size*(.62+.38*gather)*pulse;
-  ctx.globalAlpha=alpha;ctx.fillStyle=color(p);
-  ctx.shadowColor=p.type==='gold'||p.type==='spark'?'#ffd58e':'#f16b9b';
-  ctx.shadowBlur=(p.type==='spark'?7:3.5)*gather;
-  ctx.beginPath();ctx.arc(x,y,size,0,Math.PI*2);ctx.fill();
+  const y=sy+(p.y*H-sy)*gather+Math.cos(t+p.phase)*scatter*(mobile?1.2:1.8);
+  ctx.globalAlpha=.22+.78*gather;ctx.fillStyle=color(p);
+  ctx.beginPath();ctx.arc(x,y,p.size*(.72+.28*gather),0,Math.PI*2);ctx.fill();
  }
- ctx.restore();ctx.globalAlpha=1;ctx.shadowBlur=0;
+ ctx.restore();ctx.globalAlpha=1;
+ drawWrapping(gather);
+}
+let drawPending=false;
+function requestDraw(){
+ if(drawPending)return;
+ drawPending=true;
+ requestAnimationFrame(()=>{drawPending=false;render()});
 }
 function setupScroll(){
  if(!window.gsap||!window.ScrollTrigger){fallback.style.display='grid';return}
  gsap.registerPlugin(ScrollTrigger);
  const badge=document.querySelector('#seasonBadge'),percent=document.querySelector('#percent'),hud=document.querySelector('#hudProgress');
- const tl=gsap.timeline({scrollTrigger:{trigger:'#journey',start:'top top',end:'bottom bottom',scrub:1.05,pin:'#stage',pinSpacing:false,invalidateOnRefresh:true,onUpdate:self=>{
+ const tl=gsap.timeline({scrollTrigger:{trigger:'#journey',start:'top top',end:'bottom bottom',scrub:1.05,pin:'#stage',pinSpacing:false,invalidateOnRefresh:true,onUpdate:self=>{requestDraw();
   const p=self.progress;percent.textContent=String(Math.round(p*100)).padStart(2,'0')+'%';hud.style.width=(p*100)+'%';
   const season=p<.45?'spring':p<.67?'summer':p<.89?'autumn':'winter';
   badge.textContent=({spring:'الربيع',summer:'الصيف',autumn:'الخريف',winter:'الشتاء'})[season];stage.className='stage mood-'+season;
@@ -183,7 +217,7 @@ function setupScroll(){
  .to('#bgWinter',{opacity:1,duration:.35,ease:'none'},4.05).to('#tAutumn',{opacity:0,y:-22,duration:.22,ease:'none'},4.02).to('#tWinter',{opacity:1,y:0,duration:.25,ease:'none'},4.24).to('#butterfly',{x:-175,y:12,rotation:-7,scale:1.02,duration:.55,ease:'none'},4.02);
  ScrollTrigger.refresh();
 }
-try{resize();resizeObserver=new ResizeObserver(resize);resizeObserver.observe(canvas);setupScroll();raf=requestAnimationFrame(render)}
+try{resize();resizeObserver=new ResizeObserver(()=>{resize();requestDraw()});resizeObserver.observe(canvas);setupScroll();requestDraw()}
 catch(error){fallback.style.display='grid';fallback.textContent='تعذر تشغيل المشهد: '+error.message;console.error(error)}
 addEventListener('pagehide',()=>{cancelAnimationFrame(raf);if(resizeObserver)resizeObserver.disconnect()},{once:true});
 })();
