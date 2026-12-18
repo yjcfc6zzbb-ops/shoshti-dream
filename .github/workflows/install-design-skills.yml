@@ -56,13 +56,24 @@ jobs:
         run: |
           npx --yes skills list
           test -s skills-lock.json
-          find .claude/skills -name SKILL.md -print
+          test -f .agents/skills/design-dna/SKILL.md
+          test -f .agents/skills/genjutsu/SKILL.md
+          test -f .agents/skills/gsap-core/SKILL.md
+          test -f .agents/skills/threejs-animation/SKILL.md
+          test -f .agents/skills/shader-glsl/SKILL.md
+          test -f .agents/skills/particle-system/SKILL.md
+          test -f .agents/skills/motion-design/SKILL.md
+          test -f .agents/skills/lottie-animation/SKILL.md
+          skill_count=$(find .agents/skills -name SKILL.md | wc -l)
+          test "$skill_count" -ge 15
+          echo "Verified $skill_count skill instructions."
 
       - name: Commit installed skills and lockfile
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add .claude/skills skills-lock.json
+          git add -f .agents/skills
           if git diff --cached --quiet; then
             echo "No skill files changed."
           else
