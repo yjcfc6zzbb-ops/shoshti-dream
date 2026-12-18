@@ -55,7 +55,7 @@ The following items from the collected lists are useful in other workflows, but 
 - **axe-core** is a browser-side accessibility test engine. Add it only alongside a real browser test harness, not as an unused dependency.
 - **Design Extract** and **Awesome DESIGN.md** are reference/design-system extraction workflows; use them when a specific reference site or new design brief is supplied.
 - **Claude SEO** and **Marketing Skills** are useful for public/business websites with an SEO or conversion goal, not this personal animation microsite.
-- **Stitch Skills** were already installed in the earlier toolkit set; they also require a configured Google Stitch MCP server and credentials. Never commit those credentials.
+- **Stitch Skills** were evaluated but not installed. They require a configured Google Stitch MCP server and credentials; add them only when that integration is configured. Never commit credentials.
 - **Transitions** and UI component libraries such as Uiverse/Oat should be copied selectively when a specific transition or component is approved, not bulk-added.
 - **FFmpeg, Blender, WanGP, Z-Image, Real-ESRGAN, RIFE, WhisperX, Auto-Editor, rembg, Pinokio, Gemini TTS, and PakePlus** are separate media/desktop/web services or applications. They do not belong in this static site's runtime. Several local AI media tools need a desktop GPU and substantial disk space; they cannot be installed onto the iPhone as project skills.
 - **T3 Code, Orca, CLI-Anything, LoopForge, and BugHunter** are separate agent/workflow products. They need their own host environment, setup, and security review; copying them into the website would not activate them.
