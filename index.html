@@ -116,11 +116,14 @@ function buildParticleCloud(){
  particleUniforms={uDissolve:{value:0},uTime:{value:0}};
  const vertex=[
  'uniform float uDissolve;uniform float uTime;attribute float aSeed;varying float vAlpha;varying float vSeed;',
- 'void main(){float d=smoothstep(.08,.38,uDissolve);vec3 dir=normalize(position-vec3(0.0,.18,.05));',
- 'float spread=mix(.08,mix(.48,1.55,aSeed),smoothstep(.16,.95,uDissolve));',
- 'vec3 flow=vec3(sin(aSeed*37.0+uTime*.8),cos(aSeed*51.0+uTime*.63),sin(aSeed*23.0-uTime*.7));',
- 'vec3 p=position+d*(dir*spread+flow*(.12+.48*aSeed));vec4 mv=modelViewMatrix*vec4(p,1.0);gl_Position=projectionMatrix*mv;',
- 'gl_PointSize=clamp((2.2+aSeed*3.6)*(8.0/max(1.0,-mv.z)),1.8,7.5);vAlpha=smoothstep(.10,.30,uDissolve)*(1.0-smoothstep(.96,1.08,uDissolve)*.12);vSeed=aSeed;}'
+ 'void main(){float gather=smoothstep(0.0,1.0,uDissolve);float a=aSeed*6.2831853;',
+ 'vec3 radial=normalize(vec3(sin(a*3.1+1.2),cos(a*2.3+2.1),sin(a*4.7+.7)));',
+ 'vec3 tangent=vec3(-radial.y,radial.x,.28*cos(a+uTime*.45));',
+ 'float orbit=sin(a*2.0+uTime*.65)*.32;',
+ 'vec3 scatter=radial*(1.15+1.55*aSeed)+tangent*(.32+.35*aSeed)+vec3(0.0,.35*sin(a*3.0),0.0);',
+ 'vec3 swirl=tangent*orbit+vec3(.12*sin(a+uTime),.10*cos(a*2.0-uTime),.08*sin(a*1.7+uTime));',
+ 'vec3 p=position+(1.0-gather)*(scatter+swirl);vec4 mv=modelViewMatrix*vec4(p,1.0);gl_Position=projectionMatrix*mv;',
+ 'gl_PointSize=clamp((2.0+aSeed*3.0)*(9.0/max(1.0,-mv.z)),1.5,6.5);vAlpha=.82;vSeed=aSeed;}'
  ].join('\\n');
  const fragment=['varying float vAlpha;varying float vSeed;','void main(){float r=length(gl_PointCoord-.5);if(r>.5||vAlpha<.015)discard;','vec3 c=mix(vec3(.68,.19,.36),vec3(1.0,.79,.61),smoothstep(.72,.98,vSeed));c=mix(c,vec3(1.0,.91,.87),smoothstep(.94,1.0,vSeed));gl_FragColor=vec4(c,vAlpha*(1.0-smoothstep(.22,.5,r)));}'].join('\\n');
  particleMaterial=new THREE.ShaderMaterial({uniforms:particleUniforms,transparent:true,depthWrite:false,vertexShader:vertex,fragmentShader:fragment});
@@ -129,7 +132,7 @@ function buildParticleCloud(){
 function addWeather(){for(let i=0;i<34;i++){const dot=document.createElement('span');dot.className='weather-dot';dot.style.left=rand(0,100)+'%';dot.style.setProperty('--size',rand(3,8)+'px');dot.style.setProperty('--duration',rand(7,15)+'s');dot.style.setProperty('--delay',(-rand(0,16))+'s');dot.style.setProperty('--drift',rand(-45,45)+'px');weatherEl.appendChild(dot)}}
 function addStars(){const count=mobile?280:520,pos=new Float32Array(count*3);for(let i=0;i<count;i++){pos[i*3]=rand(-5,5);pos[i*3+1]=rand(-4,5);pos[i*3+2]=rand(-2.5,2)}const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));stars=new THREE.Points(geo,new THREE.PointsMaterial({color:0xffdbe8,size:.018,transparent:true,opacity:.7,depthWrite:false}));scene.add(stars)}
 function resize(){if(!renderer||!camera)return;const w=canvas.clientWidth||innerWidth,h=canvas.clientHeight||innerHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1.25:1.6));renderer.setSize(w,h,false)}
-function render(){if(disposed||!renderer)return;const dt=Math.min(clock.getDelta(),.04),time=clock.elapsedTime,d=reduced?0:state.dissolve;particleUniforms.uDissolve.value=d;particleUniforms.uTime.value=time;solidMaterials.forEach(mat=>{mat.opacity=1-smooth(.30,.85,d)});if(flower&&!reduced){flower.rotation.y=Math.sin(time*.34)*.085;flower.rotation.z=Math.sin(time*.48)*.014;flower.position.y=Math.sin(time*.62)*.035}if(stars)stars.rotation.y+=dt*.003;renderer.render(scene,camera)}
+function render(){if(disposed||!renderer)return;const dt=Math.min(clock.getDelta(),.04),time=clock.elapsedTime,d=reduced?1:state.dissolve;particleUniforms.uDissolve.value=d;particleUniforms.uTime.value=time;solidMaterials.forEach(mat=>{mat.opacity=smooth(.70,.98,d)});if(flower&&!reduced){flower.rotation.y=Math.sin(time*.34)*.085;flower.rotation.z=Math.sin(time*.48)*.014;flower.position.y=Math.sin(time*.62)*.035}if(stars)stars.rotation.y+=dt*.003;renderer.render(scene,camera)}
 function setupScroll(){
  if(!window.gsap||!window.ScrollTrigger){document.querySelector('#fallback').style.display='grid';return}
  gsap.registerPlugin(ScrollTrigger);
