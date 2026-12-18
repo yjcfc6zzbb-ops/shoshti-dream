@@ -37,9 +37,30 @@ html,body{margin:0;width:100%;background:#09070e;color:#fff;font-family:Cairo,sy
 @media(max-width:600px){.journey{height:540svh}.stage{min-height:520px}.topline{font-size:7px;letter-spacing:.1em;top:calc(16px + env(safe-area-inset-top))}.season-badge{top:calc(48px + env(safe-area-inset-top));font-size:10px}.butterfly{width:43px;height:43px;top:21%;right:11%}.copy{left:5%;right:5%;bottom:calc(19% + env(safe-area-inset-bottom))}.season-text h2{font-size:42px}.season-text p{font-size:11px}.hud{left:14px;right:14px;bottom:calc(20px + env(safe-area-inset-bottom))}.scroll-cue{display:none}}
 @media(prefers-reduced-motion:reduce){.scroll-note i{display:none}.weather-dot{animation:none;display:none}}
 .pixel-float{position:absolute;z-index:4;opacity:0;pointer-events:none;image-rendering:pixelated;filter:drop-shadow(0 3px 8px #12091a88)}#pixelCat{width:76px;height:58px;left:10%;bottom:27%}#pixelHeart{width:30px;height:27px;left:24%;top:34%}#pixelStar{width:30px;height:30px;right:18%;bottom:36%}.butterfly{image-rendering:pixelated;filter:drop-shadow(0 3px 5px #38bdf855)}
+
+/* One continuous scroll: Van Gogh-inspired night + Sakura garden */
+.art-scroll{height:310svh;position:relative;background:#061329}
+.art-sticky{height:100svh;min-height:560px;position:sticky;top:0;overflow:hidden;isolation:isolate}
+.art-sticky canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.art-overlay{position:absolute;z-index:2;left:7%;right:7%;top:calc(25px + env(safe-area-inset-top));text-align:center;pointer-events:none;text-shadow:0 3px 18px #000}
+.art-kicker{font:9px ui-monospace,monospace;letter-spacing:.2em;color:#f1d58f}
+.art-overlay h2{font:400 clamp(34px,8vw,62px)/1.3 Amiri,serif;margin:8px 0;color:#fff0d2}
+.art-overlay p{font-size:11px;color:#d8dced;line-height:1.9;margin:0 auto;max-width:34em}
+.art-meter{position:absolute;z-index:3;bottom:calc(25px + env(safe-area-inset-bottom));left:9%;right:9%;max-width:480px;margin:auto;direction:ltr}
+.art-meter label{display:flex;justify-content:space-between;font:8px ui-monospace,monospace;letter-spacing:.16em;color:#f0dfb7;margin-bottom:7px}
+.art-meter i{display:block;height:2px;background:#ffffff35}
+.art-meter b{display:block;height:100%;width:0;background:#f5d785;box-shadow:0 0 12px #f5d785}
+#nightScroll{background:#07152e}
+#sakuraScroll{background:#f8dfe5}
+#sakuraScroll .art-overlay h2{color:#fff5f5;text-shadow:0 3px 22px #572d43}
+#sakuraScroll .art-kicker{color:#ffe2e8}
+#sakuraScroll .art-overlay p{color:#fff0f3}
+@media(max-width:600px){.art-sticky{min-height:540px}.art-overlay{top:calc(24px + env(safe-area-inset-top))}.art-overlay h2{font-size:39px}.art-meter{left:18px;right:18px}}
+@media(prefers-reduced-motion:reduce){.art-scroll{height:180svh}}
+
 </style></head>
 <body>
-<section class="intro"><div class="intro-inner"><div class="kicker">A LITTLE UNIVERSE · MADE FOR SHOUSHTI</div><h1>في كل وردة<br>حكاية بتشبهك</h1><p>ابدئي من أول بتلة… وخلي السكرول يحكي الباقي</p><div class="scroll-note">انزلي بهدوء لتبدأ الحكاية <i></i></div><a class="starry-entry" href="./starry-night.html">✦ افتحي لوحة ليلة النجوم · تجربة لشوشتي</a></div></section>
+<section class="intro"><div class="intro-inner"><div class="kicker">A LITTLE UNIVERSE · MADE FOR SHOUSHTI</div><h1>في كل وردة<br>حكاية بتشبهك</h1><p>ابدئي من أول بتلة… وخلي السكرول يحكي الباقي</p><div class="scroll-note">انزلي بهدوء لتبدأ الحكاية <i></i></div><div class="scroll-note">والحكاية لسه بتكمل… انزلي لتكتشفي عوالم ثانية</div></div></section>
 <section class="journey" id="journey"><div class="stage mood-spring" id="stage">
 <div class="bg-layer bg-spring" id="bgSpring"></div><div class="bg-layer bg-summer" id="bgSummer"></div><div class="bg-layer bg-autumn" id="bgAutumn"></div><div class="bg-layer bg-winter" id="bgWinter"></div><div class="scrim"></div><div class="weather" id="weather" aria-hidden="true"></div>
 <canvas id="roseCanvas" aria-label="بوكيه ورد يتكوّن تدريجيًا من الجزيئات مع التمرير"></canvas>
@@ -54,6 +75,22 @@ html,body{margin:0;width:100%;background:#09070e;color:#fff;font-family:Cairo,sy
 <div class="season-text" id="tWinter"><h2>الشتاء</h2><p>برد برا وكاسة أتاي بالنعناع بتدفي القلب قبل اليدين</p></div></div>
 <div class="hud"><div class="hud-label"><span>SCROLL PROGRESS</span><span id="percent">00%</span></div><div class="hud-track"><i id="hudProgress"></i></div></div><div class="scroll-cue">SCROLL TO TRANSFORM</div><div class="fallback" id="fallback">جربي فتح الصفحة بمتصفح حديث لتشاهدي تكوّن الوردة</div>
 </div></section>
+
+<section class="art-scroll" id="nightScroll">
+ <div class="art-sticky">
+  <canvas id="nightCanvas" aria-label="سماء ليلية مرسومة بالنجوم والدوامات والقرية"></canvas>
+  <div class="art-overlay"><div class="art-kicker">CHAPTER 02 · A SKY FULL OF LIGHT</div><h2>ليلة النجوم</h2><p>كل نجمة إلها حكاية… والسماء عم ترسمها قدامك يا شوشتي</p></div>
+  <div class="art-meter"><label><span>THE NIGHT UNFOLDS</span><span id="nightPct">00%</span></label><i><b id="nightBar"></b></i></div>
+ </div>
+</section>
+<section class="art-scroll" id="sakuraScroll">
+ <div class="art-sticky">
+  <canvas id="sakuraCanvas" aria-label="شجرة ساكورا تتفتح أزهارها وتتطاير بتلاتها"></canvas>
+  <div class="art-overlay"><div class="art-kicker">CHAPTER 03 · BLOOM IN THE BREEZE</div><h2>حين تتفتح الساكورا</h2><p>بتلة ورا بتلة… والربيع بيترك أثره بكل زاوية من هالعالم</p></div>
+  <div class="art-meter"><label><span>SPRING IN MOTION</span><span id="sakuraPct">00%</span></label><i><b id="sakuraBar"></b></i></div>
+ </div>
+</section>
+
 <section class="finale"><div><div class="kicker">AND THE STORY CONTINUES</div><h2>كل هالجمال ما بيكمل<br>إلا بوجودك يا شوشتي</h2><p>بكل فصل… وبكل مرة بتزهري فيها من جديد</p><span class="final-mark">S · ♡ · S</span></div></section>
 <script>
 (()=>{'use strict';
@@ -191,4 +228,59 @@ try{resize();resizeObserver=new ResizeObserver(()=>{resize();requestDraw()});res
 catch(error){fallback.style.display='grid';fallback.textContent='تعذر تشغيل المشهد: '+error.message;console.error(error)}
 addEventListener('pagehide',()=>{if(resizeObserver)resizeObserver.disconnect()},{once:true});
 })();
-</script></body></html>
+</script>
+<script>
+(()=>{'use strict';
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=v=>{v=clamp(v);return v*v*(3-2*v)};
+const scenes=[
+ {id:'nightScroll',canvas:'nightCanvas',pct:'nightPct',bar:'nightBar'},
+ {id:'sakuraScroll',canvas:'sakuraCanvas',pct:'sakuraPct',bar:'sakuraBar'}
+];
+const contexts={};
+function setup(){
+ for(const s of scenes){const c=document.getElementById(s.canvas),ctx=c.getContext('2d',{alpha:false});contexts[s.id]={...s,c,ctx,w:0,h:0,d:1,p:0};}
+ resize();update();
+}
+function resize(){for(const o of Object.values(contexts)){const r=o.c.getBoundingClientRect();o.d=Math.min(devicePixelRatio||1,innerWidth<600?1.25:1.6);o.w=r.width;o.h=r.height;o.c.width=Math.max(1,Math.round(r.width*o.d));o.c.height=Math.max(1,Math.round(r.height*o.d));o.ctx.setTransform(o.d,0,0,o.d,0,0);draw(o)}}
+function progress(o){const r=document.getElementById(o.id).getBoundingClientRect(),travel=document.getElementById(o.id).offsetHeight-innerHeight;return clamp(-r.top/Math.max(1,travel))}
+function update(){for(const o of Object.values(contexts)){o.p=progress(o);document.getElementById(o.pct).textContent=String(Math.round(o.p*100)).padStart(2,'0')+'%';document.getElementById(o.bar).style.width=(o.p*100)+'%';draw(o)}}
+function star(ctx,x,y,r,rot,color){ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.fillStyle=color;ctx.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,rr=i%2?r*.22:r;ctx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}ctx.closePath();ctx.fill();ctx.restore()}
+function night(o){
+ const {ctx:c,w:W,h:H,p}=o;c.clearRect(0,0,W,H);
+ const bg=c.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#06132c');bg.addColorStop(.58,'#173c68');bg.addColorStop(1,'#101c32');c.fillStyle=bg;c.fillRect(0,0,W,H);
+ // Soft, swirling brush strokes appear progressively across the sky.
+ const swirls=[[.25,.32,.22,.09,1.5,'#e6c96e'],[.65,.38,.27,.1,1.8,'#4f9ac0'],[.48,.19,.17,.065,1.4,'#d4b968'],[.84,.25,.12,.055,1.6,'#82b7c9'],[.17,.48,.13,.045,1.5,'#e4d18a']];
+ swirls.forEach((s,j)=>{const a=ease((p-(.05+j*.09))/.4);if(a<=0)return;c.save();c.globalAlpha=a*.85;c.translate(W*s[0],H*s[1]);c.scale(W/900,H/700);for(let k=0;k<4;k++){c.beginPath();c.ellipse(0,0,900*s[2]*(1-k*.16),700*s[3]*(1-k*.16),s[4],.15+k*.5,Math.PI*1.7+k*.3);c.strokeStyle=k%2?'#6caac4':s[5];c.lineWidth=9-k*1.4;c.globalAlpha=a*(.65-k*.1);c.stroke()}c.restore()});
+ const moon=ease((p-.12)/.22);if(moon){c.globalAlpha=moon;star(c,W*.82,H*.2,Math.min(W,H)*.045,0,'#ffe99b');c.beginPath();c.arc(W*.82,H*.2,Math.min(W,H)*.065,0,Math.PI*2);c.strokeStyle='#f5d985';c.lineWidth=2;c.stroke();c.globalAlpha=1}
+ for(let i=0;i<32;i++){const x=((i*137)%997)/997*W,y=((i*83)%613)/613*H*.68,a=ease((p-.08-i*.002)/.13);if(a){c.globalAlpha=a;c.fillStyle='#ffe8a3';c.beginPath();c.arc(x,y,1.2+(i%4)*.45,0,Math.PI*2);c.fill();c.globalAlpha=1}}
+ const hill=ease((p-.48)/.2);if(hill){c.globalAlpha=hill;c.fillStyle='#142b47';c.beginPath();c.moveTo(0,H*.75);for(let i=0;i<=10;i++)c.lineTo(W*i/10,H*(.65+Math.sin(i*1.7)*.055));c.lineTo(W,H);c.lineTo(0,H);c.fill();c.globalAlpha=1}
+ const town=ease((p-.58)/.2);if(town){c.globalAlpha=town;const base=H*.84;for(let i=0;i<14;i++){const x=W*i/14,bw=W*(.025+(i%3)*.012),bh=H*(.04+(i*7%9)*.012);c.fillStyle=i%2?'#101c2e':'#1a2940';c.fillRect(x,base-bh,bw,bh);c.fillStyle='#f1d17d';c.fillRect(x+bw*.4,base-bh*.55,3,5)}c.globalAlpha=1}
+ const tree=ease((p-.68)/.2);if(tree){c.globalAlpha=tree;c.fillStyle='#101d2a';c.beginPath();c.moveTo(W*.14,H);c.bezierCurveTo(W*.02,H*.7,W*.2,H*.48,W*.14,H*.2);c.bezierCurveTo(W*.3,H*.52,W*.2,H*.8,W*.25,H);c.fill();c.globalAlpha=1}
+}
+function sakura(o){
+ const {ctx:c,w:W,h:H,p}=o;c.clearRect(0,0,W,H);
+ const bg=c.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#e9aebf');bg.addColorStop(.48,'#f4cbd5');bg.addColorStop(1,'#75566a');c.fillStyle=bg;c.fillRect(0,0,W,H);
+ const bloom=ease((p-.08)/.72),ground=ease((p-.62)/.25);
+ // distant soft sun and layered garden silhouettes
+ c.globalAlpha=.55;c.fillStyle='#fff0dc';c.beginPath();c.arc(W*.78,H*.35,Math.min(W,H)*.12,0,Math.PI*2);c.fill();c.globalAlpha=1;
+ c.fillStyle='#806176';c.beginPath();c.moveTo(0,H*.82);c.quadraticCurveTo(W*.5,H*.72,W,H*.83);c.lineTo(W,H);c.lineTo(0,H);c.fill();
+ // trunk and branching limbs grow with scroll
+ c.save();c.lineCap='round';c.strokeStyle='#44303b';c.lineWidth=Math.max(7,W*.018);c.beginPath();c.moveTo(W*.2,H);c.quadraticCurveTo(W*.27,H*.63,W*.43,H*.48);c.quadraticCurveTo(W*.58,H*.32,W*.73,H*.22);c.stroke();
+ const branches=[[[.36,.57],[.26,.42],[.1,.34]],[[.43,.48],[.43,.3],[.34,.2]],[[.52,.4],[.64,.28],[.83,.31]],[[.61,.32],[.68,.16],[.62,.09]],[[.29,.68],[.15,.58],[.05,.57]],[[.7,.26],[.84,.16],[.96,.12]]];
+ branches.forEach((b,i)=>{const a=ease((p-.12-i*.035)/.48);if(!a)return;c.globalAlpha=a;c.lineWidth=Math.max(2,W*.007);c.beginPath();c.moveTo(W*b[0][0],H*b[0][1]);c.quadraticCurveTo(W*((b[0][0]+b[2][0])/2),H*((b[0][1]+b[2][1])/2-.04),W*b[2][0],H*b[2][1]);c.stroke()});c.restore();
+ // clusters of five-petal sakura blossoms unfurl across branch tips
+ const clusters=[[.1,.34],[.34,.2],[.62,.09],[.83,.31],[.96,.12],[.05,.57],[.73,.22],[.48,.36],[.25,.43],[.68,.16],[.88,.2]];
+ clusters.forEach((pt,i)=>{const a=ease((p-.2-i*.035)/.42);if(!a)return;const x=W*pt[0],y=H*pt[1];for(let k=0;k<5;k++){const ang=k*Math.PI*2/5;c.save();c.translate(x+Math.cos(ang)*Math.min(W,H)*.018,y+Math.sin(ang)*Math.min(W,H)*.018);c.rotate(ang);c.globalAlpha=a*.9;c.fillStyle=i%2?'#fff0f2':'#ffdce5';c.beginPath();c.ellipse(0,0,Math.min(W,H)*.019,Math.min(W,H)*.011,0,0,Math.PI*2);c.fill();c.restore()}c.globalAlpha=a;c.fillStyle='#d69a62';c.beginPath();c.arc(x,y,2.2,0,Math.PI*2);c.fill();c.globalAlpha=1});
+ // drifting petals: positions derive from scroll, so no heavy always-on animation
+ for(let i=0;i<26;i++){const t=(p*1.8+i*.071)%1,x=((i*73)%101)/101*W+Math.sin(p*8+i)*W*.035,y=H*(.2+t*.72);c.save();c.translate(x,y);c.rotate(p*4+i);c.globalAlpha=.2+.55*bloom;c.fillStyle=i%2?'#fff0f4':'#f28eae';c.beginPath();c.ellipse(0,0,3.2,6,0,0,Math.PI*2);c.fill();c.restore()}
+ c.globalAlpha=1;
+}
+function draw(o){if(o.id==='nightScroll')night(o);else sakura(o)}
+let queued=false;function requestUpdate(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;update()})}
+addEventListener('scroll',requestUpdate,{passive:true});addEventListener('resize',()=>{resize();requestUpdate()},{passive:true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)requestUpdate()});
+setup();
+})();
+</script>
+
+</body></html>
