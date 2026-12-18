@@ -1,0 +1,70 @@
+name: Install design and animation skills
+
+on:
+  push:
+    branches:
+      - build/generative-dream
+    paths:
+      - .github/workflows/install-design-skills.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: install-design-skills-build-generative-dream
+  cancel-in-progress: false
+
+jobs:
+  install-skills:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the project branch
+        uses: actions/checkout@v4
+        with:
+          ref: build/generative-dream
+          persist-credentials: true
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.20.0
+
+      - name: Verify project source
+        run: node tools/verify-project.mjs
+
+      - name: Install Design DNA
+        run: npx --yes skills add zanwei/design-dna --all --agent claude-code -y
+
+      - name: Install Genjutsu (cast, paint, bunshin)
+        run: npx --yes skills add https://genjutsu.athevon.dev --all --agent claude-code -y
+
+      - name: Install official GSAP skills
+        run: npx --yes skills add greensock/gsap-skills --all --agent claude-code -y
+
+      - name: Install Three.js, GLSL, and particle skills
+        run: npx --yes skills add iart-ai/webgl-animation-skills --all --agent claude-code -y
+
+      - name: Install LottieFiles motion design
+        run: npx --yes skills add LottieFiles/motion-design-skill --all --agent claude-code -y
+
+      - name: Install Lottie runtime integration skill
+        run: npx --yes skills add iart-ai/web-animation-skills --skill lottie-animation --agent claude-code -y
+
+      - name: Confirm installed skills
+        run: |
+          npx --yes skills list
+          test -s skills-lock.json
+          find .claude/skills -name SKILL.md -print
+
+      - name: Commit installed skills and lockfile
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .claude/skills skills-lock.json
+          if git diff --cached --quiet; then
+            echo "No skill files changed."
+          else
+            git commit -m "Install design and animation agent skills"
+            git push origin HEAD:build/generative-dream
+          fi
