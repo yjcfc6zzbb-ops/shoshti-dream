@@ -35,6 +35,7 @@ html,body{margin:0;width:100%;background:#09070e;color:#fff;font-family:Cairo,sy
 .final-mark{display:block;margin-top:24px;font:18px Georgia,serif;letter-spacing:.35em;color:#edc3ce}.fallback{display:none;position:absolute;z-index:3;left:14px;right:14px;bottom:calc(30% + env(safe-area-inset-bottom));max-width:340px;margin:auto;place-items:center;text-align:center;padding:10px 14px;border:1px solid #ffffff35;border-radius:12px;background:#160e1acc;backdrop-filter:blur(10px);color:#ffe6ed;font-size:11px}
 @media(max-width:600px){.journey{height:540svh}.stage{min-height:520px}.topline{font-size:7px;letter-spacing:.1em;top:calc(16px + env(safe-area-inset-top))}.season-badge{top:calc(48px + env(safe-area-inset-top));font-size:10px}.butterfly{width:43px;height:43px;top:21%;right:11%}.copy{left:5%;right:5%;bottom:calc(19% + env(safe-area-inset-bottom))}.season-text h2{font-size:42px}.season-text p{font-size:11px}.hud{left:14px;right:14px;bottom:calc(20px + env(safe-area-inset-bottom))}.scroll-cue{display:none}}
 @media(prefers-reduced-motion:reduce){.scroll-note i{display:none}.weather-dot{animation:none;display:none}}
+.pixel-float{position:absolute;z-index:4;opacity:0;pointer-events:none;image-rendering:pixelated;filter:drop-shadow(0 3px 8px #12091a88)}#pixelCat{width:76px;height:58px;left:10%;bottom:27%}#pixelHeart{width:30px;height:27px;left:24%;top:34%}#pixelStar{width:30px;height:30px;right:18%;bottom:36%}.butterfly{image-rendering:pixelated;filter:drop-shadow(0 3px 5px #38bdf855)}
 </style></head>
 <body>
 <section class="intro"><div class="intro-inner"><div class="kicker">A LITTLE UNIVERSE · MADE FOR SHOUSHTI</div><h1>في كل وردة<br>حكاية بتشبهك</h1><p>ابدئي من أول بتلة… وخلي السكرول يحكي الباقي</p><div class="scroll-note">انزلي بهدوء لتبدأ الحكاية <i></i></div></div></section>
@@ -42,7 +43,9 @@ html,body{margin:0;width:100%;background:#09070e;color:#fff;font-family:Cairo,sy
 <div class="bg-layer bg-spring" id="bgSpring"></div><div class="bg-layer bg-summer" id="bgSummer"></div><div class="bg-layer bg-autumn" id="bgAutumn"></div><div class="bg-layer bg-winter" id="bgWinter"></div><div class="scrim"></div><div class="weather" id="weather" aria-hidden="true"></div>
 <canvas id="roseCanvas" aria-label="بوكيه ورد يتكوّن تدريجيًا من الجزيئات مع التمرير"></canvas>
 <div class="topline"><span>SHOSHTI DREAM</span><span>A REAL BOUQUET · FOUR SEASONS</span></div><div class="season-badge" id="seasonBadge">الربيع</div>
-<svg class="butterfly" id="butterfly" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 32C24 18 8 14 8 28c0 10 12 14 24 4Z" fill="#7dd3fc"/><path d="M32 32c8-14 24-18 24-4 0 10-12 14-24 4Z" fill="#0ea5e9"/><path d="M32 34c-6 6-14 14-10 20 5 6 10-4 10-20Z" fill="#bae6fd"/><path d="M32 34c6 6 14 14 10 20-5 6-10-4-10-20Z" fill="#38bdf8"/><rect x="30.5" y="22" width="3" height="22" rx="1.5" fill="#0f172a"/></svg>
+<svg class="butterfly" id="butterfly" viewBox="0 0 32 32" fill="none" aria-hidden="true" shape-rendering="crispEdges"><g fill="#8bdcff"><rect x="3" y="5" width="8" height="7"/><rect x="1" y="12" width="10" height="6"/><rect x="21" y="5" width="8" height="7"/><rect x="21" y="12" width="10" height="6"/><rect x="7" y="19" width="6" height="6"/><rect x="19" y="19" width="6" height="6"/></g><rect x="15" y="7" width="2" height="18" fill="#24364b"/><rect x="12" y="3" width="2" height="5" fill="#d5f3ff"/><rect x="18" y="3" width="2" height="5" fill="#d5f3ff"/></svg><svg class="pixel-float" id="pixelCat" viewBox="0 0 32 24" aria-hidden="true"><g shape-rendering="crispEdges" fill="#29202d"><rect x="5" y="5" width="4" height="5"/><rect x="23" y="5" width="4" height="5"/><rect x="7" y="8" width="18" height="11"/><rect x="3" y="13" width="5" height="4"/><rect x="24" y="13" width="5" height="4"/><rect x="9" y="18" width="4" height="4"/><rect x="20" y="18" width="4" height="4"/></g><g fill="#f6c4cf" shape-rendering="crispEdges"><rect x="10" y="11" width="2" height="2"/><rect x="20" y="11" width="2" height="2"/><rect x="15" y="14" width="3" height="2"/></g></svg>
+<svg class="pixel-float" id="pixelHeart" viewBox="0 0 20 18" aria-hidden="true"><path shape-rendering="crispEdges" fill="#ff9bb8" d="M2 2h6v3h4V2h6v6h-3v3h-3v3H8v-3H5V8H2z"/></svg>
+<svg class="pixel-float" id="pixelStar" viewBox="0 0 20 20" aria-hidden="true"><path shape-rendering="crispEdges" fill="#ffe39b" d="M8 0h4v6h4v4h-4v4H8v-4H4V6h4z"/></svg>
 <div class="copy"><div class="eyebrow">A ROSE MADE OF LITTLE MOMENTS</div>
 <div class="season-text" id="tSpring"><h2>الربيع</h2><p>هون بلشت البذرة تكبر لحالها من أول حديث بيننا شوشتي</p></div>
 <div class="season-text" id="tSummer"><h2>الصيف</h2><p>أيام دافية وحكايات ما بتخلص حتى لو فرق الوقت ساعتين</p></div>
@@ -56,169 +59,135 @@ html,body{margin:0;width:100%;background:#09070e;color:#fff;font-family:Cairo,sy
 const canvas=document.querySelector('#roseCanvas'),ctx=canvas.getContext('2d',{alpha:true});
 const mobile=matchMedia('(max-width:700px)').matches,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const stage=document.querySelector('#stage'),fallback=document.querySelector('#fallback');
-const state={gather:0};let W=0,H=0,D=1,points=[],raf=0,clock=0,resizeObserver;
+const state={gather:0};let W=0,H=0,D=1,resizeObserver;
+const SW=180,SH=300;
+const sprite=document.createElement('canvas');sprite.width=SW;sprite.height=SH;
+const sctx=sprite.getContext('2d',{willReadFrequently:true});
+let imageData=sctx.createImageData(SW,SH),pixels=[];
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const ease=v=>{v=clamp(v);return v*v*(3-2*v)};
-const rnd=(a,b)=>a+Math.random()*(b-a);
-function add(x,y,type,size,palette=0){
- const seed=Math.random(),angle=rnd(0,Math.PI*2),radius=rnd(.18,.82);
- points.push({x,y,type,size,palette,seed,angle,radius,phase:rnd(0,Math.PI*2),drift:rnd(.3,1.5)});
-}
-function buildRose(){
- points=[];
- // A full, overlapping bouquet: seven large blooms arranged in a rounded dome.
- const blooms=[
-  {x:.50,y:.315,r:.158,palette:0},
-  {x:.345,y:.405,r:.137,palette:1},
-  {x:.655,y:.405,r:.137,palette:2},
-  {x:.405,y:.235,r:.126,palette:3},
-  {x:.595,y:.235,r:.126,palette:4},
-  {x:.475,y:.475,r:.116,palette:2},
-  {x:.565,y:.465,r:.116,palette:1}
- ];
- const perPetal=mobile?10:15;
- blooms.forEach((b,bi)=>{
-  const layers=[
-   {base:.02,len:.34,width:.48,count:9},
-   {base:.22,len:.38,width:.40,count:9},
-   {base:.45,len:.34,width:.32,count:8},
-   {base:.68,len:.25,width:.25,count:7}
-  ];
-  layers.forEach((layer,li)=>{
-   for(let i=0;i<layer.count;i++){
-    const a=i*Math.PI*2/layer.count+li*.24+bi*.13;
-    for(let k=0;k<perPetal;k++){
-     const t=Math.random(),side=rnd(-1,1)*layer.width*Math.sin(Math.PI*t);
-     const rr=b.r*(layer.base+layer.len*t);
-     const ang=a+side;
-     const x=b.x+Math.cos(ang)*rr;
-     const y=b.y+Math.sin(ang)*rr*.78;
-     add(x,y,li===3?'inner':'petal',rnd(1.05,2.0),b.palette);
-    }
-   }
-  });
-  // Dense golden pollen hearts make each bloom read as a flower, not a dot.
-  for(let i=0;i<(mobile?45:70);i++){
-   const a=Math.random()*Math.PI*2,rr=Math.sqrt(Math.random())*b.r*.105;
-   add(b.x+Math.cos(a)*rr,b.y+Math.sin(a)*rr*.78,'gold',rnd(1.0,1.8),b.palette);
-  }
- });
- const line=(x1,y1,x2,y2,n,type,size,palette=0)=>{
-  for(let i=0;i<n;i++){const t=Math.random();add(x1+(x2-x1)*t+rnd(-.001,.001),y1+(y2-y1)*t,type,rnd(size*.7,size*1.25),palette)}
- };
- // Stems meet inside the wrapping paper.
- blooms.forEach((b,i)=>line(b.x,b.y+b.r*.48,.5+(b.x-.5)*.22,.755,mobile?46:70,'stem',1.35,i));
- // Broad leaf silhouettes, made from particles around a curved centerline.
- const leaf=(x1,y1,x2,y2,n,palette=0)=>{
-  const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),nx=-dy/len,ny=dx/len;
-  for(let i=0;i<n;i++){
-   const t=Math.random(),w=(Math.random()*2-1)*.027*Math.sin(Math.PI*t);
-   add(x1+dx*t+nx*w,y1+dy*t+ny*w,'leaf',rnd(1.0,1.8),palette);
-  }
-  line(x1,y1,x2,y2,mobile?15:24,'vein',.85,palette);
- };
- leaf(.49,.64,.30,.53, mobile?90:145,0);
- leaf(.51,.65,.70,.53, mobile?90:145,1);
- leaf(.47,.69,.37,.62, mobile?65:105,2);
- leaf(.53,.69,.63,.62, mobile?65:105,3);
- // A few outer petals/leaves frame the silhouette.
- leaf(.36,.50,.27,.44,mobile?45:75,1);
- leaf(.64,.50,.73,.44,mobile?45:75,2);
- // Small sparkles stay outside the bouquet.
- for(let i=0;i<(mobile?28:45);i++){
-  const a=Math.random()*Math.PI*2,rr=rnd(.29,.39);
-  add(.5+Math.cos(a)*rr,.34+Math.sin(a)*rr*.62,'spark',rnd(.55,1.0));
+const colors={wine:'#76233f',red:'#a92e4d',rose:'#d84d70',pink:'#f184a0',light:'#ffc0cf',cream:'#ffe0d2',gold:'#ffd36e',leaf:'#315d42',leaf2:'#56814f',vein:'#a2b66d',paper:'#f0d2c3',paper2:'#d7a3a0',paper3:'#ad707f',ribbon:'#a83d5e'};
+function put(x,y,c){x=Math.round(x);y=Math.round(y);if(x>=0&&x<SW&&y>=0&&y<SH)sctx.fillStyle=c,sctx.fillRect(x,y,1,1)}
+function ellipse(cx,cy,rx,ry,c,angle=0){
+ const ca=Math.cos(angle),sa=Math.sin(angle),extent=Math.max(rx,ry)+2;
+ for(let y=Math.floor(cy-extent);y<=cy+extent;y++)for(let x=Math.floor(cx-extent);x<=cx+extent;x++){
+  const dx=x-cx,dy=y-cy,u=dx*ca+dy*sa,v=-dx*sa+dy*ca;
+  if((u*u)/(rx*rx)+(v*v)/(ry*ry)<=1)put(x,y,c);
  }
+}
+function line(x1,y1,x2,y2,c,width=2){
+ const n=Math.ceil(Math.max(Math.abs(x2-x1),Math.abs(y2-y1))*1.5);
+ for(let i=0;i<=n;i++){const t=i/n,x=x1+(x2-x1)*t,y=y1+(y2-y1)*t;for(let yy=-width;yy<=width;yy++)for(let xx=-width;xx<=width;xx++)if(xx*xx+yy*yy<=width*width+1)put(x+xx,y+yy,c)}
+}
+function polygon(pts,c){
+ const minX=Math.floor(Math.min(...pts.map(p=>p[0]))),maxX=Math.ceil(Math.max(...pts.map(p=>p[0])));
+ const minY=Math.floor(Math.min(...pts.map(p=>p[1]))),maxY=Math.ceil(Math.max(...pts.map(p=>p[1])));
+ for(let y=minY;y<=maxY;y++)for(let x=minX;x<=maxX;x++){
+  let inside=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){
+   const a=pts[i],b=pts[j];if(((a[1]>y)!==(b[1]>y))&&(x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0]))inside=!inside;
+  }if(inside)put(x,y,c);
+ }
+}
+function bloom(cx,cy,r,variant){
+ const palette=variant%3===0?[colors.wine,colors.red,colors.rose,colors.pink,colors.light]:variant%3===1?[colors.red,'#c33e5c','#ed7189','#ff9eae','#ffd0d4']:[ '#682342','#9e315c','#ca5681','#e987ad','#f7bfd1'];
+ // Eight broad, overlapping pixel petals; each has a darker outer edge and a lit inner face.
+ for(let layer=0;layer<3;layer++){
+  const count=layer===0?8:7;
+  for(let i=0;i<count;i++){
+   const a=i*Math.PI*2/count+layer*.31+variant*.17;
+   const distance=r*(layer===0?.48:layer===1?.37:.23);
+   const px=cx+Math.cos(a)*distance,py=cy+Math.sin(a)*distance*.78;
+   const rot=a+Math.PI/2;
+   ellipse(px,py,r*(layer===0?.42:layer===1?.36:.29),r*(layer===0?.27:layer===1?.24:.20),palette[layer],rot);
+   ellipse(px-Math.cos(a)*2,py-Math.sin(a)*2,r*.24,r*.14,palette[Math.min(layer+1,4)],rot);
+  }
+ }
+ ellipse(cx,cy,r*.22,r*.19,colors.wine);
+ ellipse(cx-1,cy-1,r*.13,r*.12,colors.gold);
+ for(let i=0;i<12;i++){const a=i*Math.PI/6;put(cx+Math.round(Math.cos(a)*r*.11),cy+Math.round(Math.sin(a)*r*.09),colors.cream)}
+}
+function leaf(cx,cy,rx,ry,angle){
+ ellipse(cx,cy,rx,ry,colors.leaf,angle);
+ ellipse(cx,cy,rx*.64,ry*.54,colors.leaf2,angle);
+ line(cx-Math.cos(angle)*rx*.75,cy-Math.sin(angle)*rx*.75,cx+Math.cos(angle)*rx*.75,cy+Math.sin(angle)*rx*.75,colors.vein,0);
+}
+function buildPixelBouquet(){
+ sctx.clearRect(0,0,SW,SH);
+ // Seven large rose heads overlap to form one dense, unmistakable bouquet.
+ bloom(90,83,29,0);bloom(58,102,25,1);bloom(122,102,25,2);
+ bloom(69,55,23,2);bloom(111,55,23,1);bloom(78,125,21,0);bloom(104,124,21,2);
+ // Stems and broad leaves.
+ line(90,112,91,225,colors.leaf,2);line(58,120,83,222,colors.leaf,2);line(122,120,99,222,colors.leaf,2);
+ line(69,75,86,216,colors.leaf,2);line(111,75,96,216,colors.leaf,2);
+ leaf(57,160,20,8,-.48);leaf(123,160,20,8,.48);leaf(67,190,17,7,-.3);leaf(113,190,17,7,.3);
+ leaf(43,132,15,7,-.7);leaf(137,132,15,7,.7);
+ // Layered, tapered paper wrap with crisp folded edges.
+ polygon([[34,143],[146,143],[111,265],[90,279],[69,265]],colors.paper);
+ polygon([[34,143],[69,265],[82,222],[64,166]],'#f8e1d5');
+ polygon([[146,143],[111,265],[99,222],[118,166]],colors.paper3);
+ polygon([[58,151],[90,262],[74,250]],colors.paper2);
+ polygon([[122,151],[90,262],[106,250]],'#e6b9ae');
+ line(45,151,75,247,colors.cream,0);line(135,151,105,247,'#f7d8c8',0);
+ // Pixel bow: two loops, tails, and a bright knot.
+ polygon([[89,220],[62,207],[54,213],[65,226],[84,230]],colors.ribbon);
+ polygon([[91,220],[118,207],[126,213],[115,226],[96,230]],colors.ribbon);
+ polygon([[87,226],[73,246],[80,249],[92,232]],'#8c304f');
+ polygon([[93,226],[107,246],[100,249],[88,232]],'#8c304f');
+ ellipse(90,224,5,5,colors.cream);
+ // Tiny stitched details on the wrap.
+ for(let x=79;x<102;x+=5)put(x,253,colors.cream);
+ // Extract only opaque pixels; every pixel is a real square in the finished sprite.
+ const data=sctx.getImageData(0,0,SW,SH).data;pixels=[];
+ for(let y=0;y<SH;y++)for(let x=0;x<SW;x++){const i=(y*SW+x)*4;if(data[i+3]>0){pixels.push({x,y,r:data[i],g:data[i+1],b:data[i+2],a:data[i+3],sx:Math.random()*SW,sy:Math.random()*SH})}}
 }
 function resize(){
  const rect=canvas.getBoundingClientRect();W=rect.width;H=rect.height;
  D=Math.min(devicePixelRatio||1,mobile?1.5:2);canvas.width=Math.round(W*D);canvas.height=Math.round(H*D);
- ctx.setTransform(D,0,0,D,0,0);buildRose();
-}
-function color(p){
- if(p.type==='gold'||p.type==='spark')return p.seed>.5?'#ffe5a8':'#f6bd70';
- if(p.type==='stem')return p.seed>.5?'#71966a':'#426b4c';
- if(p.type==='leaf')return p.seed>.5?'#8bad78':'#527c58';
- if(p.type==='vein')return '#b6c58a';
- if(p.type==='ribbon')return p.seed>.5?'#f5d39b':'#c88b70';
- const palettes=[
-  ['#9e2851','#bd3c69','#e56c91','#f39ab0','#f8c0cb'],
-  ['#a8324b','#d14b5d','#ed8290','#f5a6aa','#f8c5bd'],
-  ['#8d315b','#b94c7d','#d879a1','#eaa1bb','#f3c1d0'],
-  ['#a83b50','#cf5b68','#e9858a','#f2afb0','#f7ccbf'],
-  ['#8f3151','#b84b69','#d9778c','#eda3ad','#f5c4c8']
- ];
- if(p.type==='inner')return palettes[p.palette%5][Math.floor(p.seed*2)];
- return palettes[p.palette%5][Math.floor(p.seed*5)];
-}
-function drawWrapping(gather){
- if(gather<.02)return;
- const g=clamp((gather-.12)/.88);
- ctx.save();ctx.globalAlpha=g;
- // Soft shadow beneath the bouquet.
- ctx.fillStyle='rgba(12,5,14,.24)';ctx.beginPath();ctx.ellipse(W*.5,H*.755,W*.19,H*.035,0,0,Math.PI*2);ctx.fill();
- // Main folded cone: broad at the flowers, narrowing toward the tied base.
- const paper=ctx.createLinearGradient(W*.31,H*.55,W*.64,H*.85);
- paper.addColorStop(0,'#f4d9ce');paper.addColorStop(.48,'#d9a9a5');paper.addColorStop(1,'#a96f7b');
- ctx.fillStyle=paper;ctx.strokeStyle='rgba(255,238,225,.72)';ctx.lineWidth=1.2;
- ctx.beginPath();ctx.moveTo(W*.29,H*.555);ctx.quadraticCurveTo(W*.5,H*.585,W*.71,H*.555);ctx.lineTo(W*.565,H*.845);ctx.quadraticCurveTo(W*.5,H*.87,W*.435,H*.845);ctx.closePath();ctx.fill();ctx.stroke();
- // Side folds give the wrap its unmistakable layered-paper shape.
- ctx.fillStyle='rgba(255,241,228,.48)';ctx.beginPath();ctx.moveTo(W*.29,H*.555);ctx.lineTo(W*.435,H*.845);ctx.lineTo(W*.465,H*.77);ctx.closePath();ctx.fill();
- ctx.fillStyle='rgba(92,43,63,.16)';ctx.beginPath();ctx.moveTo(W*.71,H*.555);ctx.lineTo(W*.565,H*.845);ctx.lineTo(W*.535,H*.77);ctx.closePath();ctx.fill();
- ctx.strokeStyle='rgba(255,238,225,.48)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(W*.34,H*.59);ctx.lineTo(W*.46,H*.80);ctx.moveTo(W*.66,H*.59);ctx.lineTo(W*.54,H*.80);ctx.stroke();
- // Satin bow and knot, placed over the gathered stems.
- const bx=W*.5,by=H*.715;
- ctx.fillStyle='#9d405d';ctx.strokeStyle='#f5d0c2';ctx.lineWidth=1;
- ctx.beginPath();ctx.moveTo(bx-3,by);ctx.bezierCurveTo(bx-55,by-39,bx-54,by+20,bx-5,by+5);ctx.bezierCurveTo(bx-18,by+29,bx-12,by+41,bx,by+12);ctx.bezierCurveTo(bx+12,by+41,bx+18,by+29,bx+5,by+5);ctx.bezierCurveTo(bx+54,by+20,bx+55,by-39,bx+3,by);ctx.closePath();ctx.fill();ctx.stroke();
- ctx.fillStyle='#f2c9b8';ctx.beginPath();ctx.ellipse(bx,by+3,6,8,0,0,Math.PI*2);ctx.fill();
- ctx.restore();
+ ctx.setTransform(D,0,0,D,0,0);buildPixelBouquet();
 }
 function render(){
- const t=performance.now()*.001;
  const gather=reduced?1:ease(state.gather),scatter=1-gather;
- ctx.clearRect(0,0,W,H);
- const g=ctx.createRadialGradient(W*.5,H*.40,2,W*.5,H*.43,Math.max(W,H)*.62);
- g.addColorStop(0,'rgba(245,173,197,.12)');g.addColorStop(.5,'rgba(90,34,65,.06)');g.addColorStop(1,'rgba(5,4,10,0)');
- ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
- const zoom=1+.025*gather;
- ctx.save();ctx.translate(W*.5,H*.48);ctx.scale(zoom,zoom);ctx.translate(-W*.5,-H*.48);
- for(const p of points){
-  const sx=W*(.5+Math.cos(p.angle+t*.12*p.drift)*(.12+p.radius*.38));
-  const sy=H*(.43+Math.sin(p.angle+t*.10*p.drift)*(.10+p.radius*.36));
-  const curl=Math.sin(t*1.25+p.phase)*scatter*(mobile?1.3:2.0);
-  const x=sx+(p.x*W-sx)*gather+curl;
-  const y=sy+(p.y*H-sy)*gather+Math.cos(t+p.phase)*scatter*(mobile?1.2:1.8);
-  ctx.globalAlpha=.22+.78*gather;ctx.fillStyle=color(p);
-  ctx.beginPath();ctx.arc(x,y,p.size*(.72+.28*gather),0,Math.PI*2);ctx.fill();
+ imageData.data.fill(0);
+ for(const p of pixels){
+  const x=Math.round(p.sx+(p.x-p.sx)*gather),y=Math.round(p.sy+(p.y-p.sy)*gather);
+  if(x<0||x>=SW||y<0||y>=SH)continue;
+  const i=(y*SW+x)*4;imageData.data[i]=p.r;imageData.data[i+1]=p.g;imageData.data[i+2]=p.b;imageData.data[i+3]=Math.round(p.a*(.35+.65*gather));
  }
- ctx.restore();ctx.globalAlpha=1;
- drawWrapping(gather);
+ sctx.putImageData(imageData,0,0);
+ ctx.clearRect(0,0,W,H);
+ const scale=Math.min(W*.84/SW,H*.72/SH),dw=SW*scale,dh=SH*scale;
+ const dx=(W-dw)/2,dy=H*.40-dh*.48;
+ ctx.imageSmoothingEnabled=false;ctx.drawImage(sprite,dx,dy,dw,dh);
+ // Soft pixel glints are sparse and only drawn after the bouquet has formed.
+ if(gather>.72){
+  const t=performance.now()*.001;
+  for(let i=0;i<7;i++){const a=t*.55+i*2.4,x=W*.5+Math.cos(a)*W*.34,y=H*.39+Math.sin(a*1.3)*H*.22;ctx.globalAlpha=.25+.35*Math.sin(t*2+i);ctx.fillStyle='#ffe7a1';ctx.fillRect(Math.round(x/4)*4,Math.round(y/4)*4,4,4)}
+  ctx.globalAlpha=1;
+ }
 }
 let drawPending=false;
-function requestDraw(){
- if(drawPending)return;
- drawPending=true;
- requestAnimationFrame(()=>{drawPending=false;render()});
-}
+function requestDraw(){if(drawPending)return;drawPending=true;requestAnimationFrame(()=>{drawPending=false;render()})}
 function setupScroll(){
  if(!window.gsap||!window.ScrollTrigger){fallback.style.display='grid';return}
  gsap.registerPlugin(ScrollTrigger);
  const badge=document.querySelector('#seasonBadge'),percent=document.querySelector('#percent'),hud=document.querySelector('#hudProgress');
- const tl=gsap.timeline({scrollTrigger:{trigger:'#journey',start:'top top',end:'bottom bottom',scrub:1.05,pin:'#stage',pinSpacing:false,invalidateOnRefresh:true,onUpdate:self=>{requestDraw();
-  const p=self.progress;percent.textContent=String(Math.round(p*100)).padStart(2,'0')+'%';hud.style.width=(p*100)+'%';
+ const tl=gsap.timeline({scrollTrigger:{trigger:'#journey',start:'top top',end:'bottom bottom',scrub:1.05,pin:'#stage',pinSpacing:false,invalidateOnRefresh:true,onUpdate:self=>{
+  requestDraw();const p=self.progress;percent.textContent=String(Math.round(p*100)).padStart(2,'0')+'%';hud.style.width=(p*100)+'%';
   const season=p<.45?'spring':p<.67?'summer':p<.89?'autumn':'winter';
   badge.textContent=({spring:'الربيع',summer:'الصيف',autumn:'الخريف',winter:'الشتاء'})[season];stage.className='stage mood-'+season;
  }}});
  gsap.set('#tSummer,#tAutumn,#tWinter',{opacity:0,y:22});
- // Particles begin widely scattered and are drawn inward to form the rose.
  tl.to(state,{gather:1,duration:1.75,ease:'none'},.15)
  .to('#bgSummer',{opacity:1,duration:.35,ease:'none'},2.05).to('#tSpring',{opacity:0,y:-22,duration:.22,ease:'none'},2.02).to('#tSummer',{opacity:1,y:0,duration:.25,ease:'none'},2.24).to('#butterfly',{x:-145,y:55,rotation:-12,scale:1.06,duration:.55,ease:'none'},2.0)
+ .to('#pixelCat',{opacity:1,y:-22,duration:.35,ease:'none'},2.25).to('#pixelHeart',{opacity:1,scale:1.15,duration:.25,ease:'none'},2.4)
  .to('#bgAutumn',{opacity:1,duration:.35,ease:'none'},3.05).to('#tSummer',{opacity:0,y:-22,duration:.22,ease:'none'},3.02).to('#tAutumn',{opacity:1,y:0,duration:.25,ease:'none'},3.24).to('#butterfly',{x:-35,y:142,rotation:10,scale:.94,duration:.55,ease:'none'},3.02)
- .to('#bgWinter',{opacity:1,duration:.35,ease:'none'},4.05).to('#tAutumn',{opacity:0,y:-22,duration:.22,ease:'none'},4.02).to('#tWinter',{opacity:1,y:0,duration:.25,ease:'none'},4.24).to('#butterfly',{x:-175,y:12,rotation:-7,scale:1.02,duration:.55,ease:'none'},4.02);
+ .to('#pixelCat',{opacity:0,x:30,duration:.3,ease:'none'},3.1).to('#pixelHeart',{opacity:0,scale:.5,duration:.25,ease:'none'},3.18).to('#pixelStar',{opacity:1,rotation:90,scale:1.2,duration:.3,ease:'none'},3.25)
+ .to('#bgWinter',{opacity:1,duration:.35,ease:'none'},4.05).to('#tAutumn',{opacity:0,y:-22,duration:.22,ease:'none'},4.02).to('#tWinter',{opacity:1,y:0,duration:.25,ease:'none'},4.24).to('#butterfly',{x:-175,y:12,rotation:-7,scale:1.02,duration:.55,ease:'none'},4.02)
+ .to('#pixelStar',{opacity:0,y:-35,duration:.3,ease:'none'},4.2);
  ScrollTrigger.refresh();
 }
 try{resize();resizeObserver=new ResizeObserver(()=>{resize();requestDraw()});resizeObserver.observe(canvas);setupScroll();requestDraw()}
 catch(error){fallback.style.display='grid';fallback.textContent='تعذر تشغيل المشهد: '+error.message;console.error(error)}
-addEventListener('pagehide',()=>{cancelAnimationFrame(raf);if(resizeObserver)resizeObserver.disconnect()},{once:true});
+addEventListener('pagehide',()=>{if(resizeObserver)resizeObserver.disconnect()},{once:true});
 })();
 </script></body></html>
