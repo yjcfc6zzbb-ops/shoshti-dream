@@ -481,6 +481,33 @@ setup();
 })();
 </script>
 
+
+<style>
+.instagram-last{position:relative;min-height:100svh;padding:clamp(64px,10vw,110px) 18px 84px;display:grid;place-items:center;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#39213b 0%,#17101f 58%,#09070e 100%);color:#fff0f5}
+.instagram-last:before{content:"";position:absolute;inset:18px;border:1px solid #e7b8cb44;border-radius:26px;pointer-events:none}
+.instagram-last-inner{width:min(100%,520px);display:grid;justify-items:center;gap:18px;position:relative;z-index:1}
+.instagram-last .ig-kicker{font:10px ui-monospace,monospace;letter-spacing:.2em;color:#d7a8bd}
+.instagram-last h2{font:400 clamp(30px,7vw,46px)/1.35 Amiri,serif;margin:0;color:#fff1f4}
+.instagram-last p{margin:0;color:#d9c2d0;font:14px/1.9 Cairo, sans-serif}
+.instagram-last .ig-frame{width:min(100%,405px);height: min(720px, 155vw);min-height:480px;border:1px solid #d9a9c744;border-radius:22px;overflow:hidden;background:#100c16;box-shadow:0 20px 70px #0008}
+.instagram-last iframe{display:block;width:100%;height:100%;border:0;background:#100c16}
+.instagram-last .ig-open{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 24px;border:1px solid #e9b9ce88;border-radius:999px;color:#fff2f7;text-decoration:none;font:13px Cairo,sans-serif;background:#ffffff0b;transition:background .25s,transform .25s}
+.instagram-last .ig-open:hover{background:#ffffff18;transform:translateY(-2px)}
+@media(max-width:480px){.instagram-last{padding-inline:14px}.instagram-last .ig-frame{height: min(690px, 170vw);min-height:440px}}
+@media(prefers-reduced-motion:reduce){.instagram-last .ig-open{transition:none}}
+</style>
+<section class="instagram-last" id="instagram-last-reel" aria-label="المشهد الأخير">
+ <div class="instagram-last-inner">
+  <div class="ig-kicker">ONE LAST LITTLE SURPRISE</div>
+  <h2>وآخر شي… خلي هالمشهد إلك ♡</h2>
+  <p>اضغطي تشغيل وخلي المفاجأة تكمل الحكاية</p>
+  <div class="ig-frame">
+   <iframe src="https://www.instagram.com/reel/Dg-RMrtx6qZ/embed/" title="Instagram reel" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+  <a class="ig-open" href="https://www.instagram.com/reel/Dg-RMrtx6qZ/" target="_blank" rel="noopener noreferrer">مشاهدة المقطع على إنستغرام ↗</a>
+ </div>
+</section>
+
 <script type="module" src="https://www.ascii-magic.com/ascii/ascii.js"></script>
 
 
