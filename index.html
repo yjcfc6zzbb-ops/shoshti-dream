@@ -85,12 +85,33 @@ function buildFlower(){
  flower.traverse(o=>{if(o.isMesh){const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>{m.transparent=true;m.depthWrite=false;solidMaterials.push(m)})}});
 }
 function buildParticleCloud(){
- const triangles=[];let total=0;const va=new THREE.Vector3(),vb=new THREE.Vector3(),vc=new THREE.Vector3();
- for(const p of petals){p.pivot.updateMatrix();p.mesh.updateMatrix();const matrix=p.pivot.matrix.clone().multiply(p.mesh.matrix),pos=p.mesh.geometry.attributes.position,idx=p.mesh.geometry.index,n=idx?idx.count:pos.count;
-  for(let i=0;i<n;i+=3){const ia=idx?idx.getX(i):i,ib=idx?idx.getX(i+1):i+1,ic=idx?idx.getX(i+2):i+2;va.fromBufferAttribute(pos,ia).applyMatrix4(matrix);vb.fromBufferAttribute(pos,ib).applyMatrix4(matrix);vc.fromBufferAttribute(pos,ic).applyMatrix4(matrix);const area=vb.clone().sub(va).cross(vc.clone().sub(va)).length()*.5;if(area>1e-8){total+=area;triangles.push({a:va.clone(),b:vb.clone(),c:vc.clone(),end:total})}}
+ flower.updateMatrixWorld(true);
+ const triangles=[];let total=0;const vertexPool=[];
+ const va=new THREE.Vector3(),vb=new THREE.Vector3(),vc=new THREE.Vector3();
+ for(const p of petals){
+  p.mesh.updateWorldMatrix(true,false);
+  const matrix=p.mesh.matrixWorld,pos=p.mesh.geometry.attributes.position,idx=p.mesh.geometry.index,n=idx?idx.count:pos.count;
+  for(let i=0;i+2<n;i+=3){
+   const ia=idx?idx.getX(i):i,ib=idx?idx.getX(i+1):i+1,ic=idx?idx.getX(i+2):i+2;
+   va.fromBufferAttribute(pos,ia).applyMatrix4(matrix);vb.fromBufferAttribute(pos,ib).applyMatrix4(matrix);vc.fromBufferAttribute(pos,ic).applyMatrix4(matrix);
+   vertexPool.push(va.clone(),vb.clone(),vc.clone());
+   const area=vb.clone().sub(va).cross(vc.clone().sub(va)).length()*.5;
+   if(Number.isFinite(area)&&area>1e-10){total+=area;triangles.push({a:va.clone(),b:vb.clone(),c:vc.clone(),end:total})}
+  }
  }
+ if(!triangles.length&&!vertexPool.length)throw new Error('Petal geometry produced no sample points');
  const count=mobile?14500:23000,homes=new Float32Array(count*3),seeds=new Float32Array(count);let seed=918273;const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
- for(let i=0;i<count;i++){const pick=random()*total;let lo=0,hi=triangles.length-1;while(lo<hi){const mid=(lo+hi)>>>1;if(triangles[mid].end<pick)lo=mid+1;else hi=mid}const tri=triangles[lo],u=Math.sqrt(random()),v=random(),w0=1-u,w1=u*(1-v),w2=u*v;homes[i*3]=tri.a.x*w0+tri.b.x*w1+tri.c.x*w2;homes[i*3+1]=tri.a.y*w0+tri.b.y*w1+tri.c.y*w2;homes[i*3+2]=tri.a.z*w0+tri.b.z*w1+tri.c.z*w2;seeds[i]=random()}
+ for(let i=0;i<count;i++){
+  let x,y,z;
+  if(triangles.length&&total>0){
+   const pick=random()*total;let lo=0,hi=triangles.length-1;
+   while(lo<hi){const mid=(lo+hi)>>>1;if(triangles[mid].end<pick)lo=mid+1;else hi=mid}
+   const tri=triangles[lo];
+   if(tri&&tri.a&&tri.b&&tri.c){const u=Math.sqrt(random()),v=random(),w0=1-u,w1=u*(1-v),w2=u*v;x=tri.a.x*w0+tri.b.x*w1+tri.c.x*w2;y=tri.a.y*w0+tri.b.y*w1+tri.c.y*w2;z=tri.a.z*w0+tri.b.z*w1+tri.c.z*w2}
+  }
+  if(x===undefined){const v=vertexPool[Math.floor(random()*vertexPool.length)];x=v.x+(random()-.5)*.018;y=v.y+(random()-.5)*.018;z=v.z+(random()-.5)*.018}
+  homes[i*3]=x;homes[i*3+1]=y;homes[i*3+2]=z;seeds[i]=random();
+ }
  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(homes,3));geo.setAttribute('aSeed',new THREE.BufferAttribute(seeds,1));
  particleUniforms={uDissolve:{value:0},uTime:{value:0}};
  const vertex=[
@@ -100,8 +121,8 @@ function buildParticleCloud(){
  'vec3 flow=vec3(sin(aSeed*37.0+uTime*.8),cos(aSeed*51.0+uTime*.63),sin(aSeed*23.0-uTime*.7));',
  'vec3 p=position+d*(dir*spread+flow*(.12+.48*aSeed));vec4 mv=modelViewMatrix*vec4(p,1.0);gl_Position=projectionMatrix*mv;',
  'gl_PointSize=clamp((1.3+aSeed*2.3)*(7.0/max(1.0,-mv.z)),1.0,5.0);vAlpha=smoothstep(.08,.24,uDissolve)*(1.0-smoothstep(.96,1.08,uDissolve)*.12);vSeed=aSeed;}'
- ].join('\n');
- const fragment=['varying float vAlpha;varying float vSeed;','void main(){float r=length(gl_PointCoord-.5);if(r>.5||vAlpha<.015)discard;','vec3 c=mix(vec3(.68,.19,.36),vec3(1.0,.79,.61),smoothstep(.72,.98,vSeed));c=mix(c,vec3(1.0,.91,.87),smoothstep(.94,1.0,vSeed));gl_FragColor=vec4(c,vAlpha*(1.0-smoothstep(.22,.5,r)));}'].join('\n');
+ ].join('\\n');
+ const fragment=['varying float vAlpha;varying float vSeed;','void main(){float r=length(gl_PointCoord-.5);if(r>.5||vAlpha<.015)discard;','vec3 c=mix(vec3(.68,.19,.36),vec3(1.0,.79,.61),smoothstep(.72,.98,vSeed));c=mix(c,vec3(1.0,.91,.87),smoothstep(.94,1.0,vSeed));gl_FragColor=vec4(c,vAlpha*(1.0-smoothstep(.22,.5,r)));}'].join('\\n');
  particleMaterial=new THREE.ShaderMaterial({uniforms:particleUniforms,transparent:true,depthWrite:false,vertexShader:vertex,fragmentShader:fragment});
  particles=new THREE.Points(geo,particleMaterial);particles.frustumCulled=false;flower.add(particles);
 }
