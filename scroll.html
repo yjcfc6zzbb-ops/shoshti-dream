@@ -39,8 +39,8 @@ html,body{margin:0;width:100%;background:#09070e;color:#fff;font-family:Cairo,sy
 </style></head>
 <body>
 <section class="intro"><div class="intro-inner"><div class="kicker">A LITTLE UNIVERSE · MADE FOR SHOUSHTI</div><h1>في كل وردة<br>حكاية بتشبهك</h1><p>ابدئي من أول بتلة… وخلي السكرول يحكي الباقي</p><div class="scroll-note">انزلي بهدوء لتبدأ الحكاية <i></i></div></div></section>
-<section class="journey" id="journey"><div class="stage" id="stage">
-<div class="bg-layer bg-spring" id="bgSpring"></div><div class="bg-layer bg-summer" id="bgSummer"></div><div class="bg-layer bg-autumn" id="bgAutumn"></div><div class="bg-layer bg-winter" id="bgWinter"></div><div class="scrim"></div><div class="weather mood-spring" id="weather" aria-hidden="true"></div>
+<section class="journey" id="journey"><div class="stage mood-spring" id="stage">
+<div class="bg-layer bg-spring" id="bgSpring"></div><div class="bg-layer bg-summer" id="bgSummer"></div><div class="bg-layer bg-autumn" id="bgAutumn"></div><div class="bg-layer bg-winter" id="bgWinter"></div><div class="scrim"></div><div class="weather" id="weather" aria-hidden="true"></div>
 <canvas id="roseCanvas" aria-label="وردة ثلاثية الأبعاد تتفكك إلى جزيئات مع التمرير"></canvas>
 <div class="topline"><span>SHOSHTI DREAM</span><span>ONE ROSE · FOUR SEASONS</span></div><div class="season-badge" id="seasonBadge">الربيع</div>
 <svg class="butterfly" id="butterfly" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 32C24 18 8 14 8 28c0 10 12 14 24 4Z" fill="#7dd3fc"/><path d="M32 32c8-14 24-18 24-4 0 10-12 14-24 4Z" fill="#0ea5e9"/><path d="M32 34c-6 6-14 14-10 20 5 6 10-4 10-20Z" fill="#bae6fd"/><path d="M32 34c6 6 14 14 10 20-5 6-10-4-10-20Z" fill="#38bdf8"/><rect x="30.5" y="22" width="3" height="22" rx="1.5" fill="#0f172a"/></svg>
@@ -54,7 +54,7 @@ html,body{margin:0;width:100%;background:#09070e;color:#fff;font-family:Cairo,sy
 <section class="finale"><div><div class="kicker">AND THE STORY CONTINUES</div><h2>كل هالجمال ما بيكمل<br>إلا بوجودك يا شوشتي</h2><p>بكل فصل… وبكل مرة بتزهري فيها من جديد</p><span class="final-mark">S · ♡ · S</span></div></section>
 <script type="module">
 import * as THREE from 'three';
-const canvas=document.querySelector('#roseCanvas'),mobile=matchMedia('(max-width:700px)').matches;
+const canvas=document.querySelector('#roseCanvas'),mobile=matchMedia('(max-width:700px)').matches,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const state={dissolve:0};let renderer,scene,camera,flower,solidMaterials=[],particleMaterial,particleUniforms,particles,stars,clock,resizeObserver,disposed=false;
 const petals=[],weatherEl=document.querySelector('#weather'),phrases=['كنبغيك شوشتي','كنبغيك','بحبك','I love you','Je t’aime','Te quiero','يا روحي','Mon amour','أحبك','حبيبتي','Mi amor','愛してる','사랑해','Ich liebe dich','Ti amo','أحبك كثيرا'];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rand=(a,b)=>a+Math.random()*(b-a);
@@ -107,7 +107,7 @@ function buildParticleCloud(){
 }
 function addStars(){for(let i=0;i<34;i++){const dot=document.createElement('span');dot.className='weather-dot';dot.style.left=rand(0,100)+'%';dot.style.setProperty('--size',rand(3,8)+'px');dot.style.setProperty('--duration',rand(7,15)+'s');dot.style.setProperty('--delay',(-rand(0,16))+'s');dot.style.setProperty('--drift',rand(-45,45)+'px');weatherEl.appendChild(dot)}const count=mobile?280:520,pos=new Float32Array(count*3);for(let i=0;i<count;i++){pos[i*3]=rand(-5,5);pos[i*3+1]=rand(-4,5);pos[i*3+2]=rand(-2.5,2)}const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));stars=new THREE.Points(geo,new THREE.PointsMaterial({color:0xffdbe8,size:.018,transparent:true,opacity:.7,depthWrite:false}));scene.add(stars)}
 function resize(){if(!renderer||!camera)return;const w=canvas.clientWidth||innerWidth,h=canvas.clientHeight||innerHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1.25:1.6));renderer.setSize(w,h,false)}
-function render(){if(disposed||!renderer)return;const dt=Math.min(clock.getDelta(),.04),time=clock.elapsedTime,d=state.dissolve;particleUniforms.uDissolve.value=d;particleUniforms.uTime.value=time;solidMaterials.forEach(mat=>{mat.opacity=1-smooth(.12,.43,d)});if(flower){flower.rotation.y=Math.sin(time*.34)*.085;flower.rotation.z=Math.sin(time*.48)*.014;flower.position.y=Math.sin(time*.62)*.035}if(stars)stars.rotation.y+=dt*.003;renderer.render(scene,camera)}
+function render(){if(disposed||!renderer)return;const dt=Math.min(clock.getDelta(),.04),time=clock.elapsedTime,d=reduced?0:state.dissolve;particleUniforms.uDissolve.value=d;particleUniforms.uTime.value=time;solidMaterials.forEach(mat=>{mat.opacity=1-smooth(.12,.43,d)});if(flower&&!reduced){flower.rotation.y=Math.sin(time*.34)*.085;flower.rotation.z=Math.sin(time*.48)*.014;flower.position.y=Math.sin(time*.62)*.035}if(stars)stars.rotation.y+=dt*.003;renderer.render(scene,camera)}
 function setupScroll(){
  if(!window.gsap||!window.ScrollTrigger){document.querySelector('#fallback').style.display='grid';return}
  gsap.registerPlugin(ScrollTrigger);
