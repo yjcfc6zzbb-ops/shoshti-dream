@@ -870,7 +870,7 @@ resize();
  const note=document.getElementById('scrollPlayfulNote');
  if(!note)return;
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- let lastY=window.scrollY,lastTime=performance.now(),lastDirection=0,runDistance=0,runTime=0,lastShown=0,hideTimer=0;
+ let lastY=window.scrollY,lastTime=performance.now(),lastDirection=0,directionDistance=0,directionStartedAt=0,lastShown=-Infinity,hideTimer=0;
  const show=()=>{
   const now=performance.now();
   if(now-lastShown<7500)return;
@@ -881,10 +881,10 @@ resize();
  window.addEventListener('scroll',()=>{
   const now=performance.now(),y=window.scrollY,delta=y-lastY,dt=Math.max(8,now-lastTime),direction=Math.sign(delta),speed=Math.abs(delta)/dt*1000;
   if(direction){
-   if(direction===lastDirection){runDistance+=Math.abs(delta);runTime+=dt;}
-   else{runDistance=Math.abs(delta);runTime=dt;}
+   const quickReverse=direction!==lastDirection&&lastDirection!==0&&now-directionStartedAt<950&&directionDistance>105;
+   if(direction!==lastDirection){directionDistance=Math.abs(delta);directionStartedAt=now;}
+   else directionDistance+=Math.abs(delta);
    // Fast momentum scroll, or a quick down-then-up / up-then-down gesture.
-   const quickReverse=direction!==lastDirection&&lastDirection!==0&&runDistance>105&&now-runTime<950;
    if(speed>1550||quickReverse)show();
    lastDirection=direction;
   }
