@@ -136,7 +136,7 @@ function setupScroll(){
  const badge=document.querySelector('#seasonBadge'),percent=document.querySelector('#percent'),hud=document.querySelector('#hudProgress');
  const tl=gsap.timeline({scrollTrigger:{trigger:'#journey',start:'top top',end:'bottom bottom',scrub:1.1,pin:'#stage',pinSpacing:false,invalidateOnRefresh:true,onUpdate:self=>{const p=self.progress;percent.textContent=String(Math.round(p*100)).padStart(2,'0')+'%';hud.style.width=(p*100)+'%';const season=p<.45?'spring':p<.67?'summer':p<.89?'autumn':'winter';badge.textContent=({spring:'الربيع',summer:'الصيف',autumn:'الخريف',winter:'الشتاء'})[season];document.querySelector('#stage').className='stage mood-'+season}}});
  gsap.set('#tSummer,#tAutumn,#tWinter',{opacity:0,y:22});
- tl.to(state,{dissolve:1,duration:1.7,ease:'none'},.12)
+ tl.to(state,{dissolve:1,duration:2.65,ease:'none'},.75)
  .to('#bgSummer',{opacity:1,duration:.35,ease:'none'},2.05).to('#tSpring',{opacity:0,y:-22,duration:.22,ease:'none'},2.02).to('#tSummer',{opacity:1,y:0,duration:.25,ease:'none'},2.24).to('#butterfly',{x:-145,y:55,rotation:-12,scale:1.06,duration:.55,ease:'none'},2.0)
  .to('#bgAutumn',{opacity:1,duration:.35,ease:'none'},3.05).to('#tSummer',{opacity:0,y:-22,duration:.22,ease:'none'},3.02).to('#tAutumn',{opacity:1,y:0,duration:.25,ease:'none'},3.24).to('#butterfly',{x:-35,y:142,rotation:10,scale:.94,duration:.55,ease:'none'},3.02)
  .to('#bgWinter',{opacity:1,duration:.35,ease:'none'},4.05).to('#tAutumn',{opacity:0,y:-22,duration:.22,ease:'none'},4.02).to('#tWinter',{opacity:1,y:0,duration:.25,ease:'none'},4.24).to('#butterfly',{x:-175,y:12,rotation:-7,scale:1.02,duration:.55,ease:'none'},4.02);
