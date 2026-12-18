@@ -3,114 +3,92 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090711">
+<meta name="theme-color" content="#100914">
 <title>وردة لشوشتي ♡</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600&display=swap');
-:root{color-scheme:dark;--rose:#f0a8bd;--cream:#f7dfd1;--gold:#e8c99d}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#090711;color:#fff;font-family:Cairo,system-ui,sans-serif}
-body{background:radial-gradient(ellipse at 50% 43%,#291625 0%,#130e1b 42%,#090711 78%)}
-canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
-.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,4,12,.35),transparent 23%,transparent 65%,rgba(5,4,12,.72))}
-.header{position:absolute;top:calc(14px + env(safe-area-inset-top));left:0;right:0;text-align:center;direction:ltr;font:10px ui-monospace,monospace;letter-spacing:.24em;color:#e7c9c4;opacity:.8}
-.copy{position:absolute;left:18px;right:18px;bottom:calc(100px + env(safe-area-inset-bottom));text-align:center;pointer-events:none;text-shadow:0 2px 24px #090711}
-.eyebrow{font:9px ui-monospace,monospace;letter-spacing:.25em;color:#e8c99d;margin-bottom:8px}
-h1{font:400 clamp(30px,8vw,46px)/1.35 Amiri,serif;color:#ffe9e6;margin:0}
-.sub{font-size:12px;color:#e7cbd1;font-weight:300;margin-top:5px}
-.hint{position:absolute;bottom:calc(64px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#d7b6c2;font-size:10px;opacity:.7;pointer-events:none}
-.actions{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center}
-button{font:12px Cairo,sans-serif;color:#f7e6df;background:rgba(31,17,31,.64);border:1px solid rgba(240,168,189,.35);border-radius:30px;padding:8px 20px;backdrop-filter:blur(14px)}
-button:active{transform:scale(.96)}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600&display=swap');
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#100914;color:#fff;font-family:Cairo,system-ui,sans-serif}
+body{background:radial-gradient(ellipse at 50% 43%,#321725 0%,#1b101d 43%,#100914 82%)}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,5,12,.25),transparent 22%,transparent 65%,rgba(8,5,12,.72))}
+.header{position:absolute;top:calc(17px + env(safe-area-inset-top));left:0;right:0;text-align:center;direction:ltr;font:10px ui-monospace,monospace;letter-spacing:.22em;color:#eac9cf;opacity:.8}
+.copy{position:absolute;left:16px;right:16px;bottom:calc(94px + env(safe-area-inset-bottom));text-align:center;pointer-events:none;text-shadow:0 2px 24px #100914}
+.eyebrow{font:9px ui-monospace,monospace;letter-spacing:.22em;color:#e8c99d;margin-bottom:7px}
+h1{font:400 clamp(30px,8vw,45px)/1.3 Amiri,serif;color:#ffebe8;margin:0}
+.sub{font-size:12px;color:#e8cbd4;margin-top:6px}
+.hint{position:absolute;bottom:calc(59px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#d9bac6;font-size:10px;opacity:.75;pointer-events:none}
+.actions{position:absolute;bottom:calc(13px + env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center}
+button{font:12px Cairo,sans-serif;color:#f7e6df;background:rgba(38,19,34,.7);border:1px solid rgba(240,168,189,.4);border-radius:30px;padding:8px 20px}
+button:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){.hint{display:none}}
 </style>
 </head>
 <body>
-<canvas id="rose" aria-label="وردة متشكلة من كلمات الحب"></canvas><div class="shade"></div>
+<canvas id="rose" aria-label="وردة حمراء من كلمات الحب"></canvas><div class="shade"></div>
 <div class="header">A ROSE MADE OF WORDS · FOR SHOUSHTI</div>
-<div class="copy"><div class="eyebrow">143 LITTLE WAYS TO SAY IT</div><h1>لكل وردة حكاية<br>وكل حكاياتي انتي</h1><div class="sub">كل كلمة هنا تحمل لك شيئا من قلبي</div></div>
-<div class="hint">المسي الوردة لتتناثر كلماتها ثم تعود من جديد</div>
-<div class="actions"><button id="again">أعيدي تشكيل الوردة ↻</button></div>
+<div class="copy"><div class="eyebrow">143 LITTLE WAYS TO SAY IT</div><h1>لكل وردة حكاية<br>وكل حكاياتي انتي</h1><div class="sub">كنبغيك شوشتي</div></div>
+<div class="hint">المسي الوردة لتتفتح من جديد</div>
+<div class="actions"><button id="again">شاهديها من جديد ↻</button></div>
 <script>
 (()=>{'use strict';
 const canvas=document.getElementById('rose'),ctx=canvas.getContext('2d',{alpha:true});
 if(!ctx)return;
-const phrases=['كنبغيك','كنبغيك شوشتي','بحبك','I love you','Je t’aime','Te quiero','يا روحي','يا ملكتي','أحبك','Mon amour','حبيبتي'];
-const rand=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=x=>{x=clamp(x,0,1);return 1-Math.pow(1-x,3)};
-let W=0,H=0,D=1,points=[],start=performance.now(),burst=0,raf=0,last=0;
-function roseTargets(){
- const list=[],cx=W*.5,cy=H*.405,unit=Math.min(W,H)*.34;
- // Each petal is a softly curved, overlapping ellipse, arranged in three layers.
- const petals=[{n:8,rx:.40,ry:.64,rad:.38,off:0},{n:7,rx:.34,ry:.56,rad:.24,off:.36},{n:6,rx:.25,ry:.43,rad:.11,off:.18}];
- for(let layer=0;layer<petals.length;layer++){
-  const p=petals[layer];
-  for(let k=0;k<p.n;k++){
-   const a=k*Math.PI*2/p.n+p.off;
-   const cx0=cx+Math.cos(a)*unit*p.rad,cy0=cy+Math.sin(a)*unit*p.rad*.42;
-   const rot=a+Math.PI/2;
-   const amount=layer===0?190:layer===1?155:125;
-   for(let i=0;i<amount;i++){
-    const q=Math.sqrt(Math.random()),v=rand(-1,1);
-    const x=q*p.rx*unit,y=v*q*p.ry*unit*.34;
-    const xx=x*Math.cos(rot)-y*Math.sin(rot),yy=x*Math.sin(rot)+y*Math.cos(rot);
-    list.push({x:cx0+xx,y:cy0+yy,layer,angle:rot+Math.atan2(y,x)*.12});
-   }
-  }
- }
- // Dense curled heart of the flower.
- for(let i=0;i<260;i++){
-  const a=i*2.39996,r=Math.sqrt(i/260)*unit*.105;
-  list.push({x:cx+Math.cos(a)*r,y:cy+Math.sin(a)*r*.72,layer:3,angle:a});
- }
- // Stem and two leaves.
- for(let i=0;i<210;i++){
-  const u=i/210,y=cy+unit*.20+u*unit*.88;
-  list.push({x:cx+Math.sin(u*2.1)*unit*.055,y,layer:4,angle:Math.PI/2});
- }
- for(const side of [-1,1])for(let i=0;i<115;i++){
-  const u=i/115,a=u*Math.PI;
-  const x=cx+side*(unit*.06+Math.sin(a)*unit*.34),y=cy+unit*(.43+u*.23)+Math.cos(a)*unit*.08;
-  list.push({x,y,layer:4,angle:side*(.25+u*.7)});
- }
- return list;
+const words=['كنبغيك شوشتي','كنبغيك','بحبك','I love you','Je t’aime','Te quiero','يا روحي','Mon amour','أحبك','حبيبتي'];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,D=1,art=document.createElement('canvas'),ac=art.getContext('2d'),start=performance.now(),raf=0,last=0,opened=0;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function petalPath(c,x,y,rx,ry,rot){
+ c.save();c.translate(x,y);c.rotate(rot);c.beginPath();c.moveTo(0,ry);
+ c.bezierCurveTo(-rx*1.12,ry*.62,-rx*1.05,-ry*.48,0,-ry);
+ c.bezierCurveTo(rx*1.05,-ry*.48,rx*1.12,ry*.62,0,ry);c.closePath();c.restore();
 }
-function resize(){
- D=Math.min(devicePixelRatio||1,innerWidth<700?1.35:1.7);W=innerWidth;H=innerHeight;
- canvas.width=Math.round(W*D);canvas.height=Math.round(H*D);ctx.setTransform(D,0,0,D,0,0);
- const targets=roseTargets();
- points=targets.map((p,i)=>({ ...p, x0:rand(-W*.1,W*1.1),y0:rand(-H*.1,H*1.1),phase:rand(0,Math.PI*2),speed:rand(.55,1.3),word:phrases[i%phrases.length],size:p.layer===3?rand(5,7):p.layer===4?rand(4,5.8):rand(4.4,6.7),hue:rand(-8,12)}));
- start=performance.now();
-}
-function draw(now){
- raf=requestAnimationFrame(draw);if(now-last<30)return;last=now;
- const elapsed=(now-start)/1000,formation=ease(elapsed/2.7),scatter=burst?Math.max(0,1-(now-burst)/1250):0;
- ctx.clearRect(0,0,W,H);
- // soft ambient halo
- const halo=ctx.createRadialGradient(W*.5,H*.4,2,W*.5,H*.4,Math.min(W,H)*.48);
- halo.addColorStop(0,'rgba(223,123,159,.12)');halo.addColorStop(1,'rgba(223,123,159,0)');
- ctx.fillStyle=halo;ctx.fillRect(0,0,W,H);
- for(const p of points){
-  const drift=Math.sin(elapsed*p.speed*.7+p.phase)*1.7;
-  let x=p.x0+(p.x-p.x0)*formation,y=p.y0+(p.y-p.y0)*formation;
-  x+=drift*(1-scatter)+Math.cos(p.phase+elapsed)*scatter*rand(10,45);
-  y+=Math.cos(elapsed*p.speed+p.phase)*1.4*(1-scatter)+Math.sin(p.phase+elapsed*2)*scatter*35;
-  if(scatter){const dx=p.x-W*.5,dy=p.y-H*.405,d=Math.max(1,Math.hypot(dx,dy));x+=dx/d*scatter*70;y+=dy/d*scatter*70}
-  const alpha=(.48+formation*.48)*(1-scatter*.7);
-  ctx.save();ctx.translate(x,y);ctx.rotate(p.angle+Math.sin(elapsed*.4+p.phase)*.045);
-  const color=p.layer===4?'rgba(145,190,137,'+alpha+')':p.layer===3?'rgba(255,220,174,'+alpha+')':'hsla('+(340+p.hue)+', '+(48+p.layer*5)+'%, '+(72+p.layer*3)+'%, '+alpha+')';
-  ctx.fillStyle=color;ctx.font=(p.layer===3?'600 ':'400 ')+p.size+'px Cairo, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(p.word,0,0);
-  ctx.restore();
+function petal(x,y,rx,ry,rot,hue,wordIndex){
+ ac.save();ac.translate(x,y);ac.rotate(rot);
+ ac.beginPath();ac.moveTo(0,ry);
+ ac.bezierCurveTo(-rx*1.12,ry*.62,-rx*1.05,-ry*.48,0,-ry);
+ ac.bezierCurveTo(rx*1.05,-ry*.48,rx*1.12,ry*.62,0,ry);ac.closePath();
+ const g=ac.createLinearGradient(-rx*.7,-ry,rx*.8,ry);
+ g.addColorStop(0,'hsl('+hue+',72%,72%)');g.addColorStop(.42,'hsl('+(hue-5)+',66%,48%)');g.addColorStop(1,'hsl('+(hue+8)+',60%,25%)');
+ ac.fillStyle=g;ac.shadowColor='rgba(245,117,157,.25)';ac.shadowBlur=12;ac.fill();ac.shadowBlur=0;
+ ac.save();ac.clip();ac.globalAlpha=.53;ac.fillStyle='#ffe4e7';
+ const lineGap=Math.max(10,ry*.23);
+ for(let yy=-ry*.75;yy<ry*.8;yy+=lineGap){
+  const phrase=words[wordIndex++%words.length];ac.font='600 '+Math.max(7,Math.min(11,rx*.19))+'px Cairo, sans-serif';ac.textAlign='center';ac.textBaseline='middle';
+  ac.fillText(phrase,0,yy,rx*1.8);
  }
- // floating pollen motes
- for(let i=0;i<34;i++){
-  const x=(i*83.17+elapsed*8)%(W+30)-15,y=H*.12+((i*47.3+Math.sin(elapsed*.45+i)*15)%(H*.7));
-  ctx.globalAlpha=.12+.12*Math.sin(elapsed+i);ctx.fillStyle='#f4d9c9';ctx.beginPath();ctx.arc(x,y,1,0,Math.PI*2);ctx.fill();
- }
- ctx.globalAlpha=1;
+ ac.restore();
+ ac.strokeStyle='rgba(255,225,230,.22)';ac.lineWidth=1;ac.stroke();ac.restore();return wordIndex;
 }
-function reform(){burst=performance.now();setTimeout(()=>{start=performance.now()-1800},450)}
-canvas.addEventListener('pointerdown',reform,{passive:true});document.getElementById('again').addEventListener('click',reform);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&& !raf)raf=requestAnimationFrame(draw)});
-addEventListener('resize',resize,{passive:true});resize();raf=requestAnimationFrame(draw);
+function buildArt(){
+ const cx=W*.5,cy=H*.385,s=Math.min(W,H)*.30;ac.clearRect(0,0,W,H);
+ // Stem and leaves
+ ac.save();ac.lineCap='round';ac.lineWidth=Math.max(5,s*.045);
+ const stem=ac.createLinearGradient(cx-s*.1,cy+s*.25,cx+s*.1,cy+s*1.65);stem.addColorStop(0,'#8cba79');stem.addColorStop(1,'#294d39');
+ ac.strokeStyle=stem;ac.beginPath();ac.moveTo(cx,cy+s*.25);ac.bezierCurveTo(cx+s*.12,cy+s*.65,cx-s*.1,cy+s*1.05,cx+s*.02,cy+s*1.62);ac.stroke();
+ for(const side of [-1,1]){ac.save();ac.translate(cx+side*s*.04,cy+s*(.78+(side===1?.2:0)));ac.rotate(side*.55);ac.beginPath();ac.moveTo(0,0);ac.bezierCurveTo(side*s*.35,-s*.3,side*s*.78,-s*.2,side*s*.72,s*.08);ac.bezierCurveTo(side*s*.48,s*.28,side*s*.15,s*.2,0,0);const lg=ac.createLinearGradient(0,-s*.2,side*s*.7,s*.2);lg.addColorStop(0,'#a7c987');lg.addColorStop(1,'#315b42');ac.fillStyle=lg;ac.fill();ac.strokeStyle='rgba(220,245,190,.35)';ac.lineWidth=1;ac.stroke();ac.restore();}
+ ac.restore();
+ // Outer petals first, then inner curled petals
+ let wi=0;
+ const layers=[
+  {n:7,rx:s*.34,ry:s*.64,orbit:s*.24,h:346,offset:0},
+  {n:6,rx:s*.29,ry:s*.54,orbit:s*.15,h:350,offset:.42},
+  {n:5,rx:s*.23,ry:s*.43,orbit:s*.08,h:354,offset:.18},
+  {n:4,rx:s*.17,ry:s*.32,orbit:s*.035,h:358,offset:.5}
+ ];
+ for(let L=0;L<layers.length;L++){const p=layers[L];for(let i=0;i<p.n;i++){const a=i*Math.PI*2/p.n+p.offset;const x=cx+Math.cos(a)*p.orbit,y=cy+Math.sin(a)*p.orbit*.53;wi=petal(x,y,p.rx,p.ry,a+Math.PI/2,p.h+(i%3)*3,wi);}}
+ // Golden curled heart
+ const core=ac.createRadialGradient(cx-s*.025,cy-s*.04,1,cx,cy,s*.14);core.addColorStop(0,'#ffe7bb');core.addColorStop(.5,'#d78a65');core.addColorStop(1,'#743b43');ac.fillStyle=core;ac.beginPath();ac.ellipse(cx,cy,s*.13,s*.105,-.2,0,Math.PI*2);ac.fill();
+ for(let i=0;i<18;i++){const a=i*2.4,r=s*(.015+i*.005);ac.fillStyle=i%2?'#ffe1b4':'#b66c61';ac.beginPath();ac.arc(cx+Math.cos(a)*r,cy+Math.sin(a)*r*.7,Math.max(1,s*.008),0,Math.PI*2);ac.fill();}
+}
+function resize(){D=Math.min(devicePixelRatio||1,1.25);W=innerWidth;H=innerHeight;canvas.width=Math.round(W*D);canvas.height=Math.round(H*D);ctx.setTransform(D,0,0,D,0,0);art.width=Math.round(W*D);art.height=Math.round(H*D);ac.setTransform(D,0,0,D,0,0);buildArt();start=performance.now();}
+function draw(now){raf=0;if(document.hidden)return;if(!reduce&&now-last<32){raf=requestAnimationFrame(draw);return;}last=now;
+ const t=(now-start)/1000,opening=reduce?1:clamp(t/1.6,0,1),sway=reduce?0:Math.sin(t*.65)*.012;
+ ctx.clearRect(0,0,W,H);const halo=ctx.createRadialGradient(W*.5,H*.39,2,W*.5,H*.39,Math.min(W,H)*.48);halo.addColorStop(0,'rgba(226,112,151,.16)');halo.addColorStop(1,'rgba(226,112,151,0)');ctx.fillStyle=halo;ctx.fillRect(0,0,W,H);
+ ctx.save();ctx.translate(W*.5,H*.385);ctx.rotate(sway);ctx.translate(-W*.5,-H*.385);ctx.globalAlpha=opening;const scale=.94+.06*opening;ctx.translate(W*.5,H*.385);ctx.scale(scale,scale);ctx.translate(-W*.5,-H*.385);ctx.drawImage(art,0,0,W,H);ctx.restore();
+ if(!reduce){for(let i=0;i<14;i++){const a=i*2.4+t*.12,x=W*.5+Math.cos(a)*Math.min(W,H)*(.27+(i%3)*.025),y=H*.36+Math.sin(a*1.4)*Math.min(W,H)*.22;ctx.globalAlpha=.18+.12*Math.sin(t+i);ctx.fillStyle='#f8d6c7';ctx.beginPath();ctx.arc(x,y,1.2,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;raf=requestAnimationFrame(draw);}}
+function play(){start=performance.now();if(!raf)raf=requestAnimationFrame(draw);}
+document.getElementById('again').addEventListener('click',play);canvas.addEventListener('pointerdown',play,{passive:true});addEventListener('resize',resize,{passive:true});document.addEventListener('visibilitychange',()=>{if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0;}else play();});resize();play();
 })();
 </script>
 </body>
