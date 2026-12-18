@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100914"><title>Shoshti Dream · Rose to Seasons</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<style>
+:root{color-scheme:dark;--gold:#e8c99d;--pink:#f0b7ca}*{box-sizing:border-box}
+html,body{margin:0;width:100%;background:#09070e;color:#fff;font-family:Cairo,system-ui,sans-serif}html{scroll-behavior:auto}body{overflow-x:hidden;background:#09070e}
+.intro,.finale{min-height:78svh;display:grid;place-items:center;text-align:center;padding:32px 22px;background:radial-gradient(ellipse at 50% 42%,#302033 0%,#15101d 48%,#09070e 100%)}
+.intro-inner{max-width:720px}.kicker{font:9px ui-monospace,monospace;letter-spacing:.24em;color:#e4b8c7}
+.intro h1,.finale h2{font:400 clamp(35px,8vw,68px)/1.4 Amiri,serif;color:#fff0ec;margin:16px 0 8px}
+.intro p,.finale p{font-size:12px;line-height:2;color:#d8c4cf}.scroll-note{margin-top:38px;display:inline-flex;align-items:center;gap:12px;color:#e9c5d0;font-size:11px}.scroll-note i{display:block;width:1px;height:38px;background:linear-gradient(#e9b7c8,transparent)}
+.journey{height:560svh;position:relative}.stage{height:100svh;min-height:560px;position:relative;overflow:hidden;isolation:isolate;background:#120d19}
+.bg-layer{position:absolute;inset:0;opacity:0;z-index:-3}.bg-spring{opacity:1;background:linear-gradient(180deg,#251326 0%,#59384c 43%,#263d36 100%)}
+.bg-summer{background:linear-gradient(180deg,#07517b 0%,#36a6c4 50%,#e3b85b 100%)}.bg-autumn{background:linear-gradient(180deg,#3d1d22 0%,#a34e31 49%,#e6a56c 100%)}.bg-winter{background:linear-gradient(180deg,#081529 0%,#1e3c69 52%,#93b9d4 100%)}
+ .scrim{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 42%,transparent 10%,rgba(0,0,0,.16) 62%,rgba(0,0,0,.52) 100%),linear-gradient(180deg,rgba(0,0,0,.24),transparent 22%,transparent 68%,rgba(0,0,0,.6))}
+.weather{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}.weather-dot{position:absolute;top:-10vh;width:var(--size);height:var(--size);border-radius:50%;opacity:.72;animation:seasonal-fall var(--duration) linear var(--delay) infinite}
+.mood-spring .weather-dot{background:#fbcfe8;box-shadow:0 0 8px #fbcfe855}.mood-summer .weather-dot{background:#fef08a;box-shadow:0 0 8px #fef08a66}.mood-autumn .weather-dot{background:#fdba74;box-shadow:0 0 8px #fdba7455}.mood-winter .weather-dot{background:#e0f2fe;box-shadow:0 0 8px #e0f2fe77}
+@keyframes seasonal-fall{0%{transform:translate3d(0,-10vh,0) rotate(0);opacity:0}15%{opacity:.82}85%{opacity:.82}100%{transform:translate3d(var(--drift),112vh,0) rotate(260deg);opacity:0}}
+#roseCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;touch-action:pan-y}
+.topline{position:absolute;z-index:5;top:calc(20px + env(safe-area-inset-top));left:6vw;right:6vw;display:flex;justify-content:space-between;direction:ltr;color:#f2dce0;font:9px ui-monospace,monospace;letter-spacing:.17em;text-shadow:0 2px 12px #000}
+.season-badge{position:absolute;z-index:5;top:calc(55px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);border:1px solid #ffffff50;background:#11182755;backdrop-filter:blur(10px);padding:6px 18px;border-radius:99px;font-size:11px;font-weight:700;white-space:nowrap}
+.butterfly{position:absolute;z-index:4;top:23%;right:16%;width:54px;height:54px;filter:drop-shadow(0 5px 18px #38bdf888);will-change:transform}
+.copy{position:absolute;z-index:5;left:8%;right:8%;bottom:calc(17% + env(safe-area-inset-bottom));text-align:center;text-shadow:0 3px 24px #08060d;pointer-events:none}
+.copy .eyebrow{font:9px ui-monospace,monospace;letter-spacing:.2em;color:#f2d5c2}
+.season-text{position:absolute;left:0;right:0;top:0;opacity:0;transform:translateY(22px)}.season-text:first-child{opacity:1;transform:none}#tSpring{opacity:1;transform:none}
+.season-text h2{font:400 clamp(37px,8vw,66px)/1.3 Amiri,serif;margin:5px 0;color:#fff4ec}.season-text p{font-size:clamp(11px,2.8vw,14px);line-height:1.9;color:#fff0e8;margin:0 auto;max-width:34em}
+.hud{position:absolute;z-index:6;bottom:calc(22px + env(safe-area-inset-bottom));left:7%;right:7%;max-width:460px;margin:auto}
+.hud-label{display:flex;justify-content:space-between;direction:ltr;font:8px ui-monospace,monospace;letter-spacing:.16em;color:#f3dce2;margin-bottom:8px}.hud-track{height:2px;background:#ffffff35}.hud-track i{display:block;width:0;height:100%;background:#ffe0d1;box-shadow:0 0 10px #fff}
+.scroll-cue{position:absolute;z-index:5;bottom:calc(28px + env(safe-area-inset-bottom));right:4vw;writing-mode:vertical-rl;font:8px ui-monospace,monospace;letter-spacing:.16em;color:#fff9;pointer-events:none}
+.final-mark{display:block;margin-top:24px;font:18px Georgia,serif;letter-spacing:.35em;color:#edc3ce}.fallback{display:none;position:absolute;z-index:3;left:14px;right:14px;bottom:calc(30% + env(safe-area-inset-bottom));max-width:340px;margin:auto;place-items:center;text-align:center;padding:10px 14px;border:1px solid #ffffff35;border-radius:12px;background:#160e1acc;backdrop-filter:blur(10px);color:#ffe6ed;font-size:11px}
+@media(max-width:600px){.journey{height:540svh}.stage{min-height:520px}.topline{font-size:7px;letter-spacing:.1em;top:calc(16px + env(safe-area-inset-top))}.season-badge{top:calc(48px + env(safe-area-inset-top));font-size:10px}.butterfly{width:43px;height:43px;top:21%;right:11%}.copy{left:5%;right:5%;bottom:calc(19% + env(safe-area-inset-bottom))}.season-text h2{font-size:42px}.season-text p{font-size:11px}.hud{left:14px;right:14px;bottom:calc(20px + env(safe-area-inset-bottom))}.scroll-cue{display:none}}
+@media(prefers-reduced-motion:reduce){.scroll-note i{display:none}.weather-dot{animation:none;display:none}}
+.pixel-float{position:absolute;z-index:4;opacity:0;pointer-events:none;image-rendering:pixelated;filter:drop-shadow(0 3px 8px #12091a88)}#pixelCat{width:76px;height:58px;left:10%;bottom:27%}#pixelHeart{width:30px;height:27px;left:24%;top:34%}#pixelStar{width:30px;height:30px;right:18%;bottom:36%}.butterfly{image-rendering:pixelated;filter:drop-shadow(0 3px 5px #38bdf855)}
+</style></head>
+<body>
+<section class="intro"><div class="intro-inner"><div class="kicker">A LITTLE UNIVERSE · MADE FOR SHOUSHTI</div><h1>في كل وردة<br>حكاية بتشبهك</h1><p>ابدئي من أول بتلة… وخلي السكرول يحكي الباقي</p><div class="scroll-note">انزلي بهدوء لتبدأ الحكاية <i></i></div></div></section>
+<section class="journey" id="journey"><div class="stage mood-spring" id="stage">
+<div class="bg-layer bg-spring" id="bgSpring"></div><div class="bg-layer bg-summer" id="bgSummer"></div><div class="bg-layer bg-autumn" id="bgAutumn"></div><div class="bg-layer bg-winter" id="bgWinter"></div><div class="scrim"></div><div class="weather" id="weather" aria-hidden="true"></div>
+<canvas id="roseCanvas" aria-label="بوكيه ورد يتكوّن تدريجيًا من الجزيئات مع التمرير"></canvas>
+<div class="topline"><span>SHOSHTI DREAM</span><span>A REAL BOUQUET · FOUR SEASONS</span></div><div class="season-badge" id="seasonBadge">الربيع</div>
+<svg class="butterfly" id="butterfly" viewBox="0 0 32 32" fill="none" aria-hidden="true" shape-rendering="crispEdges"><g fill="#8bdcff"><rect x="3" y="5" width="8" height="7"/><rect x="1" y="12" width="10" height="6"/><rect x="21" y="5" width="8" height="7"/><rect x="21" y="12" width="10" height="6"/><rect x="7" y="19" width="6" height="6"/><rect x="19" y="19" width="6" height="6"/></g><rect x="15" y="7" width="2" height="18" fill="#24364b"/><rect x="12" y="3" width="2" height="5" fill="#d5f3ff"/><rect x="18" y="3" width="2" height="5" fill="#d5f3ff"/></svg><svg class="pixel-float" id="pixelCat" viewBox="0 0 32 24" aria-hidden="true"><g shape-rendering="crispEdges" fill="#29202d"><rect x="5" y="5" width="4" height="5"/><rect x="23" y="5" width="4" height="5"/><rect x="7" y="8" width="18" height="11"/><rect x="3" y="13" width="5" height="4"/><rect x="24" y="13" width="5" height="4"/><rect x="9" y="18" width="4" height="4"/><rect x="20" y="18" width="4" height="4"/></g><g fill="#f6c4cf" shape-rendering="crispEdges"><rect x="10" y="11" width="2" height="2"/><rect x="20" y="11" width="2" height="2"/><rect x="15" y="14" width="3" height="2"/></g></svg>
+<svg class="pixel-float" id="pixelHeart" viewBox="0 0 20 18" aria-hidden="true"><path shape-rendering="crispEdges" fill="#ff9bb8" d="M2 2h6v3h4V2h6v6h-3v3h-3v3H8v-3H5V8H2z"/></svg>
+<svg class="pixel-float" id="pixelStar" viewBox="0 0 20 20" aria-hidden="true"><path shape-rendering="crispEdges" fill="#ffe39b" d="M8 0h4v6h4v4h-4v4H8v-4H4V6h4z"/></svg>
+<div class="copy"><div class="eyebrow">A ROSE MADE OF LITTLE MOMENTS</div>
+<div class="season-text" id="tSpring"><h2>الربيع</h2><p>هون بلشت البذرة تكبر لحالها من أول حديث بيننا شوشتي</p></div>
+<div class="season-text" id="tSummer"><h2>الصيف</h2><p>أيام دافية وحكايات ما بتخلص حتى لو فرق الوقت ساعتين</p></div>
+<div class="season-text" id="tAutumn"><h2>الخريف</h2><p>ورقة بتوقع بس وجودك بيخليني ثابت وهادي يا روحي</p></div>
+<div class="season-text" id="tWinter"><h2>الشتاء</h2><p>برد برا وكاسة أتاي بالنعناع بتدفي القلب قبل اليدين</p></div></div>
+<div class="hud"><div class="hud-label"><span>SCROLL PROGRESS</span><span id="percent">00%</span></div><div class="hud-track"><i id="hudProgress"></i></div></div><div class="scroll-cue">SCROLL TO TRANSFORM</div><div class="fallback" id="fallback">جربي فتح الصفحة بمتصفح حديث لتشاهدي تكوّن الوردة</div>
+</div></section>
+<section class="finale"><div><div class="kicker">AND THE STORY CONTINUES</div><h2>كل هالجمال ما بيكمل<br>إلا بوجودك يا شوشتي</h2><p>بكل فصل… وبكل مرة بتزهري فيها من جديد</p><span class="final-mark">S · ♡ · S</span></div></section>
+<script>
+(()=>{'use strict';
+const canvas=document.querySelector('#roseCanvas'),ctx=canvas.getContext('2d',{alpha:true});
+const mobile=matchMedia('(max-width:700px)').matches,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const stage=document.querySelector('#stage'),fallback=document.querySelector('#fallback');
+const state={gather:0};let W=0,H=0,D=1,resizeObserver;
+const SW=180,SH=300;
+const sprite=document.createElement('canvas');sprite.width=SW;sprite.height=SH;
+const sctx=sprite.getContext('2d',{willReadFrequently:true});
+let imageData=sctx.createImageData(SW,SH),pixels=[];
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=v=>{v=clamp(v);return v*v*(3-2*v)};
+const colors={wine:'#76233f',red:'#a92e4d',rose:'#d84d70',pink:'#f184a0',light:'#ffc0cf',cream:'#ffe0d2',gold:'#ffd36e',leaf:'#315d42',leaf2:'#56814f',vein:'#a2b66d',paper:'#f0d2c3',paper2:'#d7a3a0',paper3:'#ad707f',ribbon:'#a83d5e'};
+function put(x,y,c){x=Math.round(x);y=Math.round(y);if(x>=0&&x<SW&&y>=0&&y<SH)sctx.fillStyle=c,sctx.fillRect(x,y,1,1)}
+function ellipse(cx,cy,rx,ry,c,angle=0){
+ const ca=Math.cos(angle),sa=Math.sin(angle),extent=Math.max(rx,ry)+2;
+ for(let y=Math.floor(cy-extent);y<=cy+extent;y++)for(let x=Math.floor(cx-extent);x<=cx+extent;x++){
+  const dx=x-cx,dy=y-cy,u=dx*ca+dy*sa,v=-dx*sa+dy*ca;
+  if((u*u)/(rx*rx)+(v*v)/(ry*ry)<=1)put(x,y,c);
+ }
+}
+function line(x1,y1,x2,y2,c,width=2){
+ const n=Math.ceil(Math.max(Math.abs(x2-x1),Math.abs(y2-y1))*1.5);
+ for(let i=0;i<=n;i++){const t=i/n,x=x1+(x2-x1)*t,y=y1+(y2-y1)*t;for(let yy=-width;yy<=width;yy++)for(let xx=-width;xx<=width;xx++)if(xx*xx+yy*yy<=width*width+1)put(x+xx,y+yy,c)}
+}
+function polygon(pts,c){
+ const minX=Math.floor(Math.min(...pts.map(p=>p[0]))),maxX=Math.ceil(Math.max(...pts.map(p=>p[0])));
+ const minY=Math.floor(Math.min(...pts.map(p=>p[1]))),maxY=Math.ceil(Math.max(...pts.map(p=>p[1])));
+ for(let y=minY;y<=maxY;y++)for(let x=minX;x<=maxX;x++){
+  let inside=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){
+   const a=pts[i],b=pts[j];if(((a[1]>y)!==(b[1]>y))&&(x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0]))inside=!inside;
+  }if(inside)put(x,y,c);
+ }
+}
+function bloom(cx,cy,r,variant){
+ const palette=variant%3===0?[colors.wine,colors.red,colors.rose,colors.pink,colors.light]:variant%3===1?[colors.red,'#c33e5c','#ed7189','#ff9eae','#ffd0d4']:[ '#682342','#9e315c','#ca5681','#e987ad','#f7bfd1'];
+ // Eight broad, overlapping pixel petals; each has a darker outer edge and a lit inner face.
+ for(let layer=0;layer<3;layer++){
+  const count=layer===0?8:7;
+  for(let i=0;i<count;i++){
+   const a=i*Math.PI*2/count+layer*.31+variant*.17;
+   const distance=r*(layer===0?.48:layer===1?.37:.23);
+   const px=cx+Math.cos(a)*distance,py=cy+Math.sin(a)*distance*.78;
+   const rot=a+Math.PI/2;
+   ellipse(px,py,r*(layer===0?.42:layer===1?.36:.29),r*(layer===0?.27:layer===1?.24:.20),palette[layer],rot);
+   ellipse(px-Math.cos(a)*2,py-Math.sin(a)*2,r*.24,r*.14,palette[Math.min(layer+1,4)],rot);
+  }
+ }
+ ellipse(cx,cy,r*.22,r*.19,colors.wine);
+ ellipse(cx-1,cy-1,r*.13,r*.12,colors.gold);
+ for(let i=0;i<12;i++){const a=i*Math.PI/6;put(cx+Math.round(Math.cos(a)*r*.11),cy+Math.round(Math.sin(a)*r*.09),colors.cream)}
+}
+function leaf(cx,cy,rx,ry,angle){
+ ellipse(cx,cy,rx,ry,colors.leaf,angle);
+ ellipse(cx,cy,rx*.64,ry*.54,colors.leaf2,angle);
+ line(cx-Math.cos(angle)*rx*.75,cy-Math.sin(angle)*rx*.75,cx+Math.cos(angle)*rx*.75,cy+Math.sin(angle)*rx*.75,colors.vein,0);
+}
+function buildPixelBouquet(){
+ sctx.clearRect(0,0,SW,SH);
+ // Seven large rose heads overlap to form one dense, unmistakable bouquet.
+ bloom(90,83,29,0);bloom(58,102,25,1);bloom(122,102,25,2);
+ bloom(69,55,23,2);bloom(111,55,23,1);bloom(78,125,21,0);bloom(104,124,21,2);
+ // Stems and broad leaves.
+ line(90,112,91,225,colors.leaf,2);line(58,120,83,222,colors.leaf,2);line(122,120,99,222,colors.leaf,2);
+ line(69,75,86,216,colors.leaf,2);line(111,75,96,216,colors.leaf,2);
+ leaf(57,160,20,8,-.48);leaf(123,160,20,8,.48);leaf(67,190,17,7,-.3);leaf(113,190,17,7,.3);
+ leaf(43,132,15,7,-.7);leaf(137,132,15,7,.7);
+ // Layered, tapered paper wrap with crisp folded edges.
+ polygon([[34,143],[146,143],[111,265],[90,279],[69,265]],colors.paper);
+ polygon([[34,143],[69,265],[82,222],[64,166]],'#f8e1d5');
+ polygon([[146,143],[111,265],[99,222],[118,166]],colors.paper3);
+ polygon([[58,151],[90,262],[74,250]],colors.paper2);
+ polygon([[122,151],[90,262],[106,250]],'#e6b9ae');
+ line(45,151,75,247,colors.cream,0);line(135,151,105,247,'#f7d8c8',0);
+ // Pixel bow: two loops, tails, and a bright knot.
+ polygon([[89,220],[62,207],[54,213],[65,226],[84,230]],colors.ribbon);
+ polygon([[91,220],[118,207],[126,213],[115,226],[96,230]],colors.ribbon);
+ polygon([[87,226],[73,246],[80,249],[92,232]],'#8c304f');
+ polygon([[93,226],[107,246],[100,249],[88,232]],'#8c304f');
+ ellipse(90,224,5,5,colors.cream);
+ // Tiny stitched details on the wrap.
+ for(let x=79;x<102;x+=5)put(x,253,colors.cream);
+ // Extract only opaque pixels; every pixel is a real square in the finished sprite.
+ const data=sctx.getImageData(0,0,SW,SH).data;pixels=[];
+ for(let y=0;y<SH;y++)for(let x=0;x<SW;x++){const i=(y*SW+x)*4;if(data[i+3]>0){pixels.push({x,y,r:data[i],g:data[i+1],b:data[i+2],a:data[i+3],sx:Math.random()*SW,sy:Math.random()*SH})}}
+}
+function resize(){
+ const rect=canvas.getBoundingClientRect();W=rect.width;H=rect.height;
+ D=Math.min(devicePixelRatio||1,mobile?1.5:2);canvas.width=Math.round(W*D);canvas.height=Math.round(H*D);
+ ctx.setTransform(D,0,0,D,0,0);buildPixelBouquet();
+}
+function render(){
+ const gather=reduced?1:ease(state.gather),scatter=1-gather;
+ imageData.data.fill(0);
+ for(const p of pixels){
+  const x=Math.round(p.sx+(p.x-p.sx)*gather),y=Math.round(p.sy+(p.y-p.sy)*gather);
+  if(x<0||x>=SW||y<0||y>=SH)continue;
+  const i=(y*SW+x)*4;imageData.data[i]=p.r;imageData.data[i+1]=p.g;imageData.data[i+2]=p.b;imageData.data[i+3]=Math.round(p.a*(.35+.65*gather));
+ }
+ sctx.putImageData(imageData,0,0);
+ ctx.clearRect(0,0,W,H);
+ const scale=Math.min(W*.84/SW,H*.72/SH),dw=SW*scale,dh=SH*scale;
+ const dx=(W-dw)/2,dy=H*.40-dh*.48;
+ ctx.imageSmoothingEnabled=false;ctx.drawImage(sprite,dx,dy,dw,dh);
+ // Soft pixel glints are sparse and only drawn after the bouquet has formed.
+ if(gather>.72){
+  const t=performance.now()*.001;
+  for(let i=0;i<7;i++){const a=t*.55+i*2.4,x=W*.5+Math.cos(a)*W*.34,y=H*.39+Math.sin(a*1.3)*H*.22;ctx.globalAlpha=.25+.35*Math.sin(t*2+i);ctx.fillStyle='#ffe7a1';ctx.fillRect(Math.round(x/4)*4,Math.round(y/4)*4,4,4)}
+  ctx.globalAlpha=1;
+ }
+}
+let drawPending=false;
+function requestDraw(){if(drawPending)return;drawPending=true;requestAnimationFrame(()=>{drawPending=false;render()})}
+function setupScroll(){
+ if(!window.gsap||!window.ScrollTrigger){fallback.style.display='grid';return}
+ gsap.registerPlugin(ScrollTrigger);
+ const badge=document.querySelector('#seasonBadge'),percent=document.querySelector('#percent'),hud=document.querySelector('#hudProgress');
+ const tl=gsap.timeline({scrollTrigger:{trigger:'#journey',start:'top top',end:'bottom bottom',scrub:1.05,pin:'#stage',pinSpacing:false,invalidateOnRefresh:true,onUpdate:self=>{
+  requestDraw();const p=self.progress;percent.textContent=String(Math.round(p*100)).padStart(2,'0')+'%';hud.style.width=(p*100)+'%';
+  const season=p<.45?'spring':p<.67?'summer':p<.89?'autumn':'winter';
+  badge.textContent=({spring:'الربيع',summer:'الصيف',autumn:'الخريف',winter:'الشتاء'})[season];stage.className='stage mood-'+season;
+ }}});
+ gsap.set('#tSummer,#tAutumn,#tWinter',{opacity:0,y:22});
+ tl.to(state,{gather:1,duration:1.75,ease:'none'},.15)
+ .to('#bgSummer',{opacity:1,duration:.35,ease:'none'},2.05).to('#tSpring',{opacity:0,y:-22,duration:.22,ease:'none'},2.02).to('#tSummer',{opacity:1,y:0,duration:.25,ease:'none'},2.24).to('#butterfly',{x:-145,y:55,rotation:-12,scale:1.06,duration:.55,ease:'none'},2.0)
+ .to('#pixelCat',{opacity:1,y:-22,duration:.35,ease:'none'},2.25).to('#pixelHeart',{opacity:1,scale:1.15,duration:.25,ease:'none'},2.4)
+ .to('#bgAutumn',{opacity:1,duration:.35,ease:'none'},3.05).to('#tSummer',{opacity:0,y:-22,duration:.22,ease:'none'},3.02).to('#tAutumn',{opacity:1,y:0,duration:.25,ease:'none'},3.24).to('#butterfly',{x:-35,y:142,rotation:10,scale:.94,duration:.55,ease:'none'},3.02)
+ .to('#pixelCat',{opacity:0,x:30,duration:.3,ease:'none'},3.1).to('#pixelHeart',{opacity:0,scale:.5,duration:.25,ease:'none'},3.18).to('#pixelStar',{opacity:1,rotation:90,scale:1.2,duration:.3,ease:'none'},3.25)
+ .to('#bgWinter',{opacity:1,duration:.35,ease:'none'},4.05).to('#tAutumn',{opacity:0,y:-22,duration:.22,ease:'none'},4.02).to('#tWinter',{opacity:1,y:0,duration:.25,ease:'none'},4.24).to('#butterfly',{x:-175,y:12,rotation:-7,scale:1.02,duration:.55,ease:'none'},4.02)
+ .to('#pixelStar',{opacity:0,y:-35,duration:.3,ease:'none'},4.2);
+ ScrollTrigger.refresh();
+}
+try{resize();resizeObserver=new ResizeObserver(()=>{resize();requestDraw()});resizeObserver.observe(canvas);setupScroll();requestDraw()}
+catch(error){fallback.style.display='grid';fallback.textContent='تعذر تشغيل المشهد: '+error.message;console.error(error)}
+addEventListener('pagehide',()=>{if(resizeObserver)resizeObserver.disconnect()},{once:true});
+})();
+</script></body></html>

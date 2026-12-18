@@ -1,255 +1,808 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#09070d">
-<title>For Shoushti · A Bouquet in Particles</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100914">
+<meta name="description" content="رحلة فنية تفاعلية لشوشتي: باقة ورد تتفتح، أربعة فصول، ليلة النجوم وحديقة ساكورا">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shoshti Dream · عالم صغير من الجمال">
+<meta property="og:description" content="وردة وفصول وسماء مليانة نجوم… حكاية مرسومة لشوشتي">
+<meta name="twitter:card" content="summary">
+<title>Shoshti Dream · Rose to Seasons</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600&display=swap');
-:root{color-scheme:dark}*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#09070d;color:#fff0e8;font-family:Cairo,system-ui,sans-serif}
-body{min-height:100svh;overflow-x:hidden;background:radial-gradient(ellipse at 50% 36%,#26101c 0%,#100b14 54%,#08070d 100%)}
-main{width:min(100%,760px);min-height:100svh;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
-.brand{font:9px ui-monospace,monospace;letter-spacing:.28em;color:#c99aa7;text-align:center}
-h1{font:400 clamp(27px,7vw,43px)/1.35 Amiri,serif;text-align:center;margin:0;color:#fff0e7}
-.sub{font-size:11px;color:#d7bdc4;text-align:center;margin:0 0 2px}
-#stage{width:100%;height:min(59svh,560px);min-height:330px;position:relative;border:1px solid rgba(255,190,205,.12);border-radius:20px;overflow:hidden;background:#0b0811;box-shadow:0 20px 65px rgba(0,0,0,.45),0 0 65px rgba(170,40,85,.08)}
-#art{width:100%;height:100%;display:block}
-#stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,4,10,.12),transparent 28%,transparent 76%,rgba(5,4,10,.24))}
-.terminal{width:100%;border:1px solid rgba(255,190,205,.14);border-radius:15px;overflow:hidden;background:rgba(5,5,10,.82);direction:ltr}
-.terminal-head{height:31px;padding:0 11px;display:flex;align-items:center;gap:6px;border-bottom:1px solid rgba(255,255,255,.07);font:9px ui-monospace,monospace;letter-spacing:.12em;color:#b99ba8}
-.dot{width:6px;height:6px;border-radius:50%;background:#e58a9d}.dot:nth-child(2){background:#e7c17c}.dot:nth-child(3){background:#7fa88b}
-.terminal-head span:last-child{margin-left:auto;color:#d18da0}
-#code{height:104px;overflow:hidden;padding:10px 13px;font:9px/1.8 ui-monospace,SFMono-Regular,Menlo,monospace;color:#897985}
-.code-line{white-space:nowrap;opacity:.26;transition:opacity .25s,color .25s}
-.code-line.active{opacity:1;color:#ffd1d8;text-shadow:0 0 12px rgba(255,130,160,.24)}
-.code-line b{display:inline-block;width:22px;color:#695766;font-weight:400}
-.signature{font:9px ui-monospace,monospace;letter-spacing:.16em;color:#9c7888}
-.controls{display:flex;justify-content:center;gap:9px;margin-top:2px}
-button{border:1px solid rgba(244,190,195,.35);background:rgba(255,255,255,.035);color:#ffe4df;border-radius:99px;padding:10px 18px;font:600 11px Cairo,sans-serif}
-button:active{transform:scale(.97)}
-@media(min-height:800px){#stage{height:min(62svh,590px)}#code{height:112px}}
-@media(max-width:390px){main{padding-left:10px;padding-right:10px}#stage{min-height:300px;height:53svh}#code{height:88px;font-size:8px}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+:root{color-scheme:dark;--gold:#e8c99d;--pink:#f0b7ca}*{box-sizing:border-box}
+html,body{margin:0;width:100%;background:#09070e;color:#fff;font-family:Cairo,system-ui,sans-serif}html{scroll-behavior:auto;scroll-padding-top:16px}body{overflow-x:hidden;background:#09070e}
+.skip-link{position:fixed;z-index:30;top:10px;right:10px;padding:10px 16px;border-radius:99px;background:#fff0dc;color:#211321;font-size:12px;transform:translateY(-160%);transition:transform .2s}.skip-link:focus{transform:translateY(0)}
+:focus-visible{outline:2px solid #f5d785;outline-offset:4px}
+.intro,.finale{position:relative;overflow:hidden}.intro:before,.finale:before{content:"✦ · ✧ · ✦";position:absolute;top:14%;left:50%;transform:translateX(-50%);color:#e8c99d55;font:18px Georgia,serif;letter-spacing:1.1em;white-space:nowrap;pointer-events:none}
+.intro-inner,.finale>div{position:relative;z-index:1}
+.intro,.finale{min-height:78svh;display:grid;place-items:center;text-align:center;padding:32px 22px;background:radial-gradient(ellipse at 50% 42%,#302033 0%,#15101d 48%,#09070e 100%)}
+.intro-inner{max-width:720px}.kicker{font:9px ui-monospace,monospace;letter-spacing:.24em;color:#e4b8c7}
+.intro h1,.finale h2{font:400 clamp(35px,8vw,68px)/1.4 Amiri,serif;color:#fff0ec;margin:16px 0 8px}
+.intro p,.finale p{font-size:12px;line-height:2.15;color:#d8c4cf}.intro p{max-width:32em;margin:0 auto}.scroll-note{margin-top:38px;display:inline-flex;align-items:center;gap:12px;color:#e9c5d0;font-size:11px}.scroll-note i{display:block;width:1px;height:38px;background:linear-gradient(#e9b7c8,transparent)}
+.journey{height:560svh;position:relative}.stage{height:100svh;min-height:560px;position:relative;overflow:hidden;isolation:isolate;background:#120d19}
+.bg-layer{position:absolute;inset:0;opacity:0;z-index:-3}.bg-spring{opacity:1;background:linear-gradient(180deg,#251326 0%,#59384c 43%,#263d36 100%)}
+.bg-summer{background:linear-gradient(180deg,#07517b 0%,#36a6c4 50%,#e3b85b 100%)}.bg-autumn{background:linear-gradient(180deg,#3d1d22 0%,#a34e31 49%,#e6a56c 100%)}.bg-winter{background:linear-gradient(180deg,#081529 0%,#1e3c69 52%,#93b9d4 100%)}
+ .scrim{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 42%,transparent 10%,rgba(0,0,0,.16) 62%,rgba(0,0,0,.52) 100%),linear-gradient(180deg,rgba(0,0,0,.24),transparent 22%,transparent 68%,rgba(0,0,0,.6))}
+.weather{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}.weather-dot{position:absolute;top:-10vh;left:var(--left);width:var(--size);height:var(--size);border-radius:50%;opacity:.72;animation:seasonal-fall var(--duration) linear var(--delay) infinite;will-change:transform,opacity}.stage.is-paused .weather-dot{animation-play-state:paused}
+.mood-spring .weather-dot{background:#fbcfe8;box-shadow:0 0 8px #fbcfe855}.mood-summer .weather-dot{background:#fef08a;box-shadow:0 0 8px #fef08a66}.mood-autumn .weather-dot{background:#fdba74;box-shadow:0 0 8px #fdba7455}.mood-winter .weather-dot{background:#e0f2fe;box-shadow:0 0 8px #e0f2fe77}
+@keyframes seasonal-fall{0%{transform:translate3d(0,-10vh,0) rotate(0);opacity:0}15%{opacity:.82}85%{opacity:.82}100%{transform:translate3d(var(--drift),112vh,0) rotate(260deg);opacity:0}}
+#roseCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;touch-action:pan-y}
+.topline{position:absolute;z-index:5;top:calc(20px + env(safe-area-inset-top));left:6vw;right:6vw;display:flex;justify-content:space-between;direction:ltr;color:#f2dce0;font:9px ui-monospace,monospace;letter-spacing:.17em;text-shadow:0 2px 12px #000}
+.season-badge{position:absolute;z-index:5;top:calc(55px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);border:1px solid #ffffff50;background:#11182755;backdrop-filter:blur(10px);padding:6px 18px;border-radius:99px;font-size:11px;font-weight:700;white-space:nowrap}
+.butterfly{position:absolute;z-index:4;top:23%;right:16%;width:54px;height:54px;filter:drop-shadow(0 5px 18px #38bdf888);will-change:transform}
+.copy{position:absolute;z-index:5;left:8%;right:8%;bottom:calc(17% + env(safe-area-inset-bottom));text-align:center;text-shadow:0 3px 24px #08060d;pointer-events:none}
+.copy .eyebrow{font:9px ui-monospace,monospace;letter-spacing:.2em;color:#f2d5c2}
+.season-text{position:absolute;left:0;right:0;top:0;opacity:0;transform:translateY(22px)}.season-text:first-child{opacity:1;transform:none}#tSpring{opacity:1;transform:none}
+.season-text h2{font:400 clamp(37px,8vw,66px)/1.3 Amiri,serif;margin:5px 0;color:#fff4ec}.season-text p{font-size:clamp(11px,2.8vw,14px);line-height:1.9;color:#fff0e8;margin:0 auto;max-width:34em}
+.hud{position:absolute;z-index:6;bottom:calc(22px + env(safe-area-inset-bottom));left:7%;right:7%;max-width:460px;margin:auto}
+.hud-label{display:flex;justify-content:space-between;direction:ltr;font:8px ui-monospace,monospace;letter-spacing:.16em;color:#f3dce2;margin-bottom:8px}.hud-track{height:2px;background:#ffffff35}.hud-track i{display:block;width:0;height:100%;background:#ffe0d1;box-shadow:0 0 10px #fff}
+.scroll-cue{position:absolute;z-index:5;bottom:calc(28px + env(safe-area-inset-bottom));right:4vw;writing-mode:vertical-rl;font:8px ui-monospace,monospace;letter-spacing:.16em;color:#fff9;pointer-events:none}
+.final-mark{display:block;margin-top:24px;font:18px Georgia,serif;letter-spacing:.35em;color:#edc3ce}.fallback{display:none;position:absolute;z-index:3;left:14px;right:14px;bottom:calc(30% + env(safe-area-inset-bottom));max-width:340px;margin:auto;place-items:center;text-align:center;padding:10px 14px;border:1px solid #ffffff35;border-radius:12px;background:#160e1acc;backdrop-filter:blur(10px);color:#ffe6ed;font-size:11px}
+.starry-entry{display:inline-flex;align-items:center;gap:9px;margin-top:20px;padding:11px 18px;border:1px solid #e8c99d88;border-radius:99px;color:#ffe8c8;text-decoration:none;font-size:11px;background:#100b18aa;box-shadow:0 8px 30px #0003}.starry-entry:active{transform:scale(.98)}
+@media(max-width:600px){.journey{height:540svh}.stage{min-height:520px}.topline{font-size:7px;letter-spacing:.1em;top:calc(16px + env(safe-area-inset-top))}.season-badge{top:calc(48px + env(safe-area-inset-top));font-size:10px}.butterfly{width:43px;height:43px;top:21%;right:11%}.copy{left:5%;right:5%;bottom:calc(19% + env(safe-area-inset-bottom))}.season-text h2{font-size:42px}.season-text p{font-size:11px}.hud{left:14px;right:14px;bottom:calc(20px + env(safe-area-inset-bottom))}.scroll-cue{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scroll-note i{display:none}.weather-dot{animation:none;display:none}.skip-link{transition:none}}
+.pixel-float{position:absolute;z-index:4;opacity:0;pointer-events:none;image-rendering:pixelated;filter:drop-shadow(0 3px 8px #12091a88)}#pixelCat{width:76px;height:58px;left:10%;bottom:27%}#pixelHeart{width:30px;height:27px;left:24%;top:34%}#pixelStar{width:30px;height:30px;right:18%;bottom:36%}.butterfly{image-rendering:pixelated;filter:drop-shadow(0 3px 5px #38bdf855)}
 
-/* Luxury cinematic scroll experience */
-html{scroll-behavior:auto}
-body{background:#050409;overscroll-behavior-y:none}
-#story{width:100%;max-width:none;padding:0;display:block;position:relative}
-.scroll-progress{position:fixed;z-index:20;top:0;left:0;right:0;height:2px;background:rgba(255,255,255,.08)}
-.scroll-progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,#8d4b63,#f1c6b8);box-shadow:0 0 12px #d98ca4}
-.cinema{height:100svh;min-height:620px;position:sticky;top:0;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#24101b,#09070e 60%,#030307);isolation:isolate}
-#stage{position:absolute;inset:0;width:100%;height:100%;min-height:0;border:0;border-radius:0;background:transparent;box-shadow:none;z-index:-1}
-#art{width:100%;height:100%;display:block}
-.vignette{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(3,3,8,.68),transparent 25%,transparent 55%,rgba(3,3,8,.82)),radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.5) 100%)}
-.topline{position:absolute;z-index:3;top:calc(22px + env(safe-area-inset-top));left:6vw;right:6vw;display:flex;justify-content:space-between;font:9px ui-monospace,monospace;letter-spacing:.22em;color:#d9b8c1}
-.hero-copy{position:absolute;z-index:3;top:12%;left:0;right:0;text-align:center;pointer-events:none}
-.eyebrow,.chapter-no{font:9px ui-monospace,monospace;letter-spacing:.24em;color:#d39baa}
-.hero-copy h1{font:400 clamp(36px,7vw,76px)/1.25 Amiri,serif;margin:10px 0;color:#fff2ed;text-shadow:0 8px 35px #000}
-.hero-copy h1 em,.chapter-inner h2 em{font-style:normal;color:#e8b6c2}
-.hint{font-size:11px;color:#d3b8c0;letter-spacing:.04em}
-.hud{position:absolute;z-index:4;left:clamp(16px,6vw,72px);right:clamp(16px,6vw,72px);bottom:calc(32px + env(safe-area-inset-bottom));max-width:470px;margin:auto}
-.hud-label{display:flex;justify-content:space-between;font:9px ui-monospace,monospace;letter-spacing:.18em;color:#d7b8c2;margin-bottom:8px}
-.hud-track{height:1px;background:#ffffff26;margin-bottom:13px}.hud-track i{display:block;height:100%;width:0;background:#edb5c2;box-shadow:0 0 12px #edb5c2}
-.terminal{width:100%;border:1px solid rgba(255,190,205,.14);border-radius:12px;overflow:hidden;background:rgba(5,5,10,.56);backdrop-filter:blur(14px);direction:ltr}
-.terminal-head{height:28px;padding:0 11px;display:flex;align-items:center;gap:6px;border-bottom:1px solid rgba(255,255,255,.07);font:8px ui-monospace,monospace;letter-spacing:.12em;color:#b99ba8}
-#code{height:62px;overflow:hidden;padding:6px 11px;font:8px/1.7 ui-monospace,monospace;color:#897985}
-.code-line{white-space:nowrap;opacity:.22;transition:opacity .25s,color .25s}.code-line.active{opacity:1;color:#ffd1d8;text-shadow:0 0 12px rgba(255,130,160,.24)}
-.code-line b{display:inline-block;width:22px;color:#695766;font-weight:400}
-.controls{display:flex;justify-content:center;gap:9px;margin-top:9px}
-button{border:1px solid rgba(244,190,195,.35);background:rgba(255,255,255,.045);backdrop-filter:blur(10px);color:#ffe4df;border-radius:99px;padding:8px 15px;font:600 10px Cairo,sans-serif}
-button:active{transform:scale(.97)}
-.scroll-cue{position:absolute;z-index:4;bottom:calc(23px + env(safe-area-inset-bottom));right:6vw;display:flex;align-items:center;gap:9px;writing-mode:vertical-rl;font:8px ui-monospace,monospace;letter-spacing:.2em;color:#c9a6b1;opacity:.7}
-.scroll-cue b{height:38px;width:1px;background:linear-gradient(#e4a9b9,transparent)}
-.chapters{position:relative;z-index:5;margin-top:-100svh;pointer-events:none}
-.chapter{height:100svh;min-height:620px;display:flex;align-items:center;padding:8vw;position:relative}
-.chapter:nth-child(odd){justify-content:flex-start}.chapter:nth-child(even){justify-content:flex-end;text-align:right}
-.chapter-inner{width:min(390px,80vw);padding:25px 26px;border:1px solid rgba(245,200,210,.13);border-radius:18px;background:linear-gradient(135deg,rgba(12,8,16,.72),rgba(12,8,16,.28));backdrop-filter:blur(12px);box-shadow:0 20px 70px #0005;opacity:0;transform:translateY(35px);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
-.chapter.is-active .chapter-inner{opacity:1;transform:translateY(0)}
-.chapter-inner h2{font:400 clamp(30px,5vw,48px)/1.35 Amiri,serif;color:#fff1ed;margin:14px 0}
-.chapter-inner p{font-size:12px;line-height:2;color:#d6c1c7;margin:0;max-width:32em}
-.final-mark{display:block;margin-top:28px;font:20px Georgia,serif;letter-spacing:.3em;color:#e6b3c0}
-@media(max-width:600px){
- .cinema{min-height:560px}.topline{font-size:7px;letter-spacing:.14em;top:calc(17px + env(safe-area-inset-top))}
- .hero-copy{top:13%}.hero-copy h1{font-size:clamp(34px,10vw,48px)}
- .hud{left:14px;right:14px;bottom:calc(25px + env(safe-area-inset-bottom));max-width:390px}
- .scroll-cue{display:none}.chapter{min-height:560px;padding:7vw 5vw}
- .chapter-inner{width:min(330px,88vw);padding:20px}
- .chapter-inner h2{font-size:34px}.chapter-inner p{font-size:11px}
-}
-@media(prefers-reduced-motion:reduce){.chapter-inner{transition:none}}
+/* One continuous scroll: Van Gogh-inspired night + Sakura garden */
+.art-scroll{height:310svh;position:relative;background:#061329}
+.art-sticky{height:100svh;min-height:560px;position:sticky;top:0;overflow:hidden;isolation:isolate}
+.art-sticky canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.art-overlay{position:absolute;z-index:2;left:7%;right:7%;top:calc(25px + env(safe-area-inset-top));text-align:center;pointer-events:none;text-shadow:0 3px 18px #000}
+.art-kicker{font:9px ui-monospace,monospace;letter-spacing:.2em;color:#f1d58f}
+.art-overlay h2{font:400 clamp(34px,8vw,62px)/1.3 Amiri,serif;margin:8px 0;color:#fff0d2}
+.art-overlay p{font-size:11px;color:#d8dced;line-height:1.9;margin:0 auto;max-width:34em}
+.art-meter{position:absolute;z-index:3;bottom:calc(25px + env(safe-area-inset-bottom));left:9%;right:9%;max-width:480px;margin:auto;direction:ltr}
+.art-meter label{display:flex;justify-content:space-between;font:8px ui-monospace,monospace;letter-spacing:.16em;color:#f0dfb7;margin-bottom:7px}
+.art-meter i{display:block;height:2px;background:#ffffff35}
+.art-meter b{display:block;height:100%;width:0;background:#f5d785;box-shadow:0 0 12px #f5d785}
+#nightScroll{background:#07152e}
+.night-stars{position:absolute;z-index:1;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;mix-blend-mode:screen;opacity:0;transform:scale(1.025);animation:night-drift 48s ease-in-out infinite alternate;transition:opacity .35s ease}
+@keyframes night-drift{from{transform:translate3d(0,0,0) scale(1.025)}to{transform:translate3d(-.7%,.35%,0) scale(1.055)}}
+@media(prefers-reduced-motion:reduce){.night-stars{animation:none;transform:none}}
+#sakuraScroll{background:#f8dfe5}
+#sakuraScroll .art-overlay h2{color:#fff5f5;text-shadow:0 3px 22px #572d43}
+#sakuraScroll .art-kicker{color:#ffe2e8}
+#sakuraScroll .art-overlay p{color:#fff0f3}
+.night-code{position:absolute;z-index:3;left:5%;bottom:calc(66px + env(safe-area-inset-bottom));width:min(230px,46vw);padding:9px 11px;border:1px solid #9bb5cb55;border-radius:8px;background:#071326c9;backdrop-filter:blur(8px);box-shadow:0 8px 28px #0006;color:#b9d1d8;font:8px/1.75 ui-monospace,monospace;direction:ltr;text-align:left;pointer-events:none;opacity:.92}.night-code strong{display:block;color:#f0d78e;font-weight:500;margin-bottom:3px}.night-code .muted{color:#718fa9}.night-code .accent{color:#9ed2c5}@media(max-width:600px){.night-code{left:12px;bottom:calc(65px + env(safe-area-inset-bottom));width:155px;font-size:7px;padding:6px 8px}}\n@media(max-width:600px){.art-sticky{min-height:540px}.art-overlay{top:calc(24px + env(safe-area-inset-top))}.art-overlay h2{font-size:39px}.art-meter{left:18px;right:18px}}
+@media(prefers-reduced-motion:reduce){.journey{height:100svh}.art-scroll{height:100svh}.art-sticky{position:relative;top:auto}.season-text{transition:none!important}}
 
-</style>
-</head>
+
+/* ASCII Magic: a small, lazy animated interlude */
+.ascii-nook{position:relative;min-height:58svh;display:grid;place-items:center;overflow:hidden;padding:64px 20px;background:radial-gradient(ellipse at 50% 48%,#3b1b2d 0%,#1c1020 48%,#0b0810 100%);text-align:center;isolation:isolate}
+.ascii-nook:before,.ascii-nook:after{content:"✦";position:absolute;color:#f1c9d655;font:20px Georgia,serif;pointer-events:none}
+.ascii-nook:before{top:16%;left:17%}.ascii-nook:after{right:16%;bottom:17%}
+.ascii-nook-inner{width:min(100%,520px);display:grid;justify-items:center;gap:13px}
+.ascii-nook .art-kicker{color:#e7b8c9}
+.ascii-nook h2{font:400 clamp(32px,7vw,48px)/1.35 Amiri,serif;color:#fff0ec;margin:0}
+.ascii-nook p{font-size:11px;line-height:2;color:#ddc6d0;margin:0;max-width:34em}
+.ascii-cat-frame{width:min(100%,360px);min-height:142px;display:grid;place-items:center;overflow:hidden;padding:8px 0;border-top:1px solid #e9c3d333;border-bottom:1px solid #e9c3d333}
+.ascii-cat-frame ascii-art{display:block;max-width:100%;--ascii-size:4.2px!important;color:#f8c5a1}
+.ascii-credit{font:8px ui-monospace,monospace;letter-spacing:.13em;color:#a98b9b}
+@media(prefers-reduced-motion:reduce){.ascii-nook{scroll-behavior:auto}}
+
+
+
+
+/* Curated ASCII Magic gallery */
+.ascii-gallery{position:relative;padding:76px 18px 84px;overflow:hidden;background:radial-gradient(ellipse at 50% 20%,#26304b 0%,#151426 48%,#090810 100%);isolation:isolate}
+.ascii-gallery:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12% 30%,#e9c6d51a 0 1px,transparent 2px),radial-gradient(circle at 84% 68%,#b9d8ff22 0 1px,transparent 2px);background-size:37px 43px,53px 61px;pointer-events:none}
+.ascii-gallery-head{position:relative;z-index:1;text-align:center;max-width:620px;margin:0 auto 32px}
+.ascii-gallery-head .art-kicker{color:#d9c2ef}
+.ascii-gallery-head h2{font:400 clamp(34px,7vw,52px)/1.3 Amiri,serif;color:#fff0f7;margin:8px 0}
+.ascii-gallery-head p{font-size:11px;line-height:2;color:#cfc9df;margin:0 auto;max-width:35em}
+.ascii-gallery-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:760px;margin:auto}
+.ascii-art-card{min-width:0;min-height:210px;padding:17px 10px 15px;border:1px solid #ffffff20;border-radius:16px;background:linear-gradient(145deg,#ffffff0d,#ffffff04);box-shadow:0 12px 34px #0003;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:12px}
+.ascii-art-card h3{font:400 23px/1.3 Amiri,serif;color:#f6e4ef;margin:0}
+.ascii-art-card p{font-size:9px;line-height:1.8;color:#bdb4cf;text-align:center;margin:0}
+.ascii-art-window{width:100%;min-height:122px;display:grid;place-items:center;overflow:hidden;border-radius:10px;background:#080a15a8;padding:9px 3px}
+.ascii-art-window ascii-art{display:block;max-width:100%;font-size:9px;--ascii-size:3.2px!important}
+.ascii-art-card:nth-child(1) .ascii-art-window{color:#f4c8d9}
+.ascii-art-card:nth-child(2) .ascii-art-window{color:#a8d7ee}
+.ascii-art-card:nth-child(3) .ascii-art-window{color:#f4c98f}
+.ascii-art-card:nth-child(4) .ascii-art-window{color:#f4aeca}
+.ascii-gallery-foot{position:relative;z-index:1;text-align:center;margin-top:24px;color:#9f91b4;font:8px ui-monospace,monospace;letter-spacing:.14em}
+@media(max-width:420px){.ascii-gallery{padding:62px 12px}.ascii-gallery-grid{gap:9px}.ascii-art-card{min-height:195px;padding:13px 7px}.ascii-art-card h3{font-size:20px}.ascii-art-window{min-height:112px}.ascii-art-window ascii-art{--ascii-size:2.8px!important}}
+@media(prefers-reduced-motion:reduce){.ascii-gallery *{scroll-behavior:auto}}
+
+
+.ascii-art-card{cursor:pointer;transition:transform .22s ease,border-color .22s ease,background .22s ease}
+.ascii-art-card:hover,.ascii-art-card:focus-within{transform:translateY(-4px);border-color:#e9c6e988;background:linear-gradient(145deg,#ffffff18,#ffffff08)}
+.ascii-enter{display:inline-flex;align-items:center;justify-content:center;margin-top:3px;padding:8px 16px;border:1px solid #d9c2ef77;border-radius:99px;color:#f7eafa;text-decoration:none;font-size:10px;background:#171326}
+.ascii-enter:focus-visible{outline:2px solid #f5d785;outline-offset:4px}
+.ascii-world{min-height:88svh;position:relative;display:grid;place-items:center;overflow:hidden;padding:78px 18px 62px;text-align:center;isolation:isolate}
+.ascii-world:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,var(--world-glow),transparent 68%);pointer-events:none;z-index:-1}
+.ascii-world-inner{width:min(100%,680px);display:grid;justify-items:center;gap:18px}
+.ascii-world h2{font:400 clamp(38px,8vw,58px)/1.3 Amiri,serif;color:#fff0f7;margin:0}
+.ascii-world p{font-size:11px;line-height:2;color:#e0d7e8;max-width:34em;margin:0}
+.ascii-world-art{width:min(100%,560px);min-height:280px;display:grid;place-items:center;overflow:hidden;padding:22px 8px;border:1px solid #ffffff25;border-radius:20px;background:#07091499;box-shadow:0 18px 50px #0005}
+.ascii-world-art ascii-art{display:block;max-width:100%;--ascii-size:5px!important}
+.ascii-world-nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.ascii-world-nav a{color:#e9d8ee;text-decoration:none;border-bottom:1px solid #e9d8ee66;padding:5px 3px;font-size:10px}
+.ascii-world .ascii-credit{margin-top:4px}
+.ascii-world.flower{background:#181526;--world-glow:#e3a8c322}
+.ascii-world.sea{background:#08192b;--world-glow:#71c6ee24}
+.ascii-world.camp{background:#211521;--world-glow:#ffb96b24}
+.ascii-world.heart{background:#211323;--world-glow:#ff8fbd28}
+@media(max-width:600px){.ascii-world{min-height:82svh;padding:68px 13px 48px}.ascii-world-art{min-height:230px;padding:14px 4px}.ascii-world-art ascii-art{--ascii-size:3.5px!important}}
+@media(prefers-reduced-motion:reduce){.ascii-art-card{transition:none}}
+</style></head>
 <body>
-<div class="scroll-progress"><i id="progress"></i></div>
-<main id="story">
-  <div class="cinema">
-    <div class="vignette"></div>
-    <div class="topline"><span>SHOSHTI DREAM</span><span>AN EXPERIENCE MADE FOR YOU</span></div>
-    <div class="hero-copy"><p class="eyebrow">A WORLD THAT UNFOLDS WITH YOU</p><h1>كل حكاية حلوة<br><em>إلها بداية</em></h1><p class="hint">اسحبي بهدوء واكتشفي الحكاية</p></div>
-    <section id="stage"><canvas id="art" aria-label="باقة ورد سينمائية تتكون من جزيئات مضيئة"></canvas></section>
-    <div class="hud">
-      <div class="hud-label"><span>SCENE 01 / BLOOM</span><span id="scene-percent">00%</span></div>
-      <div class="hud-track"><i id="hud-progress"></i></div>
-      <div class="terminal"><div class="terminal-head"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>THE ART OF BLOOM</span><span>LIVE</span></div><div id="code"></div></div>
-      <div class="controls"><button id="replay">↺ العودة للبداية</button><button id="pause">إيقاف الحركة</button></div>
-    </div>
-    <div class="scroll-cue"><span>SCROLL TO EXPLORE</span><b></b></div>
+<a class="skip-link" href="#journey">تخطي للمشاهد</a>
+<section class="intro" aria-label="مقدمة الرحلة"><div class="intro-inner"><div class="kicker">A LITTLE UNIVERSE · MADE FOR SHOUSHTI</div><h1>في كل وردة<br>حكاية بتشبهك</h1><p>ابدئي من أول بتلة… وخلي السكرول يحكي الباقي</p><div class="scroll-note">انزلي بهدوء لتبدأ الحكاية <i></i></div><div class="scroll-note">والحكاية لسه بتكمل… انزلي لتكتشفي عوالم ثانية</div></div></section>
+<section class="journey" id="journey"><div class="stage mood-spring" id="stage">
+<div class="bg-layer bg-spring" id="bgSpring"></div><div class="bg-layer bg-summer" id="bgSummer"></div><div class="bg-layer bg-autumn" id="bgAutumn"></div><div class="bg-layer bg-winter" id="bgWinter"></div><div class="scrim"></div><div class="weather" id="weather" aria-hidden="true"></div>
+<canvas id="roseCanvas" aria-label="بوكيه ورد يتكوّن تدريجيًا من الجزيئات مع التمرير"></canvas>
+<div class="topline"><span>SHOSHTI DREAM</span><span>A REAL BOUQUET · FOUR SEASONS</span></div><div class="season-badge" id="seasonBadge">الربيع</div>
+<svg class="butterfly" id="butterfly" viewBox="0 0 32 32" fill="none" aria-hidden="true" shape-rendering="crispEdges"><g fill="#8bdcff"><rect x="3" y="5" width="8" height="7"/><rect x="1" y="12" width="10" height="6"/><rect x="21" y="5" width="8" height="7"/><rect x="21" y="12" width="10" height="6"/><rect x="7" y="19" width="6" height="6"/><rect x="19" y="19" width="6" height="6"/></g><rect x="15" y="7" width="2" height="18" fill="#24364b"/><rect x="12" y="3" width="2" height="5" fill="#d5f3ff"/><rect x="18" y="3" width="2" height="5" fill="#d5f3ff"/></svg><svg class="pixel-float" id="pixelCat" viewBox="0 0 32 24" aria-hidden="true"><g shape-rendering="crispEdges" fill="#29202d"><rect x="5" y="5" width="4" height="5"/><rect x="23" y="5" width="4" height="5"/><rect x="7" y="8" width="18" height="11"/><rect x="3" y="13" width="5" height="4"/><rect x="24" y="13" width="5" height="4"/><rect x="9" y="18" width="4" height="4"/><rect x="20" y="18" width="4" height="4"/></g><g fill="#f6c4cf" shape-rendering="crispEdges"><rect x="10" y="11" width="2" height="2"/><rect x="20" y="11" width="2" height="2"/><rect x="15" y="14" width="3" height="2"/></g></svg>
+<svg class="pixel-float" id="pixelHeart" viewBox="0 0 20 18" aria-hidden="true"><path shape-rendering="crispEdges" fill="#ff9bb8" d="M2 2h6v3h4V2h6v6h-3v3h-3v3H8v-3H5V8H2z"/></svg>
+<svg class="pixel-float" id="pixelStar" viewBox="0 0 20 20" aria-hidden="true"><path shape-rendering="crispEdges" fill="#ffe39b" d="M8 0h4v6h4v4h-4v4H8v-4H4V6h4z"/></svg>
+<div class="copy"><div class="eyebrow">A ROSE MADE OF LITTLE MOMENTS</div>
+<div class="season-text" id="tSpring"><h2>الربيع</h2><p>هون بلشت البذرة تكبر لحالها من أول حديث بيننا شوشتي</p></div>
+<div class="season-text" id="tSummer"><h2>الصيف</h2><p>أيام دافية وحكايات ما بتخلص حتى لو فرق الوقت ساعتين</p></div>
+<div class="season-text" id="tAutumn"><h2>الخريف</h2><p>ورقة بتوقع بس وجودك بيخليني ثابت وهادي يا روحي</p></div>
+<div class="season-text" id="tWinter"><h2>الشتاء</h2><p>برد برا وكاسة أتاي بالنعناع بتدفي القلب قبل اليدين</p></div></div>
+<div class="hud"><div class="hud-label"><span>SCROLL PROGRESS</span><span id="percent">00%</span></div><div class="hud-track"><i id="hudProgress"></i></div></div><div class="scroll-cue">SCROLL TO TRANSFORM</div><div class="fallback" id="fallback">جربي فتح الصفحة بمتصفح حديث لتشاهدي تكوّن الوردة</div>
+</div></section>
+
+<section class="art-scroll" id="nightScroll">
+ <div class="art-sticky">
+  <canvas id="nightCanvas" aria-label="سماء ليلية مرسومة بالنجوم والدوامات والقرية"></canvas>
+  <img class="night-stars" id="nightStars" src="/assets/night-sky.svg" alt="" aria-hidden="true">
+  <div class="night-code" id="nightCode"><strong>✦ starry-night.js</strong><span class="muted">01</span> <span class="accent">const</span> sky = createSpiral();<br><span class="muted">02</span> paint(<span class="accent">"ultramarine"</span>);<br><span class="muted">03</span> stars.glow();<br><span class="muted">04</span> village.reveal();<br><span class="muted">05</span> <span class="accent">await</span> moonrise();</div>
+  <div class="art-overlay"><div class="art-kicker">CHAPTER 02 · A SKY FULL OF LIGHT</div><h2>ليلة النجوم</h2><p>كل نجمة إلها حكاية… والسماء عم ترسمها قدامك يا شوشتي</p></div>
+  <div class="art-meter"><label><span>THE NIGHT UNFOLDS</span><span id="nightPct">00%</span></label><i><b id="nightBar"></b></i></div>
+ </div>
+</section>
+<section class="art-scroll" id="sakuraScroll">
+ <div class="art-sticky">
+  <canvas id="sakuraCanvas" aria-label="شجرة ساكورا تتفتح أزهارها وتتطاير بتلاتها"></canvas>
+  <div class="art-overlay"><div class="art-kicker">CHAPTER 03 · BLOOM IN THE BREEZE</div><h2>حين تتفتح الساكورا</h2><p>بتلة ورا بتلة… والربيع بيترك أثره بكل زاوية من هالعالم</p></div>
+  <div class="art-meter"><label><span>SPRING IN MOTION</span><span id="sakuraPct">00%</span></label><i><b id="sakuraBar"></b></i></div>
+ </div>
+</section>
+
+
+<section class="ascii-nook" id="asciiNook" aria-labelledby="asciiNookTitle">
+ <div class="ascii-nook-inner">
+  <div class="art-kicker">A LITTLE PAUSE · JUST FOR YOU</div>
+  <h2 id="asciiNookTitle">استراحة صغيرة</h2>
+  <p>حتى القط لقى مكان دافي يرتاح فيه شوي… خدي نفس وكمّلي الحكاية على مهلك</p>
+  <div class="ascii-cat-frame">
+   <ascii-art piece="sleeping-cat" size="4.2" speed="0.7" look="blocks" aria-label="قط برتقالي صغير نائم ويتنفس بهدوء"></ascii-art>
   </div>
-  <div class="chapters">
-    <section class="chapter chapter-one"><div class="chapter-inner"><span class="chapter-no">01 — THE FIRST LIGHT</span><h2>من نقطة ضوء<br>تبدأ الحكاية</h2><p>كل تفصيلة صغيرة بتلاقي مكانها، وكل لحظة بتقربنا من مشهد أجمل.</p></div></section>
-    <section class="chapter chapter-two"><div class="chapter-inner"><span class="chapter-no">02 — IN FULL BLOOM</span><h2>ولما يزهر<br>الجمال</h2><p>بتتفتح الوردة على مهل، كأن الوقت قرر يبطّئ عشان يترك للجمال فرصته.</p></div></section>
-    <section class="chapter chapter-three"><div class="chapter-inner"><span class="chapter-no">03 — LITTLE WONDERS</span><h2>حتى التفاصيل<br>إلها سحرها</h2><p>ضوء عابر، جناح فراشة، وشيء جميل ما بينوصف بالكلام.</p></div></section>
-    <section class="chapter chapter-four"><div class="chapter-inner"><span class="chapter-no">04 — A MOMENT TO KEEP</span><h2>مشهد صغير<br>يستاهل ينحفظ</h2><p>خذي وقتك… الحكاية لسه بتكشف عن أجمل ما فيها.</p></div></section>
-    <section class="chapter chapter-five"><div class="chapter-inner"><span class="chapter-no">05 — JUST FOR YOU</span><h2>إلى شوشتي<br><em>بكل الحب</em></h2><p>هذا العالم إله صاحبة واحدة… انتي.</p><span class="final-mark">S · ♡ · S</span></div></section>
-  </div>
-</main>
+  <div class="ascii-credit">A TINY ANIMATED GUEST · ASCII MAGIC</div>
+ </div>
+</section>
+
+
+
+
+
+<section class="ascii-gallery" id="asciiGallery" aria-labelledby="asciiGalleryTitle">
+ <header class="ascii-gallery-head">
+  <div class="art-kicker">ASCII MAGIC · FOUR LITTLE WORLDS</div>
+  <h2 id="asciiGalleryTitle">عوالم مرسومة بالحروف</h2>
+  <p>كل لوحة إلها عالمها الخاص… اختاري وحدة وافتحيها لحالها وخدي وقتك فيها</p>
+ </header>
+ <div class="ascii-gallery-grid">
+  <article class="ascii-art-card">
+   <h3>وادي الزهور</h3>
+   <div class="ascii-art-window"><ascii-art piece="himalayan-flower-valley" size="3.2" speed="0.8" look="blocks" aria-label="معاينة وادي الزهور"></ascii-art></div>
+   <p>مكان هادي بين الجبال والورد</p>
+   <a class="ascii-enter" href="#asciiWorldFlower">ادخلي العالم ←</a>
+  </article>
+  <article class="ascii-art-card">
+   <h3>بحر وضوء القمر</h3>
+   <div class="ascii-art-window"><ascii-art piece="moonlit-sea" size="3.2" speed="0.8" look="blocks" aria-label="معاينة البحر تحت القمر"></ascii-art></div>
+   <p>موج هادئ ولمعة قمر بعيدة</p>
+   <a class="ascii-enter" href="#asciiWorldSea">ادخلي العالم ←</a>
+  </article>
+  <article class="ascii-art-card">
+   <h3>ليلة حول النار</h3>
+   <div class="ascii-art-window"><ascii-art piece="campfire-under-stars" size="3.2" speed="0.8" look="blocks" aria-label="معاينة نار المخيم"></ascii-art></div>
+   <p>دفا صغير وسط ليلة واسعة</p>
+   <a class="ascii-enter" href="#asciiWorldCamp">ادخلي العالم ←</a>
+  </article>
+  <article class="ascii-art-card">
+   <h3>قلب من الضوء</h3>
+   <div class="ascii-art-window"><ascii-art piece="voxel-heart" size="3.2" speed="0.8" look="blocks" aria-label="معاينة القلب"></ascii-art></div>
+   <p>تفصيلة بسيطة بلون دافي</p>
+   <a class="ascii-enter" href="#asciiWorldHeart">ادخلي العالم ←</a>
+  </article>
+ </div>
+ <div class="ascii-gallery-foot">CHOOSE A WORLD · ENTER IT · RETURN WHENEVER YOU LIKE</div>
+</section>
+<section class="ascii-world flower" id="asciiWorldFlower" aria-labelledby="asciiFlowerTitle">
+ <div class="ascii-world-inner"><div class="art-kicker">WORLD 01 · FLOWER VALLEY</div><h2 id="asciiFlowerTitle">وادي الزهور</h2><p>بين الجبال والزهور… خدي لحظة هدوء صغيرة</p>
+ <div class="ascii-world-art"><ascii-art piece="himalayan-flower-valley" size="5" speed="0.75" look="blocks" aria-label="وادي جبلي واسع مليء بالزهور"></ascii-art></div>
+ <a class="ascii-enter" href="#asciiGallery">رجوع للعوالم الأربعة ↑</a><div class="ascii-credit">ASCII MAGIC · WORLD 01</div></div>
+</section>
+<section class="ascii-world sea" id="asciiWorldSea" aria-labelledby="asciiSeaTitle">
+ <div class="ascii-world-inner"><div class="art-kicker">WORLD 02 · MOONLIT SEA</div><h2 id="asciiSeaTitle">بحر وضوء القمر</h2><p>صوت الموج بخيالك… والقمر يترك طريق من النور فوق المي</p>
+ <div class="ascii-world-art"><ascii-art piece="moonlit-sea" size="5" speed="0.75" look="blocks" aria-label="بحر ليلي تحت ضوء القمر"></ascii-art></div>
+ <a class="ascii-enter" href="#asciiGallery">رجوع للعوالم الأربعة ↑</a><div class="ascii-credit">ASCII MAGIC · WORLD 02</div></div>
+</section>
+<section class="ascii-world camp" id="asciiWorldCamp" aria-labelledby="asciiCampTitle">
+ <div class="ascii-world-inner"><div class="art-kicker">WORLD 03 · CAMPFIRE NIGHT</div><h2 id="asciiCampTitle">ليلة حول النار</h2><p>دفا النار وسماء مليانة نجوم… وهدوء ما إله آخر</p>
+ <div class="ascii-world-art"><ascii-art piece="campfire-under-stars" size="5" speed="0.75" look="blocks" aria-label="مخيم ونار مشتعلة تحت النجوم"></ascii-art></div>
+ <a class="ascii-enter" href="#asciiGallery">رجوع للعوالم الأربعة ↑</a><div class="ascii-credit">ASCII MAGIC · WORLD 03</div></div>
+</section>
+<section class="ascii-world heart" id="asciiWorldHeart" aria-labelledby="asciiHeartTitle">
+ <div class="ascii-world-inner"><div class="art-kicker">WORLD 04 · VOXEL HEART</div><h2 id="asciiHeartTitle">قلب من الضوء</h2><p>قلب صغير… بس مليان تفاصيل حلوة</p>
+ <div class="ascii-world-art"><ascii-art piece="voxel-heart" size="5" speed="0.75" look="blocks" aria-label="قلب فني ثلاثي الأبعاد بأسلوب البكسل"></ascii-art></div>
+ <a class="ascii-enter" href="#asciiGallery">رجوع للعوالم الأربعة ↑</a><div class="ascii-credit">ASCII MAGIC · WORLD 04</div></div>
+</section>
+
+
+<section class="finale"><div><div class="kicker">AND THE STORY CONTINUES</div><h2>كل هالجمال ما بيكمل<br>إلا بوجودك يا شوشتي</h2><p>بكل فصل… وبكل مرة بتزهري فيها من جديد</p><span class="final-mark">S · ♡ · S</span></div></section>
 <script>
 (()=>{'use strict';
-const canvas=document.getElementById('art'),ctx=canvas.getContext('2d',{alpha:false});
-const codeBox=document.getElementById('code');
-const lines=[
-"const bouquet = new ParticleSystem(2400);",
-"particles.scatter({ origin: 'darkness' });",
-"wrapper.form({ color: rosePink, delay: 0.8 });",
-"stems.grow({ duration: 2.2, easing: 'smooth' });",
-"rose.petals.unfold({ layers: 4, delay: 3.1 });",
-"lily.bloom({ petals: 6, stamen: 'gold' });",
-"camera.pushIn({ from: 'wide', to: 'macro' });",
-"butterfly.pixelate({ color: '#65c9ff' });",
-"render({ light: 'soft', depth: true });"
-];
-let W=0,H=0,D=1,particles=[],butterfly=[],start=performance.now(),paused=false,pausedAt=0,raf=0,last=0,lastFrame=0,line=0,clock=0,scrollProgress=0,frozenProgress=0;
+const canvas=document.querySelector('#roseCanvas'),ctx=canvas.getContext('2d',{alpha:true});
+const mobile=matchMedia('(max-width:700px)').matches,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const stage=document.querySelector('#stage'),fallback=document.querySelector('#fallback');
+const weather=document.querySelector('#weather');
+if(weather){for(let i=0;i<28;i++){const dot=document.createElement('i');dot.className='weather-dot';dot.style.setProperty('--left',(i*37%100)+'%');dot.style.setProperty('--size',(2+i%4)+'px');dot.style.setProperty('--duration',(8+i%9)+'s');dot.style.setProperty('--delay',(-i%13)+'s');dot.style.setProperty('--drift',((i%2?1:-1)*(12+i%34))+'px');weather.appendChild(dot)}}
+if(!ctx){fallback.style.display='grid';fallback.textContent='المتصفح لا يدعم رسم المشهد هنا، لكن باقي الحكاية تظل متاحة';return}
+const state={gather:0};let W=0,H=0,D=1,resizeObserver;
+const SW=180,SH=300;
+const sprite=document.createElement('canvas');sprite.width=SW;sprite.height=SH;
+const sctx=sprite.getContext('2d',{willReadFrequently:true});
+let imageData=sctx.createImageData(SW,SH),pixels=[];
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const ease=v=>{v=clamp(v);return v*v*(3-2*v)};
-const rnd=(a,b)=>a+Math.random()*(b-a);
-function add(x,y,type,delay,scale=1){particles.push({x,y,type,delay,scale:scale*rnd(.72,1.28),seed:Math.random()*9,drift:rnd(-.025,.025),phase:rnd(0,6.28)})}
-function rose(cx,cy,r,delay){
- for(let layer=0;layer<4;layer++){
-  const n=[9,8,7,5][layer],rr=r*[.82,.59,.37,.17][layer],len=r*[.55,.48,.39,.30][layer];
-  for(let i=0;i<n;i++){
-   const a=i*Math.PI*2/n+layer*.25;
-   for(let k=0;k<38;k++){
-    const u=Math.sqrt(Math.random()),v=rnd(-1,1);
-    const along=(u-.5)*2*len,across=v*len*.38*Math.sin(Math.PI*u);
-    const x=cx+Math.cos(a)*rr+Math.cos(a+Math.PI/2)*across+Math.cos(a)*along;
-    const y=cy+Math.sin(a)*rr*.55+Math.sin(a+Math.PI/2)*across*.72+Math.sin(a)*along*.55;
-    add(x,y,'rose',delay+layer*.18+Math.random()*.12,rnd(.65,1.3));
-   }
+const colors={wine:'#76233f',red:'#a92e4d',rose:'#d84d70',pink:'#f184a0',light:'#ffc0cf',cream:'#ffe0d2',gold:'#ffd36e',leaf:'#315d42',leaf2:'#56814f',vein:'#a2b66d',paper:'#f0d2c3',paper2:'#d7a3a0',paper3:'#ad707f',ribbon:'#a83d5e'};
+function put(x,y,c){x=Math.round(x);y=Math.round(y);if(x>=0&&x<SW&&y>=0&&y<SH)sctx.fillStyle=c,sctx.fillRect(x,y,1,1)}
+function ellipse(cx,cy,rx,ry,c,angle=0){
+ const ca=Math.cos(angle),sa=Math.sin(angle),extent=Math.max(rx,ry)+2;
+ for(let y=Math.floor(cy-extent);y<=cy+extent;y++)for(let x=Math.floor(cx-extent);x<=cx+extent;x++){
+  const dx=x-cx,dy=y-cy,u=dx*ca+dy*sa,v=-dx*sa+dy*ca;
+  if((u*u)/(rx*rx)+(v*v)/(ry*ry)<=1)put(x,y,c);
+ }
+}
+function line(x1,y1,x2,y2,c,width=2){
+ const n=Math.ceil(Math.max(Math.abs(x2-x1),Math.abs(y2-y1))*1.5);
+ for(let i=0;i<=n;i++){const t=i/n,x=x1+(x2-x1)*t,y=y1+(y2-y1)*t;for(let yy=-width;yy<=width;yy++)for(let xx=-width;xx<=width;xx++)if(xx*xx+yy*yy<=width*width+1)put(x+xx,y+yy,c)}
+}
+function polygon(pts,c){
+ const minX=Math.floor(Math.min(...pts.map(p=>p[0]))),maxX=Math.ceil(Math.max(...pts.map(p=>p[0])));
+ const minY=Math.floor(Math.min(...pts.map(p=>p[1]))),maxY=Math.ceil(Math.max(...pts.map(p=>p[1])));
+ for(let y=minY;y<=maxY;y++)for(let x=minX;x<=maxX;x++){
+  let inside=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){
+   const a=pts[i],b=pts[j];if(((a[1]>y)!==(b[1]>y))&&(x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0]))inside=!inside;
+  }if(inside)put(x,y,c);
+ }
+}
+function bloom(cx,cy,r,variant){
+ const palette=variant%3===0?[colors.wine,colors.red,colors.rose,colors.pink,colors.light]:variant%3===1?[colors.red,'#c33e5c','#ed7189','#ff9eae','#ffd0d4']:[ '#682342','#9e315c','#ca5681','#e987ad','#f7bfd1'];
+ // Eight broad, overlapping pixel petals; each has a darker outer edge and a lit inner face.
+ for(let layer=0;layer<3;layer++){
+  const count=layer===0?8:7;
+  for(let i=0;i<count;i++){
+   const a=i*Math.PI*2/count+layer*.31+variant*.17;
+   const distance=r*(layer===0?.48:layer===1?.37:.23);
+   const px=cx+Math.cos(a)*distance,py=cy+Math.sin(a)*distance*.78;
+   const rot=a+Math.PI/2;
+   ellipse(px,py,r*(layer===0?.42:layer===1?.36:.29),r*(layer===0?.27:layer===1?.24:.20),palette[layer],rot);
+   ellipse(px-Math.cos(a)*2,py-Math.sin(a)*2,r*.24,r*.14,palette[Math.min(layer+1,4)],rot);
   }
  }
- for(let i=0;i<18;i++){const a=Math.random()*6.28,rr=Math.sqrt(Math.random())*r*.13;add(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr*.5,'roseCore',delay+1.1,rnd(.7,1.3))}
+ ellipse(cx,cy,r*.22,r*.19,colors.wine);
+ ellipse(cx-1,cy-1,r*.13,r*.12,colors.gold);
+ for(let i=0;i<12;i++){const a=i*Math.PI/6;put(cx+Math.round(Math.cos(a)*r*.11),cy+Math.round(Math.sin(a)*r*.09),colors.cream)}
 }
-function lily(cx,cy,r,delay){
- for(let p=0;p<6;p++){
-  const a=p*Math.PI/3;
-  for(let i=0;i<78;i++){
-   const u=Math.sqrt(Math.random()),v=rnd(-1,1),rad=r*(.12+.88*u);
-   const side=v*r*.105*Math.sin(Math.PI*u);
-   add(cx+Math.cos(a)*rad-Math.sin(a)*side,cy+Math.sin(a)*rad*.48+Math.cos(a)*side*.6,'lily',delay+u*.4,rnd(.7,1.2));
-  }
+function leaf(cx,cy,rx,ry,angle){
+ ellipse(cx,cy,rx,ry,colors.leaf,angle);
+ ellipse(cx,cy,rx*.64,ry*.54,colors.leaf2,angle);
+ line(cx-Math.cos(angle)*rx*.75,cy-Math.sin(angle)*rx*.75,cx+Math.cos(angle)*rx*.75,cy+Math.sin(angle)*rx*.75,colors.vein,0);
+}
+function buildPixelBouquet(){
+ sctx.clearRect(0,0,SW,SH);
+ // Seven large rose heads overlap to form one dense, unmistakable bouquet.
+ bloom(90,83,29,0);bloom(58,102,25,1);bloom(122,102,25,2);
+ bloom(69,55,23,2);bloom(111,55,23,1);bloom(78,125,21,0);bloom(104,124,21,2);
+ // Stems and broad leaves.
+ line(90,112,91,225,colors.leaf,2);line(58,120,83,222,colors.leaf,2);line(122,120,99,222,colors.leaf,2);
+ line(69,75,86,216,colors.leaf,2);line(111,75,96,216,colors.leaf,2);
+ leaf(57,160,20,8,-.48);leaf(123,160,20,8,.48);leaf(67,190,17,7,-.3);leaf(113,190,17,7,.3);
+ leaf(43,132,15,7,-.7);leaf(137,132,15,7,.7);
+ // Layered, tapered paper wrap with crisp folded edges.
+ polygon([[34,143],[146,143],[111,265],[90,279],[69,265]],colors.paper);
+ polygon([[34,143],[69,265],[82,222],[64,166]],'#f8e1d5');
+ polygon([[146,143],[111,265],[99,222],[118,166]],colors.paper3);
+ polygon([[58,151],[90,262],[74,250]],colors.paper2);
+ polygon([[122,151],[90,262],[106,250]],'#e6b9ae');
+ line(45,151,75,247,colors.cream,0);line(135,151,105,247,'#f7d8c8',0);
+ // Pixel bow: two loops, tails, and a bright knot.
+ polygon([[89,220],[62,207],[54,213],[65,226],[84,230]],colors.ribbon);
+ polygon([[91,220],[118,207],[126,213],[115,226],[96,230]],colors.ribbon);
+ polygon([[87,226],[73,246],[80,249],[92,232]],'#8c304f');
+ polygon([[93,226],[107,246],[100,249],[88,232]],'#8c304f');
+ ellipse(90,224,5,5,colors.cream);
+ // Tiny stitched details on the wrap.
+ for(let x=79;x<102;x+=5)put(x,253,colors.cream);
+ // Extract only opaque pixels; every pixel is a real square in the finished sprite.
+ const data=sctx.getImageData(0,0,SW,SH).data;pixels=[];
+ for(let y=0;y<SH;y++)for(let x=0;x<SW;x++){const i=(y*SW+x)*4;if(data[i+3]>0){pixels.push({x,y,r:data[i],g:data[i+1],b:data[i+2],a:data[i+3],sx:(x*37+y*17+11)%SW,sy:(x*13+y*29+7)%SH})}}
+}
+function resize(){
+ const rect=canvas.getBoundingClientRect();W=rect.width;H=rect.height;
+ D=Math.min(devicePixelRatio||1,mobile?1.25:1.6);canvas.width=Math.round(W*D);canvas.height=Math.round(H*D);
+ ctx.setTransform(D,0,0,D,0,0);buildPixelBouquet();
+}
+function render(){
+ const gather=reduced?1:ease(state.gather);
+ imageData.data.fill(0);
+ for(const p of pixels){
+  const x=Math.round(p.sx+(p.x-p.sx)*gather),y=Math.round(p.sy+(p.y-p.sy)*gather);
+  if(x<0||x>=SW||y<0||y>=SH)continue;
+  const i=(y*SW+x)*4;imageData.data[i]=p.r;imageData.data[i+1]=p.g;imageData.data[i+2]=p.b;imageData.data[i+3]=Math.round(p.a*(.35+.65*gather));
  }
- for(let i=0;i<28;i++){const a=Math.random()*6.28;add(cx+Math.cos(a)*r*.12,cy+Math.sin(a)*r*.07,'gold',delay+.7,rnd(.7,1.2))}
-}
-function linePoints(x1,y1,x2,y2,n,type,delay){for(let i=0;i<n;i++){const u=Math.random();add(x1+(x2-x1)*u+rnd(-.003,.003),y1+(y2-y1)*u,type,delay,rnd(.65,1.1))}}
-function leaf(cx,cy,angle,len,delay){
- for(let i=0;i<58;i++){const u=Math.random(),v=rnd(-1,1),w=Math.sin(Math.PI*u)*.014*v;add(cx+Math.cos(angle)*len*u-Math.sin(angle)*w,cy+Math.sin(angle)*len*u+Math.cos(angle)*w,'leaf',delay+u*.25,rnd(.6,1.1))}
-}
-function wrapper(){
- // particles trace and fill a tapered bouquet-paper silhouette
- for(let i=0;i<330;i++){
-  const u=Math.random(),v=Math.random(),x=.5+(u-.5)*(.15+.28*v),y=.68+v*.18;
-  add(x,y,'paper',.8+Math.random()*.65,rnd(.7,1.25));
- }
- linePoints(.34,.66,.66,.66,90,'paperEdge',1);
- linePoints(.36,.83,.46,.70,55,'paperEdge',1.1);linePoints(.64,.83,.54,.70,55,'paperEdge',1.1);
- // satin knot and ribbon tails
- for(let i=0;i<100;i++){const a=Math.random()*6.28;add(.5+Math.cos(a)*.018,.82+Math.sin(a)*.008,'ribbon',1.8)}
- linePoints(.49,.82,.43,.91,45,'ribbon',1.9);linePoints(.51,.82,.57,.91,45,'ribbon',1.9);
-}
-function build(){
- particles=[];
- // wrapper and stems assemble before the flowers
- wrapper();
- const stems=[[.43,.53,.45,.77],[.5,.47,.5,.79],[.57,.53,.55,.77],[.36,.53,.45,.77],[.64,.54,.55,.77]];
- stems.forEach((s,i)=>linePoints(s[0],s[1],s[2],s[3],52,'stem',1.15+i*.12));
- leaf(.43,.65,-2.45,.10,1.8);leaf(.56,.63,-.65,.11,1.9);leaf(.48,.58,2.7,.09,2.0);leaf(.60,.69,.25,.08,2.1);leaf(.39,.69,2.8,.08,2.1);
- rose(.43,.43,.075,3.3);rose(.57,.42,.073,3.6);rose(.50,.34,.085,3.0);rose(.46,.52,.058,4.1);rose(.55,.52,.058,4.3);
- lily(.34,.46,.065,4.2);lily(.66,.46,.065,4.4);lily(.5,.25,.061,4.0);
- // blue pixel butterfly composed of square points
- butterfly=[];
- for(let side of [-1,1])for(let i=0;i<48;i++){
-  const u=Math.random(),v=rnd(-1,1),x=.5+side*(.008+.045*u),y=.22+v*.025*(1-u*.5);
-  butterfly.push({x,y,side,phase:Math.random()*6.28,size:rnd(1.2,2.8)});
- }
-}
-function resize(){const r=canvas.getBoundingClientRect();D=Math.min(devicePixelRatio||1,innerWidth<600?1.5:2);W=r.width;H=r.height;canvas.width=Math.round(W*D);canvas.height=Math.round(H*D);ctx.setTransform(D,0,0,D,0,0);build()}
-new ResizeObserver(resize).observe(canvas);
-function color(p,t){
- if(p.type==='paper')return ['#54243a','#81354f','#a84b68','#c16c83'][Math.floor(p.seed*4)%4];
- if(p.type==='paperEdge')return '#e6a9b4';
- if(p.type==='ribbon')return '#f1c8c8';
- if(p.type==='stem')return '#345c3d';
- if(p.type==='leaf')return ['#244b36','#3d7650','#6b9b65'][Math.floor(p.seed*3)%3];
- if(p.type==='gold')return ['#ffcf77','#f3a94c','#fff0b6'][Math.floor(p.seed*3)%3];
- if(p.type==='roseCore')return '#8d173e';
- if(p.type==='lily')return ['#fff0e6','#f8c8d6','#f09ab9','#d76b91'][Math.floor(p.seed*4)%4];
- return ['#9e214b','#c32d5a','#e24c75','#f27e9b','#f8b4c3'][Math.floor(p.seed*5)%5];
-}
-function butterflyDraw(t,progress){
- const bx=W*(.5+.22*Math.sin(t*.52)),by=H*(.20+.055*Math.sin(t*1.2));
- const flap=Math.sin(t*8);
- butterfly.forEach(p=>{const wing=1+flap*.18;const x=bx+(p.x-.5)*W*wing,y=by+(p.y-.22)*H+Math.sin(t*2+p.phase)*2;ctx.fillStyle='#74cfff';ctx.globalAlpha=.7+.3*Math.sin(t*4+p.phase);ctx.fillRect(x,y,p.size,p.size)});
- ctx.globalAlpha=1;ctx.shadowBlur=0;
-}
-function updateScroll(){
- const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
- scrollProgress=clamp(scrollY/max);
- document.getElementById('progress').style.width=(scrollProgress*100)+'%';
- document.getElementById('hud-progress').style.width=(scrollProgress*100)+'%';
- document.getElementById('scene-percent').textContent=String(Math.round(scrollProgress*100)).padStart(2,'0')+'%';
- const chapters=[...document.querySelectorAll('.chapter')];
- chapters.forEach((el,i)=>{const a=i/chapters.length,b=(i+1)/chapters.length;el.classList.toggle('is-active',scrollProgress>=a+.035&&scrollProgress<=b+.12)});
-}
-window.addEventListener('scroll',updateScroll,{passive:true});
-window.addEventListener('resize',updateScroll);
-function draw(now){
- raf=requestAnimationFrame(draw);if(paused||now-lastFrame<33)return;lastFrame=now;
- const t=scrollProgress*17,cycle=t,progress=ease((cycle-.35)/7.2);
+ sctx.putImageData(imageData,0,0);
  ctx.clearRect(0,0,W,H);
- const bg=ctx.createRadialGradient(W*.5,H*.46,1,W*.5,H*.5,Math.max(W,H)*.8);bg.addColorStop(0,'#21101b');bg.addColorStop(.6,'#100a14');bg.addColorStop(1,'#08070d');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
- // camera push-in and pull-back gives the bouquet a cinematic reveal
- const zoom=1+.10*ease((cycle-7)/3)-.07*ease((cycle-11)/3);
- ctx.save();ctx.translate(W*.5,H*.52);ctx.scale(zoom,zoom);ctx.translate(-W*.5,-H*.52);
- // faint floor glow
- const glow=ctx.createRadialGradient(W*.5,H*.76,2,W*.5,H*.76,W*.48);glow.addColorStop(0,'rgba(177,54,91,.15)');glow.addColorStop(1,'rgba(177,54,91,0)');ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
- particles.forEach(p=>{
-  const local=ease((cycle-p.delay)/1.65);
-  const angle=p.seed+cycle*(.7+p.drift*12),spread=(1-local);
-  const sx=W*.5+Math.cos(angle)*W*(.12+spread*.34),sy=H*.52+Math.sin(angle)*H*(.12+spread*.36);
-  const tx=p.x*W,ty=p.y*H;
-  const x=sx+(tx-sx)*local+Math.sin(cycle*1.4+p.phase)*spread*5;
-  const y=sy+(ty-sy)*local+Math.cos(cycle*1.1+p.phase)*spread*5;
-  const pulse=.75+.25*Math.sin(cycle*2+p.phase),size=p.scale*(p.type==='gold'?1.25:1)*pulse;
-  ctx.globalAlpha=local*(.72+.28*pulse);ctx.fillStyle=color(p,cycle);
-  if(p.type==='paper'||p.type==='paperEdge'||p.type==='ribbon'){ctx.fillRect(x,y,size*1.2,size*1.2)}
-  else{ctx.beginPath();ctx.arc(x,y,size*.72,0,Math.PI*2);ctx.fill()}
- });
- ctx.globalAlpha=1;ctx.shadowBlur=0;
- butterflyDraw(cycle,progress);
- // floating foreground petals
- for(let i=0;i<15;i++){const phase=(cycle*.055+i*.071)%1,x=(i*79+Math.sin(cycle*.8+i)*16)%W,y=H*(.12+phase*.8);ctx.save();ctx.translate(x,y);ctx.rotate(cycle*.6+i);ctx.globalAlpha=.36*(1-phase*.55);ctx.fillStyle=i%2?'#ef769b':'#ffc0cb';ctx.beginPath();ctx.ellipse(0,0,2.5,5,0,0,Math.PI*2);ctx.fill();ctx.restore()}
- ctx.restore();ctx.globalAlpha=1;ctx.shadowBlur=0;
- // reset the whole sequence every 17 seconds; first 15 seconds are the main animation
-  // code line progression
- if(now-last>1000){last=now;line=(line+1)%lines.length;codeBox.innerHTML=lines.map((s,i)=>'<div class="code-line '+(i===line?'active':'')+'"><b>'+String(i+1).padStart(2,'0')+'</b>'+s.replaceAll('&','&amp;').replaceAll('<','&lt;')+'</div>').join('')}
+ const scale=Math.min(W*.84/SW,H*.72/SH),dw=SW*scale,dh=SH*scale;
+ const dx=(W-dw)/2,dy=H*.40-dh*.48;
+ ctx.imageSmoothingEnabled=false;ctx.drawImage(sprite,dx,dy,dw,dh);
+ // Soft pixel glints are sparse and only drawn after the bouquet has formed.
+ if(gather>.72){
+  const t=performance.now()*.001;
+  for(let i=0;i<7;i++){const a=t*.55+i*2.4,x=W*.5+Math.cos(a)*W*.34,y=H*.39+Math.sin(a*1.3)*H*.22;ctx.globalAlpha=.25+.35*Math.sin(t*2+i);ctx.fillStyle='#ffe7a1';ctx.fillRect(Math.round(x/4)*4,Math.round(y/4)*4,4,4)}
+  ctx.globalAlpha=1;
+ }
 }
-document.getElementById('replay').onclick=()=>{window.scrollTo({top:0,behavior:'smooth'});line=0;last=0};
-document.getElementById('pause').onclick=e=>{paused=!paused;if(paused){pausedAt=performance.now();e.currentTarget.textContent='متابعة الحركة'}else{start+=performance.now()-pausedAt;e.currentTarget.textContent='إيقاف الحركة';last=performance.now()}};
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&raf)cancelAnimationFrame(raf);else if(!document.hidden)raf=requestAnimationFrame(draw)});
-build();resize();updateScroll();last=performance.now();raf=requestAnimationFrame(draw);
+let drawPending=false;
+function requestDraw(){if(drawPending)return;drawPending=true;requestAnimationFrame(()=>{drawPending=false;render()})}
+function setupScroll(){
+ if(reduced){state.gather=1;stage.className='stage mood-spring';document.querySelector('#seasonBadge').textContent='الربيع';return}
+ if(!window.gsap||!window.ScrollTrigger){state.gather=1;requestDraw();fallback.style.display='grid';fallback.textContent='المشهد التفاعلي غير متاح الآن، لكن باقة الورد ظاهرة وباقي الحكاية متاحة';return}
+ gsap.registerPlugin(ScrollTrigger);
+ const badge=document.querySelector('#seasonBadge'),percent=document.querySelector('#percent'),hud=document.querySelector('#hudProgress');
+ const tl=gsap.timeline({scrollTrigger:{trigger:'#journey',start:'top top',end:'bottom bottom',scrub:1.05,pin:'#stage',pinSpacing:false,invalidateOnRefresh:true,onUpdate:self=>{
+  requestDraw();const p=self.progress;percent.textContent=String(Math.round(p*100)).padStart(2,'0')+'%';hud.style.width=(p*100)+'%';
+  const season=p<.45?'spring':p<.67?'summer':p<.89?'autumn':'winter';
+  badge.textContent=({spring:'الربيع',summer:'الصيف',autumn:'الخريف',winter:'الشتاء'})[season];stage.className='stage mood-'+season;
+ }}});
+ gsap.set('#tSummer,#tAutumn,#tWinter',{opacity:0,y:22});
+ tl.to(state,{gather:1,duration:1.75,ease:'none'},.15)
+ .to('#bgSummer',{opacity:1,duration:.35,ease:'none'},2.05).to('#tSpring',{opacity:0,y:-22,duration:.22,ease:'none'},2.02).to('#tSummer',{opacity:1,y:0,duration:.25,ease:'none'},2.24).to('#butterfly',{x:-145,y:55,rotation:-12,scale:1.06,duration:.55,ease:'none'},2.0)
+ .to('#pixelCat',{opacity:1,y:-22,duration:.35,ease:'none'},2.25).to('#pixelHeart',{opacity:1,scale:1.15,duration:.25,ease:'none'},2.4)
+ .to('#bgAutumn',{opacity:1,duration:.35,ease:'none'},3.05).to('#tSummer',{opacity:0,y:-22,duration:.22,ease:'none'},3.02).to('#tAutumn',{opacity:1,y:0,duration:.25,ease:'none'},3.24).to('#butterfly',{x:-35,y:142,rotation:10,scale:.94,duration:.55,ease:'none'},3.02)
+ .to('#pixelCat',{opacity:0,x:30,duration:.3,ease:'none'},3.1).to('#pixelHeart',{opacity:0,scale:.5,duration:.25,ease:'none'},3.18).to('#pixelStar',{opacity:1,rotation:90,scale:1.2,duration:.3,ease:'none'},3.25)
+ .to('#bgWinter',{opacity:1,duration:.35,ease:'none'},4.05).to('#tAutumn',{opacity:0,y:-22,duration:.22,ease:'none'},4.02).to('#tWinter',{opacity:1,y:0,duration:.25,ease:'none'},4.24).to('#butterfly',{x:-175,y:12,rotation:-7,scale:1.02,duration:.55,ease:'none'},4.02)
+ .to('#pixelStar',{opacity:0,y:-35,duration:.3,ease:'none'},4.2);
+ ScrollTrigger.refresh();
+}
+try{resize();resizeObserver=new ResizeObserver(()=>{resize();requestDraw()});resizeObserver.observe(canvas);setupScroll();requestDraw()}
+catch(error){fallback.style.display='grid';fallback.textContent='تعذر تشغيل المشهد: '+error.message;console.error(error)}
+document.addEventListener('visibilitychange',()=>stage.classList.toggle('is-paused',document.hidden));
+addEventListener('pagehide',()=>{if(resizeObserver)resizeObserver.disconnect();if(window.ScrollTrigger)ScrollTrigger.getAll().forEach(t=>t.kill())},{once:true});
 })();
 </script>
+<script>
+(()=>{'use strict';
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=v=>{v=clamp(v);return v*v*(3-2*v)};
+const scenes=[
+ {id:'nightScroll',canvas:'nightCanvas',pct:'nightPct',bar:'nightBar'},
+ {id:'sakuraScroll',canvas:'sakuraCanvas',pct:'sakuraPct',bar:'sakuraBar'}
+];
+const contexts={},reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function setup(){
+ for(const s of scenes){const c=document.getElementById(s.canvas),ctx=c.getContext('2d',{alpha:false});contexts[s.id]={...s,c,ctx,w:0,h:0,d:1,p:0};}
+ resize();update();
+}
+function resize(){for(const o of Object.values(contexts)){const r=o.c.getBoundingClientRect();o.d=Math.min(devicePixelRatio||1,innerWidth<600?1.25:1.6);o.w=r.width;o.h=r.height;o.c.width=Math.max(1,Math.round(r.width*o.d));o.c.height=Math.max(1,Math.round(r.height*o.d));o.ctx.setTransform(o.d,0,0,o.d,0,0);draw(o)}}
+function progress(o){if(reduced)return 1;const r=document.getElementById(o.id).getBoundingClientRect(),travel=document.getElementById(o.id).offsetHeight-innerHeight;return clamp(-r.top/Math.max(1,travel))}
+function update(){
+ for(const o of Object.values(contexts)){
+  o.p=progress(o);
+  document.getElementById(o.pct).textContent=String(Math.round(o.p*100)).padStart(2,'0')+'%';
+  document.getElementById(o.bar).style.width=(o.p*100)+'%';
+  if(o.id==='nightScroll'){
+   const code=document.getElementById('nightCode');
+   if(code)code.style.opacity=String(.18+.78*ease((o.p-.05)/.35));
+   const stars=document.getElementById('nightStars');
+   if(stars)stars.style.opacity=String(.12+.88*ease((o.p-.015)/.38));
+  }
+  const r=document.getElementById(o.id).getBoundingClientRect();
+  if(r.bottom>0&&r.top<innerHeight)draw(o);
+ }
+}
+
+function pixelScene(o,paint){
+ const {ctx:c,w:W,h:H}=o;
+ const cols=Math.max(64,Math.round(W/5)),rows=Math.max(90,Math.round(H/5));
+ c.save();c.imageSmoothingEnabled=false;c.scale(W/cols,H/rows);
+ paint(c,cols,rows,o.p);
+ c.restore();
+}
+function rect(c,x,y,w,h,color){c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)))}
+function pixelLine(c,x1,y1,x2,y2,color,thick=1){
+ const n=Math.max(Math.abs(x2-x1),Math.abs(y2-y1),1);
+ for(let i=0;i<=n;i++){const t=i/n;rect(c,x1+(x2-x1)*t-thick/2,y1+(y2-y1)*t-thick/2,thick,thick,color)}
+}
+function pixelStar(c,x,y,s,color){
+ rect(c,x-1,y-s,2,s,color);rect(c,x-s,y-1,s*2,2,color);rect(c,x-1,y-1,2,2,'#fff4c4');
+}
+function night(o){
+ pixelScene(o,(c,C,R,p)=>{
+  const reveal=(a,b)=>ease((p-a)/(b-a));
+  // A richer, hand-painted ultramarine atmosphere with layered pigment.
+  const sky=['#06132e','#091a39','#0d2344','#12304e','#173b58','#1d465f','#244f66','#2a586c'];
+  for(let y=0;y<R;y++){
+   const k=Math.min(sky.length-1,Math.floor(y/R*sky.length));
+   rect(c,0,y,C,1,sky[k]);
+  }
+  // Fine horizontal pigment strokes create a textured painted sky.
+  const pigment=reveal(.01,.32);
+  for(let i=0;i<360*pigment;i++){
+   const x=(i*47)%C,y=Math.floor((i*29)%Math.max(1,R*.65));
+   const w=2+(i*7%11);
+   rect(c,x,y,w,1,i%5===0?'#315d78':i%3===0?'#244d6b':'#183d5d');
+  }
+  // Long, flowing currents of paint sweep around the sky.
+  const currents=[
+   [0.28,0.29,0.20,0.13,0.0,'#477b91'],
+   [0.67,0.34,0.23,0.14,1.3,'#3c718b'],
+   [0.48,0.16,0.16,0.075,2.2,'#4c7890'],
+   [0.87,0.20,0.11,0.075,0.6,'#477b8c'],
+   [0.15,0.48,0.13,0.065,2.8,'#315f7c'],
+   [0.55,0.51,0.17,0.07,1.8,'#326786']
+  ];
+  currents.forEach((s,j)=>{
+   const a=reveal(.025+j*.025,.52+j*.025);
+   for(let i=0;i<Math.floor(420*a);i++){
+    const t=i/420,ang=t*Math.PI*7+s[4];
+    const rad=.12+.88*t;
+    const x=s[0]*C+Math.cos(ang)*s[2]*C*rad;
+    const y=s[1]*R+Math.sin(ang)*s[3]*R*rad;
+    rect(c,x,y,2+(i%17===0?2:0),1,i%9===0?'#a4c4bf':i%6===0?'#d6c47f':s[5]);
+   }
+  });
+  // Great whirling cloud formations, built from broken curved brush strokes.
+  const swirls=[
+   [C*.31,R*.30,C*.155,R*.105,'#d9c47d','#6c9db0'],
+   [C*.67,R*.35,C*.19,R*.115,'#6ea8bc','#e1ca83'],
+   [C*.49,R*.17,C*.125,R*.065,'#d5bd70','#6397b0'],
+   [C*.86,R*.22,C*.10,R*.065,'#80b4bd','#e2c979'],
+   [C*.16,R*.48,C*.10,R*.055,'#d9c77e','#588ca5'],
+   [C*.53,R*.50,C*.145,R*.06,'#528eaa','#d8c47b']
+  ];
+  swirls.forEach((s,j)=>{
+   const a=reveal(.04+j*.04,.58+j*.035);
+   for(let i=0;i<Math.floor(700*a);i++){
+    const t=i/700,ang=t*Math.PI*8+j*.7,rad=.08+.92*t;
+    const x=s[0]+Math.cos(ang)*s[2]*rad;
+    const y=s[1]+Math.sin(ang)*s[3]*rad;
+    const col=i%19<3?s[4]:i%7===0?s[5]:j%2?'#477f9d':'#c8b875';
+    rect(c,x,y,2+(i%23===0?2:0),1,col);
+   }
+   // Small separated highlights make each curl feel like painted impasto.
+   for(let i=0;i<75*a;i++){
+    const t=i/75,ang=t*Math.PI*8+j*.7,rad=.08+.92*t;
+    rect(c,s[0]+Math.cos(ang)*s[2]*rad-1,s[1]+Math.sin(ang)*s[3]*rad-1,3,2,i%3?'#a8c7c2':'#f0d991');
+   }
+  });
+  // A luminous crescent moon with a broad, soft square-pixel halo.
+  const moon=reveal(.08,.30),mx=Math.floor(C*.82),my=Math.floor(R*.19);
+  if(moon){
+   for(let ring=14;ring>=1;ring--){
+    const radius=ring*1.35;
+    for(let a=0;a<64;a++){
+     const ang=a*Math.PI/32;
+     if(a%3!==0)rect(c,mx+Math.cos(ang)*radius,my+Math.sin(ang)*radius,1,1,ring>9?'#536f86':ring>5?'#8d987f':ring>2?'#c2ad78':'#f0d995');
+    }
+   }
+   for(let yy=-7;yy<=7;yy++)for(let xx=-7;xx<=7;xx++)if(xx*xx+yy*yy<58)rect(c,mx+xx,my+yy,1,1,'#f6df9c');
+   for(let yy=-6;yy<=6;yy++)for(let xx=-2;xx<=7;xx++)if((xx-4)*(xx-4)+yy*yy<34)rect(c,mx+xx,my+yy,1,1,'#102b48');
+   rect(c,mx-2,my-4,3,1,'#fff4c9');rect(c,mx-5,my,2,1,'#fff0b7');rect(c,mx-1,my+4,3,1,'#e8d18c');
+  }
+  // The transparent starfield overlay supplies the fine stars and Milky Way.
+  // Curled low clouds echo the movement of the upper sky.
+  const clouds=reveal(.20,.55);
+  for(let j=0;j<7;j++){
+   const cx=C*(.06+j*.145),cy=R*(.57+(j%3)*.035);
+   for(let i=0;i<Math.floor(120*clouds);i++){
+    const t=i/120,ang=t*Math.PI*2.4+j*.4;
+    const x=cx+Math.cos(ang)*(5+t*13),y=cy+Math.sin(ang)*(1+t*3);
+    rect(c,x,y,2+(i%8===0?2:0),1,j%2?'#477c96':'#315f7e');
+   }
+  }
+  // Distant rolling hills: several overlapping silhouettes and rim-light.
+  const hills=reveal(.40,.70);
+  if(hills){
+   for(let x=0;x<C;x++){
+    const y1=Math.floor(R*.68+Math.sin(x*.075)*3+Math.sin(x*.027)*6);
+    const y2=Math.floor(R*.76+Math.sin(x*.052+2)*4+Math.sin(x*.019)*3);
+    const y3=Math.floor(R*.84+Math.sin(x*.09+1)*2);
+    rect(c,x,y1,1,R-y1,'#294e69');rect(c,x,y1,1,2,'#628493');
+    rect(c,x,y2,1,R-y2,'#1d3a55');rect(c,x,y2,1,1,'#385f74');
+    rect(c,x,y3,1,R-y3,'#132b43');
+   }
+   for(let i=0;i<100;i++){
+    const x=(i*31)%C,y=Math.floor(R*(.70+(i%9)*.012));
+    rect(c,x,y,2+(i%4),1,i%2?'#52788a':'#355d76');
+   }
+  }
+  // Village with varied rooflines, chimneys, doors and warm windows.
+  const town=reveal(.52,.79);
+  if(town){
+   const base=Math.floor(R*.89);
+   for(let i=0;i<23;i++){
+    const x=Math.floor(i*C/23),w=3+(i%4),hh=5+(i*7%12),y=base-hh;
+    const wall=['#29384c','#39445a','#202f46','#465064','#34435a'][i%5];
+    rect(c,x,y,w,hh,wall);
+    // stepped gables and roof highlights
+    rect(c,x-1,y-2,w+2,2,'#17283e');
+    rect(c,x,y-3,Math.max(1,w-1),1,i%2?'#a17d78':'#6d7180');
+    if(i%3===0){rect(c,x+w-1,y-6,1,4,'#192a40');rect(c,x+w-2,y-6,2,1,'#7f7779');}
+    if(i%4===1)rect(c,x+1,y-4,1,2,'#b08b77');
+    rect(c,x+1,y+2,1,2,i%2?'#f3d88f':'#d7bd82');
+    if(w>4)rect(c,x+w-2,y+3,1,2,'#e6c77f');
+    rect(c,x+Math.floor(w/2),base-3,1,3,'#101d31');
+   }
+   // The village church rises above the rooftops.
+   const ch=Math.floor(C*.58);
+   rect(c,ch,base-17,8,17,'#17263d');rect(c,ch-2,base-19,12,2,'#182940');
+   rect(c,ch+2,base-24,4,5,'#182940');rect(c,ch+3,base-28,2,4,'#182940');
+   rect(c,ch+3,base-32,1,4,'#182940');rect(c,ch+1,base-30,5,1,'#182940');
+   rect(c,ch+3,base-12,2,3,'#f4d68a');
+  }
+  // Cypress: tall, irregular, flame-like silhouette with blue-green lit edges.
+  const tree=reveal(.62,.88);
+  if(tree){
+   const tx=Math.floor(C*.15),top=Math.floor(R*.16),base=R;
+   for(let y=top;y<base;y++){
+    const t=(y-top)/(base-top);
+    const taper=Math.sin(t*Math.PI*.88);
+    const width=Math.max(1,Math.floor(2+taper*13));
+    const sway=Math.sin(t*5)*2;
+    rect(c,tx+sway-Math.floor(width/2),y,width,1,'#091a2b');
+    if(y%3===0){
+     rect(c,tx+sway-Math.floor(width/2)-2,y,2,2,'#18384a');
+     rect(c,tx+sway+Math.floor(width/2),y,2,1,'#102d40');
+    }
+   }
+   pixelLine(c,tx,Math.floor(R*.35),tx-8,Math.floor(R*.48),'#0a1a2b',2);
+   pixelLine(c,tx,Math.floor(R*.44),tx+8,Math.floor(R*.57),'#0a1a2b',2);
+   pixelLine(c,tx-1,Math.floor(R*.61),tx-10,Math.floor(R*.70),'#0a1a2b',2);
+   pixelLine(c,tx+1,Math.floor(R*.72),tx+9,Math.floor(R*.79),'#0a1a2b',2);
+  }
+  // Foreground pigment strokes and a few warm reflections anchor the composition.
+  const finish=reveal(.76,.98);
+  if(finish){
+   for(let i=0;i<150*finish;i++){
+    const x=(i*23)%C,y=Math.floor(R*.91+(i%9));
+    rect(c,x,y,2+(i%5),1,i%3===0?'#6a776e':i%2?'#203a52':'#31546a');
+   }
+   for(let i=0;i<30*finish;i++){
+    const x=(i*37)%C,y=Math.floor(R*.88+(i%4));
+    rect(c,x,y,1,1,'#e0bd79');
+   }
+  }
+ });
+}
+function sakura(o){
+ pixelScene(o,(c,C,R,p)=>{
+  const sky=['#d98fa9','#e9aabd','#f4c5d0','#e9b7c7','#bd829c'];
+  for(let y=0;y<R;y++){const k=Math.min(sky.length-1,Math.floor(y/R*sky.length));rect(c,0,y,C,1,sky[k])}
+  // Blocky sunset disc and distant layered hills.
+  const sun=ease((p-.04)/.22),sx=Math.floor(C*.78),sy=Math.floor(R*.35);
+  if(sun){for(let yy=-7;yy<=7;yy++)for(let xx=-7;xx<=7;xx++)if(xx*xx+yy*yy<54)rect(c,sx+xx,sy+yy,1,1,'#f9dfc8');}
+  const land=ease((p-.52)/.25);
+  if(land){for(let x=0;x<C;x++){const y=Math.floor(R*.79+Math.sin(x*.13)*2);rect(c,x,y,1,R-y,'#806178');rect(c,x,y,1,1,'#a8798e')}}
+  // Tree trunk and branches grow as pixel-art segments.
+  const trunk=ease((p-.06)/.5),bark='#513744',light='#76505a';
+  if(trunk){
+   pixelLine(c,Math.floor(C*.20),R,Math.floor(C*.27),Math.floor(R*.62),bark,4);
+   pixelLine(c,Math.floor(C*.27),Math.floor(R*.62),Math.floor(C*.45),Math.floor(R*.43),bark,3);
+   pixelLine(c,Math.floor(C*.45),Math.floor(R*.43),Math.floor(C*.70),Math.floor(R*.20),bark,3);
+   pixelLine(c,Math.floor(C*.30),Math.floor(R*.59),Math.floor(C*.13),Math.floor(R*.34),bark,2);
+   pixelLine(c,Math.floor(C*.39),Math.floor(R*.49),Math.floor(C*.35),Math.floor(R*.23),bark,2);
+   pixelLine(c,Math.floor(C*.50),Math.floor(R*.39),Math.floor(C*.82),Math.floor(R*.30),bark,2);
+   pixelLine(c,Math.floor(C*.60),Math.floor(R*.30),Math.floor(C*.64),Math.floor(R*.12),bark,2);
+   pixelLine(c,Math.floor(C*.70),Math.floor(R*.20),Math.floor(C*.94),Math.floor(R*.12),bark,2);
+   pixelLine(c,Math.floor(C*.36),Math.floor(R*.52),Math.floor(C*.22),Math.floor(R*.42),bark,2);
+   pixelLine(c,Math.floor(C*.48),Math.floor(R*.40),Math.floor(C*.54),Math.floor(R*.27),bark,2);
+   pixelLine(c,Math.floor(C*.57),Math.floor(R*.33),Math.floor(C*.72),Math.floor(R*.29),bark,2);
+   pixelLine(c,Math.floor(C*.79),Math.floor(R*.20),Math.floor(C*.88),Math.floor(R*.16),light,1);
+   pixelLine(c,Math.floor(C*.23),Math.floor(R*.78),Math.floor(C*.19),R,bark,3);
+   pixelLine(c,Math.floor(C*.28),Math.floor(R*.61),Math.floor(C*.29),Math.floor(R*.77),light,1);
+  }
+  // Petal clusters: five chunky petals, highlights, and warm centers.
+  const clusters=[[.13,.34],[.35,.22],[.64,.12],[.82,.30],[.94,.12],[.07,.56],[.72,.22],[.48,.36],[.25,.43],[.88,.20],[.56,.24],[.18,.48],[.77,.43],[.39,.13],[.22,.26],[.48,.17],[.73,.39],[.58,.48],[.31,.54],[.91,.42],[.12,.43],[.42,.30],[.68,.27],[.84,.14],[.29,.17],[.52,.09],[.16,.64],[.62,.57]];
+  const palette=['#f8dce5','#f3b8cc','#fff0f2','#e994b2'];
+  clusters.forEach((pt,i)=>{const a=ease((p-.15-i*.025)/.38);if(!a)return;
+   const x=Math.floor(C*pt[0]),y=Math.floor(R*pt[1]),col=palette[i%palette.length];
+   const offsets=[[0,-2],[-2,-1],[2,-1],[-1,1],[1,1],[-3,0],[3,0],[0,2]];
+   offsets.forEach(([dx,dy],j)=>{if(a>.05){rect(c,x+dx,y+dy,2,2,col);if(j===0)rect(c,x+dx,y+dy,1,1,'#fff4f4')}});
+   rect(c,x,y,1,1,'#d68c61');
+  });
+  // A small hanging garden lantern, stepping stones and grass give the scene a foreground.
+  const lantern=ease((p-.48)/.24);
+  if(lantern){const lx=Math.floor(C*.84),ly=Math.floor(R*.55);
+   pixelLine(c,lx,ly-13,lx,ly-8,'#513744',1);
+   rect(c,lx-4,ly-8,9,2,'#754553');rect(c,lx-3,ly-6,7,8,'#d66f83');
+   rect(c,lx-2,ly-5,5,6,'#f5c3c7');rect(c,lx-1,ly-4,3,4,'#ffe0b8');
+   rect(c,lx-5,ly+2,11,2,'#754553');rect(c,lx-1,ly+4,3,2,'#513744');
+   for(let i=0;i<7;i++){const x=Math.floor(C*(.28+i*.075)),y=Math.floor(R*(.91+(i%2)*.025));rect(c,x,y,3+(i%3),1,'#67536a');rect(c,x+1,y-1,2,1,'#b48a9a')}
+   for(let i=0;i<10;i++){const x=(i*19+7)%C,y=Math.floor(R*.91);pixelLine(c,x,y,x+(i%2?2:-2),y-4,'#687a5c',1)}
+  }
+  // A few pixel leaves and blossoms give the canopy more depth.
+  for(let i=0;i<24;i++){const a=ease((p-.28-(i%8)*.025)/.35);if(a){const x=(i*17+9)%C,y=Math.floor(R*.16+(i*11%Math.floor(R*.43)));if(i%3===0)rect(c,x,y,2,1,'#9b8d76')}}
+  // Falling square petals drift with scroll, not a perpetual animation loop.
+  const fall=ease((p-.3)/.5);
+  for(let i=0;i<30;i++){const t=(p*1.5+i*.071)%1,x=(i*29+Math.floor(Math.sin(p*8+i)*2)+C)%C,y=Math.floor(R*(.2+t*.7));rect(c,x,y,1+(i%3===0?1:0),1,i%2?'#fff0f4':'#ef9fba')}
+ });
+}
+function draw(o){if(o.id==='nightScroll')night(o);else sakura(o)}
+let queued=false;function requestUpdate(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;update()})}
+addEventListener('scroll',requestUpdate,{passive:true});addEventListener('resize',()=>{resize();requestUpdate()},{passive:true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)requestUpdate()});
+setup();
+})();
+</script>
+
+
+
+<style>
+/* Living butterfly flock finale — canvas boids, tuned for mobile */
+.butterfly-finale{position:relative;min-height:100svh;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 48%,#241b3e 0%,#101326 52%,#080a16 100%);isolation:isolate}
+.butterfly-finale:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 0 24%,#05071288 100%);pointer-events:none}
+#flockCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.flock-copy{position:absolute;z-index:2;top:5%;left:0;right:0;text-align:center;padding:24px 18px;pointer-events:none;text-shadow:0 3px 22px #050712}
+.flock-copy .art-kicker{color:#e8c4e9}
+.flock-copy h2{font:400 clamp(29px,7vw,50px)/1.25 Amiri,serif;color:#fff0f7;margin:12px 0}
+.flock-copy p{font:11px/1.8 Cairo,sans-serif;color:#e0d9ef;max-width:31em;margin:auto}
+.flock-hint{display:block;margin-top:14px;color:#cbb9e8;font:8px ui-monospace,monospace;letter-spacing:.18em}
+.flock-glow{position:absolute;width:38vw;height:38vw;max-width:340px;max-height:340px;border-radius:50%;background:#b78bff12;filter:blur(38px);pointer-events:none}
+@media(prefers-reduced-motion:reduce){.flock-hint{display:none}}
+</style>
+<section class="butterfly-finale" id="butterflyFinale" aria-label="سرب فراشات مضيئة يتحرك بتناغم">
+ <canvas id="flockCanvas" aria-hidden="true"></canvas>
+ <div class="flock-glow"></div>
+ <div class="flock-copy">
+  <div class="art-kicker">CHAPTER 04 · A GENTLE LITTLE FLIGHT</div>
+  <h2>ألف فراشة…<br>وكلها بتعرف طريقها للنور</h2>
+  <p>كل وحدة إلها حركتها… بس لما يجتمعوا بصيروا لوحة وحدة<br>زي التفاصيل الصغيرة اللي بتخلي الحكاية أحلى يا شوشتي</p>
+  <span class="flock-hint">MOVE YOUR FINGER · WATCH THEM FOLLOW THE LIGHT</span>
+ </div>
+</section>
+<script>
+(()=>{'use strict';
+const canvas=document.getElementById('flockCanvas'),host=document.getElementById('butterflyFinale'),ctx=canvas.getContext('2d');
+if(!ctx)return;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mobile=matchMedia('(max-width:700px)').matches;
+let w=0,h=0,dpr=1,raf=0,last=0,visible=true,elapsed=0;
+const pointer={x:-9999,y:-9999,active:false};
+const count=reduced?0:(mobile?260:420),agents=[];
+const rand=(a,b)=>a+Math.random()*(b-a);
+function resize(){const r=host.getBoundingClientRect();w=r.width;h=r.height;dpr=Math.min(devicePixelRatio||1,mobile?1.15:1.5);canvas.width=Math.max(1,Math.round(w*dpr));canvas.height=Math.max(1,Math.round(h*dpr));ctx.setTransform(dpr,0,0,dpr,0,0)}
+function heartPoint(i,total){
+ const golden=2.399963229728653,angle=i*golden,rad=Math.sqrt((i+.5)/total);
+ const t=angle, x=16*Math.pow(Math.sin(t),3);
+ const y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+ return {x:w*.5+(x/18)*Math.min(w*.37,h*.62)*rad,y:h*.60-(y/17)*Math.min(w*.31,h*.43)*rad};
+}
+function make(){agents.length=0;for(let i=0;i<count;i++){const a=rand(0,Math.PI*2),v=rand(.2,.9),target=heartPoint(i,count);agents.push({x:rand(0,w),y:rand(0,h),vx:Math.cos(a)*v,vy:Math.sin(a)*v,phase:rand(0,6.28),size:rand(mobile?1.15:1.35,mobile?1.9:2.25),hue:rand(270,325),tx:target.x,ty:target.y})}}
+function butterfly(a,t){const flap=.22+Math.abs(Math.sin(t*7+a.phase))*.78,s=a.size;ctx.save();ctx.translate(a.x,a.y);ctx.rotate(Math.atan2(a.vy,a.vx)*.22);ctx.globalAlpha=.84;ctx.shadowBlur=4;ctx.shadowColor='hsla('+a.hue+',100%,78%,.95)';ctx.fillStyle='hsla('+a.hue+',95%,79%,.95)';ctx.beginPath();ctx.ellipse(-s*.66,-s*.5,s*.8,s*flap,Math.sin(t+a.phase)*.2,0,Math.PI*2);ctx.ellipse(s*.66,-s*.5,s*.8,s*flap,-Math.sin(t+a.phase)*.2,0,Math.PI*2);ctx.ellipse(-s*.43,s*.45,s*.58,s*flap*.68,-.4,0,Math.PI*2);ctx.ellipse(s*.43,s*.45,s*.58,s*flap*.68,.4,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='#fff5ff';ctx.lineWidth=.65;ctx.beginPath();ctx.moveTo(0,-s*.7);ctx.lineTo(0,s*.85);ctx.stroke();ctx.restore()}
+function frame(now){raf=0;if(!visible)return;const t=now*.001,dt=Math.min(1.8,(now-last)/16.67||1);last=now;elapsed+=dt;ctx.clearRect(0,0,w,h);
+if(!reduced){
+ for(let i=0;i<agents.length;i++){const a=agents[i];let sx=0,sy=0,ax=0,ay=0,n=0;
+  for(let j=0;j<agents.length;j++){if(i===j)continue;const b=agents[j],dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy;if(d2<29*29){sx+=b.vx;sy+=b.vy;n++}if(d2<9*9&&d2>.01){ax-=dx/d2;ay-=dy/d2}}
+  if(n){a.vx+=(sx/n-a.vx)*.009*dt;a.vy+=(sy/n-a.vy)*.009*dt}
+  a.vx+=ax*.045*dt;a.vy+=ay*.045*dt;
+  // The flock gradually locks into a filled heart silhouette.
+  const gather=Math.min(1,Math.max(0,(elapsed-35)/95));
+  const tx=a.tx+Math.sin(t*1.1+a.phase)*2.8,ty=a.ty+Math.cos(t*1.25+a.phase)*2.8;
+  a.vx+=(tx-a.x)*(.0007+gather*.010)*dt;a.vy+=(ty-a.y)*(.0007+gather*.010)*dt;
+  a.vx+=Math.sin(t*1.3+a.phase)*.012*dt;a.vy+=Math.cos(t*1.1+a.phase)*.012*dt;
+  if(pointer.active){const dx=a.x-pointer.x,dy=a.y-pointer.y,d=Math.hypot(dx,dy);if(d<105&&d>1){const f=(105-d)/105*.13;a.vx+=dx/d*f*dt;a.vy+=dy/d*f*dt}}
+  const speed=Math.hypot(a.vx,a.vy),max=mobile?2.2:2.7;if(speed>max){a.vx=a.vx/speed*max;a.vy=a.vy/speed*max}
+  a.x+=a.vx*dt;a.y+=a.vy*dt;
+ }
+ for(const a of agents)butterfly(a,t);
+}
+for(let i=0;i<26;i++){const x=(i*83+Math.sin(t*.3+i)*24)%Math.max(1,w),y=(i*47+Math.cos(t*.25+i)*18)%Math.max(1,h);ctx.globalAlpha=.16+.18*Math.sin(t+i);ctx.fillStyle='#f5d8ff';ctx.fillRect(x,y,1.5,1.5)}ctx.globalAlpha=1;
+if(!reduced)raf=requestAnimationFrame(frame)}
+function start(){if(!raf&&visible&&!reduced)raf=requestAnimationFrame(frame);else if(reduced)ctx.clearRect(0,0,w,h)}
+function stop(){if(raf)cancelAnimationFrame(raf);raf=0}
+function point(e){const r=canvas.getBoundingClientRect();pointer.x=e.clientX-r.left;pointer.y=e.clientY-r.top;pointer.active=true}
+canvas.addEventListener('pointermove',point,{passive:true});canvas.addEventListener('pointerleave',()=>{pointer.active=false},{passive:true});canvas.addEventListener('pointerdown',point,{passive:true});
+const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible){last=0;start()}else stop()},{threshold:.01});observer.observe(host);
+document.addEventListener('visibilitychange',()=>{visible=!document.hidden&&host.getBoundingClientRect().bottom>0&&host.getBoundingClientRect().top<innerHeight;if(visible)start();else stop()});
+resize();make();start();addEventListener('resize',()=>{resize();make();start()},{passive:true});addEventListener('pagehide',()=>{stop();observer.disconnect()},{once:true});
+})();
+</script>
+
+
+<style>
+/* Final chapter: Dawn Valley — lightweight Canvas 2D scene */
+.dawn-chapter{position:relative;min-height:112svh;min-height:112dvh;overflow:hidden;display:grid;place-items:center;isolation:isolate;background:#11182c}
+#dawnCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated; image-rendering:crisp-edges}
+.dawn-vignette{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#11182c22 0%,transparent 35%,#11101c22 72%,#09091288 100%)}
+.dawn-copy{position:absolute;z-index:2;top:calc(8% + env(safe-area-inset-top));left:7%;right:7%;text-align:center;text-shadow:0 3px 22px #182039aa;pointer-events:none}
+.dawn-copy .art-kicker{color:#ffe2c4;letter-spacing:.25em}
+.dawn-copy h2{font:400 clamp(38px,8vw,66px)/1.28 Amiri,serif;color:#fff3e8;margin:12px 0}
+.dawn-copy p{font:11px/2 Cairo,sans-serif;color:#fff0e7;max-width:33em;margin:auto}
+.dawn-foot{position:absolute;z-index:2;bottom:calc(7% + env(safe-area-inset-bottom));left:12px;right:12px;text-align:center;color:#ffe3d4;font:9px ui-monospace,monospace;letter-spacing:.2em;text-shadow:0 2px 12px #231326}
+@media(max-width:600px){.dawn-chapter{min-height:100svh;min-height:100dvh}.dawn-copy{top:calc(7% + env(safe-area-inset-top))}.dawn-copy h2{font-size:43px}.dawn-copy p{font-size:10px}.dawn-foot{font-size:8px;letter-spacing:.12em}}
+@media(prefers-reduced-motion:reduce){.dawn-foot{letter-spacing:.08em}}
+</style>
+<section class="dawn-chapter" id="dawnChapter" aria-label="وادي الفجر بعد ليلة النجوم">
+ <canvas id="dawnCanvas" aria-hidden="true"></canvas>
+ <div class="dawn-vignette"></div>
+ <div class="dawn-copy">
+  <div class="art-kicker">CHAPTER 05 · THE WORLD AFTER THE STARS</div>
+  <h2>حين يبدأ الضوء من جديد</h2>
+  <p>وبعد كل سماء بعيدة… يطلع فجر جديد<br>وتصحى الأرض على ألوان ما كانت مبينة بالليل</p>
+ </div>
+ <div class="dawn-foot">A NEW DAY BEGINS</div>
+</section>
+<script>
+(()=>{'use strict';
+const host=document.getElementById('dawnChapter'),canvas=document.getElementById('dawnCanvas');
+if(!host||!canvas)return;
+const ctx=canvas.getContext('2d',{alpha:false});if(!ctx)return;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let w=0,h=0,raf=0,visible=false,origin=0,last=0,elapsed=0;
+const block=4;
+const clouds=[{x:.12,y:.25,s:1.1,v:.012},{x:.58,y:.19,s:.8,v:.008},{x:.82,y:.31,s:1.3,v:.01}];
+const fireflies=Array.from({length:38},(_,i)=>({x:((i*37)%97)/100,y:.55+((i*19)%39)/100,p:i*1.73,v:.3+(i%5)*.09}));
+const blooms=Array.from({length:44},(_,i)=>({x:((i*29)%97)/100,y:.83+((i*13)%15)/100,phase:i*1.2,color:i%3}));
+function resize(){const r=host.getBoundingClientRect();w=Math.max(1,Math.ceil(r.width/block));h=Math.max(1,Math.ceil(r.height/block));canvas.width=w;canvas.height=h;ctx.imageSmoothingEnabled=false;draw(elapsed)}
+function rect(x,y,ww,hh,color){ctx.fillStyle=color;ctx.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(ww)),Math.max(1,Math.round(hh)))}
+function polygon(points,color){ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(Math.round(points[0][0]),Math.round(points[0][1]));for(let i=1;i<points.length;i++)ctx.lineTo(Math.round(points[i][0]),Math.round(points[i][1]));ctx.closePath();ctx.fill()}
+function cloud(x,y,s){const k=s;const color='#d79a9d';rect(x,y,13*k,3*k,color);rect(x+3*k,y-2*k,7*k,2*k,color);rect(x+16*k,y+1*k,5*k,2*k,'#a97991');rect(x+4*k,y+3*k,16*k,1*k,'#f0b6a7')}
+function draw(t){
+ const W=w,H=h;if(!W||!H)return;
+ // Dithered, stepped dawn sky.
+ const sky=['#202b50','#293454','#3c3b5b','#604566','#89536e','#b76d7b','#d98c88','#e9ad91','#f0c59b'];
+ for(let y=0;y<H;y++){const q=y/H;rect(0,y,W,1,sky[Math.min(sky.length-1,Math.floor(q*(sky.length-1)))]);}
+ // Pixel sun rises and brightens.
+ const sunX=Math.round(W*.73),sunY=Math.round(H*(.47-.035*Math.sin(t*.22)));
+ for(let r=8;r>=1;r--){rect(sunX-r*3,sunY-r*3,r*6,r*6,['#7b526e55','#a9687a77','#d78a8c88','#f1b69a99','#ffe0ae'][Math.min(4,Math.floor((8-r)/2))])}
+ rect(sunX-5,sunY-5,10,10,'#ffe9bd');rect(sunX-4,sunY-6,8,1,'#fff4d9');
+ // Drifting pixel clouds.
+ clouds.forEach((cl,i)=>{const x=((cl.x+t*cl.v)%1.25)*W-W*.08;cloud(x,cl.y*H,cl.s);});
+ // Far mountains, with stepped snowy highlights.
+ polygon([[0,H*.59],[W*.12,H*.37],[W*.2,H*.51],[W*.37,H*.31],[W*.5,H*.53],[W*.7,H*.35],[W*.83,H*.5],[W,H*.39],[W,H],[0,H]],'#596078');
+ polygon([[W*.12,H*.37],[W*.16,H*.43],[W*.2,H*.51],[W*.37,H*.31],[W*.42,H*.4],[W*.37,H*.36],[W*.32,H*.4]],'#9a8190');
+ polygon([[0,H*.68],[W*.17,H*.52],[W*.31,H*.65],[W*.5,H*.47],[W*.66,H*.64],[W*.84,H*.49],[W,H*.62],[W,H],[0,H]],'#3e5360');
+ polygon([[0,H*.78],[W*.2,H*.66],[W*.36,H*.75],[W*.57,H*.61],[W*.75,H*.76],[W,H*.64],[W,H],[0,H]],'#29474a');
+ // Pixel pine silhouettes.
+ for(let i=0;i<11;i++){const x=(i*W/10+Math.sin(i*9)*2)|0,y=H*(.65+(i%3)*.035),hh=H*(.08+(i%4)*.012);rect(x,y,2,hh,'#1c3539');for(let k=0;k<4;k++)polygon([[x-5+k,y+hh*.2*k],[x+1,y+hh*.2*k-5],[x+7-k,y+hh*.2*k]],'#1b3c3b')}
+ // Winding river built from blocky bends.
+ polygon([[W*.46,H],[W*.51,H*.88],[W*.43,H*.81],[W*.49,H*.74],[W*.59,H*.68],[W*.55,H*.63],[W*.69,H*.59],[W*.78,H*.61],[W*.64,H*.67],[W*.68,H*.72],[W*.55,H*.8],[W*.61,H*.88],[W*.56,H]],'#d99e9a');
+ polygon([[W*.49,H],[W*.53,H*.89],[W*.47,H*.82],[W*.53,H*.75],[W*.61,H*.69],[W*.59,H*.66],[W*.68,H*.62],[W*.71,H*.63],[W*.62,H*.69],[W*.64,H*.73],[W*.53,H*.81],[W*.58,H*.9],[W*.54,H]],'#f6c7a7');
+ for(let i=0;i<18;i++){const yy=Math.floor(H*(.68+i*.014)),xx=Math.floor(W*(.59+Math.sin(i*.8+t*.7)*.035));rect(xx,yy,3+(i%4)*2,1,'#fff0c5')}
+ // Foreground pixel grass and flowers.
+ for(let i=0;i<Math.ceil(W/2);i++){const x=(i*7)%W,y=H*(.86+(i%7)*.018),s=Math.sin(t*1.8+i)*1.5;rect(x+s,y,1,3+(i%3),'#38594b');}
+ blooms.forEach((f,i)=>{const x=f.x*W+Math.sin(t*1.4+f.phase)*1.1,y=f.y*H;const petal=f.color===0?'#f7c4d0':f.color===1?'#fff0c5':'#eaa9c5';rect(x,y-2,2,2,petal);rect(x-2,y,2,2,petal);rect(x+2,y,2,2,petal);rect(x,y+2,2,2,petal);rect(x,y,2,2,'#f8d77f');rect(x,y+3,1,5,'#63815b')});
+ // Floating fireflies: pixel sparks, not smooth circles.
+ fireflies.forEach((f,i)=>{const x=((f.x+Math.sin(t*f.v+f.p)*.018)*W)|0,y=((f.y+Math.cos(t*f.v*.7+f.p)*.012)*H)|0;if(Math.sin(t*2+f.p)>.05){rect(x,y,1,1,'#fff0b2');if(i%4===0)rect(x-1,y,3,1,'#f7d99a66')}});
+ // Tiny block-wing butterflies drift across the valley.
+ for(let i=0;i<8;i++){const x=(((i*.16+t*.014)%1.12-.06)*W)|0,y=(H*(.49+(i%3)*.055+Math.sin(t*.8+i)*.018))|0;const wing=i%2?'#ffe0df':'#fff0bf';rect(x-2,y-1,2,2,wing);rect(x+1,y-1,2,2,wing);rect(x-1,y,1,2,'#4d3d54');rect(x+1,y,1,2,'#4d3d54')}
+ // A few pixel stars fade as the dawn grows.
+ for(let i=0;i<26;i++){const x=(i*31)%W,y=(i*17)%(H*.42);if(Math.sin(t*.4+i)>-.3)rect(x,y,1,1,'#fff0d088')}
+}
+function frame(now){raf=0;if(!visible)return;if(!origin)origin=now;const dt=Math.min(.05,(now-last)/1000||0);last=now;elapsed+=dt;draw(elapsed);if(!reduced)raf=requestAnimationFrame(frame)}
+function start(){if(!visible)return;if(reduced){draw(elapsed);return}if(!raf){origin=0;last=0;raf=requestAnimationFrame(frame)}}
+function stop(){if(raf)cancelAnimationFrame(raf);raf=0}
+const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)start();else stop()},{threshold:.01});observer.observe(host);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else{const r=host.getBoundingClientRect();visible=r.bottom>0&&r.top<innerHeight;start()}});
+addEventListener('resize',()=>{resize();if(visible)start()},{passive:true});
+addEventListener('pagehide',()=>{stop();observer.disconnect()},{once:true});
+resize();
+})();
+</script>
+
+<script type="module" src="https://www.ascii-magic.com/ascii/ascii.js"></script>
+
+
 </body></html>
