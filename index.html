@@ -29,7 +29,7 @@ html,body{margin:0;width:100%;background:#09070e;color:#fff;font-family:Cairo,sy
 .bg-layer{position:absolute;inset:0;opacity:0;z-index:-3}.bg-spring{opacity:1;background:linear-gradient(180deg,#251326 0%,#59384c 43%,#263d36 100%)}
 .bg-summer{background:linear-gradient(180deg,#07517b 0%,#36a6c4 50%,#e3b85b 100%)}.bg-autumn{background:linear-gradient(180deg,#3d1d22 0%,#a34e31 49%,#e6a56c 100%)}.bg-winter{background:linear-gradient(180deg,#081529 0%,#1e3c69 52%,#93b9d4 100%)}
  .scrim{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 42%,transparent 10%,rgba(0,0,0,.16) 62%,rgba(0,0,0,.52) 100%),linear-gradient(180deg,rgba(0,0,0,.24),transparent 22%,transparent 68%,rgba(0,0,0,.6))}
-.weather{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}.weather-dot{position:absolute;top:-10vh;width:var(--size);height:var(--size);border-radius:50%;opacity:.72;animation:seasonal-fall var(--duration) linear var(--delay) infinite}
+.weather{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}.weather-dot{position:absolute;top:-10vh;left:var(--left);width:var(--size);height:var(--size);border-radius:50%;opacity:.72;animation:seasonal-fall var(--duration) linear var(--delay) infinite;will-change:transform,opacity}.stage.is-paused .weather-dot{animation-play-state:paused}
 .mood-spring .weather-dot{background:#fbcfe8;box-shadow:0 0 8px #fbcfe855}.mood-summer .weather-dot{background:#fef08a;box-shadow:0 0 8px #fef08a66}.mood-autumn .weather-dot{background:#fdba74;box-shadow:0 0 8px #fdba7455}.mood-winter .weather-dot{background:#e0f2fe;box-shadow:0 0 8px #e0f2fe77}
 @keyframes seasonal-fall{0%{transform:translate3d(0,-10vh,0) rotate(0);opacity:0}15%{opacity:.82}85%{opacity:.82}100%{transform:translate3d(var(--drift),112vh,0) rotate(260deg);opacity:0}}
 #roseCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;touch-action:pan-y}
@@ -110,6 +110,8 @@ html,body{margin:0;width:100%;background:#09070e;color:#fff;font-family:Cairo,sy
 const canvas=document.querySelector('#roseCanvas'),ctx=canvas.getContext('2d',{alpha:true});
 const mobile=matchMedia('(max-width:700px)').matches,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const stage=document.querySelector('#stage'),fallback=document.querySelector('#fallback');
+const weather=document.querySelector('#weather');
+if(weather){for(let i=0;i<28;i++){const dot=document.createElement('i');dot.className='weather-dot';dot.style.setProperty('--left',(i*37%100)+'%');dot.style.setProperty('--size',(2+i%4)+'px');dot.style.setProperty('--duration',(8+i%9)+'s');dot.style.setProperty('--delay',(-i%13)+'s');dot.style.setProperty('--drift',((i%2?1:-1)*(12+i%34))+'px');weather.appendChild(dot)}}
 if(!ctx){fallback.style.display='grid';fallback.textContent='المتصفح لا يدعم رسم المشهد هنا، لكن باقي الحكاية تظل متاحة';return}
 const state={gather:0};let W=0,H=0,D=1,resizeObserver;
 const SW=180,SH=300;
@@ -241,6 +243,7 @@ function setupScroll(){
 }
 try{resize();resizeObserver=new ResizeObserver(()=>{resize();requestDraw()});resizeObserver.observe(canvas);setupScroll();requestDraw()}
 catch(error){fallback.style.display='grid';fallback.textContent='تعذر تشغيل المشهد: '+error.message;console.error(error)}
+document.addEventListener('visibilitychange',()=>stage.classList.toggle('is-paused',document.hidden));
 addEventListener('pagehide',()=>{if(resizeObserver)resizeObserver.disconnect();if(window.ScrollTrigger)ScrollTrigger.getAll().forEach(t=>t.kill())},{once:true});
 })();
 </script>
@@ -406,18 +409,32 @@ function sakura(o){
    pixelLine(c,Math.floor(C*.50),Math.floor(R*.39),Math.floor(C*.82),Math.floor(R*.30),bark,2);
    pixelLine(c,Math.floor(C*.60),Math.floor(R*.30),Math.floor(C*.64),Math.floor(R*.12),bark,2);
    pixelLine(c,Math.floor(C*.70),Math.floor(R*.20),Math.floor(C*.94),Math.floor(R*.12),bark,2);
+   pixelLine(c,Math.floor(C*.36),Math.floor(R*.52),Math.floor(C*.22),Math.floor(R*.42),bark,2);
+   pixelLine(c,Math.floor(C*.48),Math.floor(R*.40),Math.floor(C*.54),Math.floor(R*.27),bark,2);
+   pixelLine(c,Math.floor(C*.57),Math.floor(R*.33),Math.floor(C*.72),Math.floor(R*.29),bark,2);
+   pixelLine(c,Math.floor(C*.79),Math.floor(R*.20),Math.floor(C*.88),Math.floor(R*.16),light,1);
    pixelLine(c,Math.floor(C*.23),Math.floor(R*.78),Math.floor(C*.19),R,bark,3);
    pixelLine(c,Math.floor(C*.28),Math.floor(R*.61),Math.floor(C*.29),Math.floor(R*.77),light,1);
   }
   // Petal clusters: five chunky petals, highlights, and warm centers.
-  const clusters=[[.13,.34],[.35,.22],[.64,.12],[.82,.30],[.94,.12],[.07,.56],[.72,.22],[.48,.36],[.25,.43],[.88,.20],[.56,.24],[.18,.48],[.77,.43],[.39,.13]];
+  const clusters=[[.13,.34],[.35,.22],[.64,.12],[.82,.30],[.94,.12],[.07,.56],[.72,.22],[.48,.36],[.25,.43],[.88,.20],[.56,.24],[.18,.48],[.77,.43],[.39,.13],[.22,.26],[.48,.17],[.73,.39],[.58,.48],[.31,.54],[.91,.42],[.12,.43],[.42,.30],[.68,.27],[.84,.14],[.29,.17],[.52,.09],[.16,.64],[.62,.57]];
   const palette=['#f8dce5','#f3b8cc','#fff0f2','#e994b2'];
   clusters.forEach((pt,i)=>{const a=ease((p-.15-i*.025)/.38);if(!a)return;
    const x=Math.floor(C*pt[0]),y=Math.floor(R*pt[1]),col=palette[i%palette.length];
-   const offsets=[[0,-2],[-2,-1],[2,-1],[-1,1],[1,1]];
+   const offsets=[[0,-2],[-2,-1],[2,-1],[-1,1],[1,1],[-3,0],[3,0],[0,2]];
    offsets.forEach(([dx,dy],j)=>{if(a>.05){rect(c,x+dx,y+dy,2,2,col);if(j===0)rect(c,x+dx,y+dy,1,1,'#fff4f4')}});
    rect(c,x,y,1,1,'#d68c61');
   });
+  // A small hanging garden lantern, stepping stones and grass give the scene a foreground.
+  const lantern=ease((p-.48)/.24);
+  if(lantern){const lx=Math.floor(C*.84),ly=Math.floor(R*.55);
+   pixelLine(c,lx,ly-13,lx,ly-8,'#513744',1);
+   rect(c,lx-4,ly-8,9,2,'#754553');rect(c,lx-3,ly-6,7,8,'#d66f83');
+   rect(c,lx-2,ly-5,5,6,'#f5c3c7');rect(c,lx-1,ly-4,3,4,'#ffe0b8');
+   rect(c,lx-5,ly+2,11,2,'#754553');rect(c,lx-1,ly+4,3,2,'#513744');
+   for(let i=0;i<7;i++){const x=Math.floor(C*(.28+i*.075)),y=Math.floor(R*(.91+(i%2)*.025));rect(c,x,y,3+(i%3),1,'#67536a');rect(c,x+1,y-1,2,1,'#b48a9a')}
+   for(let i=0;i<10;i++){const x=(i*19+7)%C,y=Math.floor(R*.91);pixelLine(c,x,y,x+(i%2?2:-2),y-4,'#687a5c',1)}
+  }
   // A few pixel leaves and blossoms give the canopy more depth.
   for(let i=0;i<24;i++){const a=ease((p-.28-(i%8)*.025)/.35);if(a){const x=(i*17+9)%C,y=Math.floor(R*.16+(i*11%Math.floor(R*.43)));if(i%3===0)rect(c,x,y,2,1,'#9b8d76')}}
   // Falling square petals drift with scroll, not a perpetual animation loop.
