@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07152e"><title>ليلة النجوم · لشوشتي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}html{background:#061126;scroll-behavior:smooth}body{margin:0;background:#061126;color:#f5edda;font-family:Cairo,system-ui,sans-serif;overflow-x:hidden}
+.hero{min-height:86svh;display:grid;place-items:center;text-align:center;padding:60px 22px 35px;background:radial-gradient(ellipse at 50% 45%,#183a67 0,#0b2041 42%,#061126 82%)}
+.kicker{font:10px ui-monospace,monospace;letter-spacing:.22em;color:#f3d58c}.hero h1{font:400 clamp(44px,10vw,82px)/1.25 Amiri,serif;margin:18px 0 8px;color:#fff2d1}.hero p{font-size:13px;line-height:2;color:#cbd7e7;max-width:34em;margin:auto}.hint{margin-top:35px;font-size:11px;color:#e8d6a7}
+.painting-wrap{height:500svh;position:relative}.painting-stage{height:100svh;min-height:620px;position:sticky;top:0;overflow:hidden;background:linear-gradient(180deg,#07152e,#102d55 60%,#09172b)}
+#night{position:absolute;inset:0;width:100%;height:100%;display:block}
+.frame{position:absolute;inset:18px;border:1px solid #e8d7a64a;pointer-events:none;box-shadow:inset 0 0 55px #02091680}
+.caption{position:absolute;top:calc(25px + env(safe-area-inset-top));left:0;right:0;text-align:center;pointer-events:none;text-shadow:0 2px 15px #000}.caption small{font:9px ui-monospace,monospace;letter-spacing:.2em;color:#f3d58c}.caption h2{font:400 clamp(25px,6vw,44px) Amiri,serif;margin:5px 0}
+.progress{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));left:8%;right:8%;max-width:520px;margin:auto;direction:ltr}.progress-label{display:flex;justify-content:space-between;font:9px ui-monospace,monospace;color:#e8d9b9;margin-bottom:8px}.track{height:2px;background:#ffffff40}.track i{display:block;height:100%;width:0;background:#f7d783;box-shadow:0 0 12px #f7d783}
+.code-panel{position:relative;z-index:2;max-width:780px;margin:-1px auto 0;padding:28px 18px 45px}.code-window{border:1px solid #91b7dc40;border-radius:16px;overflow:hidden;background:#071326ed;box-shadow:0 20px 70px #0007}.window-top{display:flex;align-items:center;gap:7px;padding:13px 15px;border-bottom:1px solid #ffffff18;color:#9bb4d1;font:10px ui-monospace,monospace;direction:ltr}.dot{width:7px;height:7px;border-radius:50%;background:#e9c778}.window-top span:last-child{margin-left:auto}pre{margin:0;padding:18px;min-height:170px;white-space:pre-wrap;direction:ltr;text-align:left;color:#b8d8ee;font:11px/1.9 ui-monospace,monospace;overflow:hidden}pre .cursor{display:inline-block;width:7px;height:13px;background:#f4d58b;vertical-align:-2px;animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:0}}
+.end{min-height:65svh;display:grid;place-items:center;text-align:center;padding:60px 22px;background:radial-gradient(ellipse at 50% 20%,#17355a,#061126 70%)}.end h2{font:400 clamp(35px,8vw,58px) Amiri,serif;margin:12px 0}.end p{font-size:12px;color:#c3d1e2;line-height:2}.signature{font:18px Georgia,serif;letter-spacing:.35em;color:#f1d28c;margin-top:25px}
+.back{display:inline-block;margin-top:20px;padding:10px 18px;border:1px solid #e9d49a88;border-radius:99px;color:#f7e9c7;text-decoration:none;font-size:11px}
+@media(max-width:600px){.painting-stage{min-height:560px}.frame{inset:10px}.caption{top:calc(22px + env(safe-area-inset-top))}.code-panel{padding:20px 12px 35px}pre{font-size:10px;min-height:150px}.progress{left:18px;right:18px}}
+@media(prefers-reduced-motion:reduce){pre .cursor{animation:none}}
+</style></head>
+<body>
+<header class="hero"><div><div class="kicker">A LITTLE MASTERPIECE · JUST FOR YOU</div><h1>ليلة النجوم</h1><p>مش صورة جاهزة يا شوشتي… هاي سماء كاملة عم تنرسم قدام عيونك<br>نجمة ورا نجمة وكل دوامة فيها لمسة حب</p><div class="hint">انزلي شوي شوي… وخلي اللوحة تصحى ✦</div></div></header>
+<section class="painting-wrap" id="journey"><div class="painting-stage"><canvas id="night" aria-label="لوحة ليلية مستوحاة من ليلة النجوم لفان غوخ، تتكوّن بالرسم البرمجي"></canvas><div class="frame"></div><div class="caption"><small>AN INTERACTIVE CANVAS STUDY</small><h2>السماء إلها حكاية</h2></div><div class="progress"><div class="progress-label"><span>PAINTING IN PROGRESS</span><span id="pct">00%</span></div><div class="track"><i id="bar"></i></div></div></div></section>
+<section class="code-panel"><div class="code-window"><div class="window-top"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>starry-night.js · live brushwork</span></div><pre id="code"> </pre></div></section>
+<footer class="end"><div><div class="kicker">FOR MY SHOSHTI</div><h2>حتى النجوم بتحلى<br>لما تكوني انتي اللي بتتفرجي عليها</h2><p>رسمتها سطر سطر… عشان في أشياء حلوة<br>ما بتنفع تنحكى بكلمتين</p><div class="signature">S · ✦ · S</div><a class="back" href="./index.html">ارجعي لعالمنا ♡</a></div></footer>
+<script>
+(()=>{'use strict';
+const canvas=document.getElementById('night'),ctx=canvas.getContext('2d',{alpha:false});
+const journey=document.getElementById('journey'),pct=document.getElementById('pct'),bar=document.getElementById('bar'),code=document.getElementById('code');
+let W=0,H=0,D=1,progress=0,raf=0;
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=v=>{v=clamp(v);return v*v*(3-2*v)};
+const rnd=(n)=>{let x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const stars=Array.from({length:95},(_,i)=>({x:rnd(i+2),y:.06+rnd(i+105)*.56,r:1+rnd(i+208)*2,phase:rnd(i+305)*6.28}));
+function resize(){const r=canvas.getBoundingClientRect();W=r.width;H=r.height;D=Math.min(devicePixelRatio||1,1.7);canvas.width=Math.round(W*D);canvas.height=Math.round(H*D);ctx.setTransform(D,0,0,D,0,0);draw()}
+function stroke(points,color,width,alpha=1){ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();ctx.restore()}
+function spiral(cx,cy,rx,ry,turns,color,width,phase=0){const pts=[],end=turns* Math.PI*2;for(let i=0;i<=110;i++){const t=i/110*end,a=t+phase,r=.08+.92*i/110;pts.push([cx+Math.cos(a)*rx*r,cy+Math.sin(a)*ry*r])}stroke(pts,color,width,.92);const hi=pts.slice(Math.max(0,pts.length-22));stroke(hi,'#f8df9b',Math.max(1,width*.24),.7)}
+function star(cx,cy,r,rotation,color){ctx.save();ctx.translate(cx,cy);ctx.rotate(rotation);const g=ctx.createRadialGradient(0,0,0,0,0,r*4);g.addColorStop(0,color);g.addColorStop(1,'#f8d87900');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,r*4,0,Math.PI*2);ctx.fill();ctx.fillStyle=color;ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.fill();for(let i=0;i<4;i++){ctx.rotate(Math.PI/2);ctx.fillRect(-.6,-r*2,.0+1.2,r*4)}ctx.restore()}
+function mountain(points,color){ctx.beginPath();ctx.moveTo(...points[0]);points.slice(1).forEach(p=>ctx.lineTo(...p));ctx.closePath();ctx.fillStyle=color;ctx.fill()}
+function draw(){raf=0;const p=progress;ctx.fillStyle='#0a1c38';ctx.fillRect(0,0,W,H);
+const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#07152f');sky.addColorStop(.58,'#164778');sky.addColorStop(1,'#101d35');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+const horizon=H*.73;
+// brushy sky strokes
+for(let i=0;i<24;i++){const y=H*(.08+i*.022);const a=ease((p-.02-i*.001)/.38);if(a>0)stroke([[W*.04,y],[W*.22,y-5],[W*.42,y+3],[W*.68,y-4],[W*.94,y+2]],i%2?'#27669a':'#1d568b',2+(i%3),a*.6)}
+// sweeping luminous swirls build as the scroll advances
+const swirls=[[.62,.25,.27,.11,1.35,'#79b8d4'],[.29,.42,.17,.08,1.7,'#e4d18a'],[.77,.49,.16,.07,1.4,'#4b91b7'],[.48,.16,.12,.045,1.2,'#b7d2c9']];
+swirls.forEach((s,i)=>{const a=ease((p-(.12+i*.08))/.42);if(a>0){ctx.save();ctx.translate(W*s[0],H*s[1]);ctx.scale(W/900,H/700);spiral(0,0,900*s[2],700*s[3],s[4],s[5],8+i%2*3);ctx.restore()}});
+// moon
+const moonA=ease((p-.12)/.22);if(moonA){ctx.save();ctx.globalAlpha=moonA;star(W*.83,H*.19,Math.min(W,H)*.024,0,'#ffe79a');ctx.beginPath();ctx.arc(W*.83,H*.19,Math.min(W,H)*.043,0,Math.PI*2);ctx.strokeStyle='#f7d77b';ctx.lineWidth=2;ctx.stroke();ctx.restore()}
+// stars pop in one by one
+stars.forEach((s,i)=>{const a=ease((p-(.08+i*.0035))/.12);if(a){ctx.globalAlpha=a*(.65+.35*Math.sin(performance.now()*.0015+s.phase));star(W*s.x,H*s.y,s.r,Math.PI/4,'#f8dc87');ctx.globalAlpha=1}});
+// distant hills and village
+const hillA=ease((p-.48)/.22);if(hillA){ctx.save();ctx.globalAlpha=hillA;mountain([[0,horizon],[W*.12,H*.65],[W*.24,H*.7],[W*.39,H*.63],[W*.52,H*.7],[W*.7,H*.64],[W*.84,H*.69],[W,H*.61],[W,H],[0,H]],'#142d49');ctx.restore()}
+const townA=ease((p-.57)/.2);if(townA){ctx.save();ctx.globalAlpha=townA;const base=H*.82;for(let i=0;i<12;i++){const x=W*(i/12)+W*.01,w=W*(.035+rnd(i+700)*.035),h=H*(.045+rnd(i+800)*.12);ctx.fillStyle=i%3?'#101c2e':'#18243a';ctx.fillRect(x,base-h,w,h);ctx.fillStyle='#d6b96f';ctx.fillRect(x+w*.42,base-h*.65,3,5);ctx.beginPath();ctx.moveTo(x-2,base-h);ctx.lineTo(x+w/2,base-h-7);ctx.lineTo(x+w+2,base-h);ctx.fillStyle='#1c2a40';ctx.fill()}ctx.fillStyle='#17233a';ctx.fillRect(0,base,W,H-base);ctx.restore()}
+// iconic cypress silhouette rises at the left
+const treeA=ease((p-.68)/.2);if(treeA){ctx.save();ctx.globalAlpha=treeA;const x=W*.17,b=H*.91;ctx.fillStyle='#111d2a';ctx.beginPath();ctx.moveTo(x,b);ctx.bezierCurveTo(x-W*.09,H*.7,x+W*.03,H*.46,x-W*.01,H*.24);ctx.bezierCurveTo(x+W*.1,H*.49,x+W*.04,H*.77,x+W*.08,b);ctx.fill();for(let i=0;i<18;i++){const y=H*(.3+i*.032);stroke([[x-W*(.025+i*.001),y],[x+W*(.015+i*.002),y-H*.015]],i%2?'#263c40':'#31504a',3,.7)}ctx.restore()}
+// foreground brush texture
+const finish=ease((p-.83)/.17);if(finish){for(let i=0;i<80;i++){const x=rnd(i+990)*W,y=H*(.84+rnd(i+1090)*.14);ctx.globalAlpha=finish*.25;ctx.fillStyle=i%2?'#e3c477':'#6e9eb0';ctx.fillRect(x,y,2+rnd(i+1190)*8,2)}ctx.globalAlpha=1}
+}
+const steps=[
+'const sky = createNightSky();',
+'paint the deep blue background in layered strokes;',
+'for each spiral: draw a luminous curved brush path;',
+'add the crescent-like moon and glowing stars;',
+'paint the rolling hills behind the village;',
+'build the tiny village windows and rooftops;',
+'grow the dark cypress tree in the foreground;',
+'finish with small textured strokes and warm light.'
+];
+let codeTimer=0,shown=0;
+function typeCode(){const target=Math.min(steps.length,Math.floor(progress*steps.length+0.35));if(target>shown){shown=target;code.textContent=steps.slice(0,shown).map((s,i)=>String(i+1).padStart(2,'0')+'  '+s).join('\n')+'\n';}}
+function update(){const r=journey.getBoundingClientRect(),travel=journey.offsetHeight-innerHeight;progress=clamp(-r.top/Math.max(1,travel));pct.textContent=String(Math.round(progress*100)).padStart(2,'0')+'%';bar.style.width=(progress*100)+'%';typeCode();if(!raf)raf=requestAnimationFrame(draw)}
+let scheduled=false;addEventListener('scroll',()=>{if(!scheduled){scheduled=true;requestAnimationFrame(()=>{scheduled=false;update()})}},{passive:true});addEventListener('resize',resize,{passive:true});resize();update();
+})();
+</script></body></html>
