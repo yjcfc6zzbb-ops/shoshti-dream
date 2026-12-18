@@ -40,8 +40,8 @@ html,body{margin:0;width:100%;background:#09070e;color:#fff;font-family:Cairo,sy
 <section class="intro"><div class="intro-inner"><div class="kicker">A LITTLE UNIVERSE · MADE FOR SHOUSHTI</div><h1>في كل وردة<br>حكاية بتشبهك</h1><p>ابدئي من أول بتلة… وخلي السكرول يحكي الباقي</p><div class="scroll-note">انزلي بهدوء لتبدأ الحكاية <i></i></div></div></section>
 <section class="journey" id="journey"><div class="stage mood-spring" id="stage">
 <div class="bg-layer bg-spring" id="bgSpring"></div><div class="bg-layer bg-summer" id="bgSummer"></div><div class="bg-layer bg-autumn" id="bgAutumn"></div><div class="bg-layer bg-winter" id="bgWinter"></div><div class="scrim"></div><div class="weather" id="weather" aria-hidden="true"></div>
-<canvas id="roseCanvas" aria-label="وردة تتكوّن تدريجيًا من آلاف الجزيئات مع التمرير"></canvas>
-<div class="topline"><span>SHOSHTI DREAM</span><span>ONE ROSE · FOUR SEASONS</span></div><div class="season-badge" id="seasonBadge">الربيع</div>
+<canvas id="roseCanvas" aria-label="بوكيه ورد يتكوّن تدريجيًا من الجزيئات مع التمرير"></canvas>
+<div class="topline"><span>SHOSHTI DREAM</span><span>A BOUQUET · FOUR SEASONS</span></div><div class="season-badge" id="seasonBadge">الربيع</div>
 <svg class="butterfly" id="butterfly" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 32C24 18 8 14 8 28c0 10 12 14 24 4Z" fill="#7dd3fc"/><path d="M32 32c8-14 24-18 24-4 0 10-12 14-24 4Z" fill="#0ea5e9"/><path d="M32 34c-6 6-14 14-10 20 5 6 10-4 10-20Z" fill="#bae6fd"/><path d="M32 34c6 6 14 14 10 20-5 6-10-4-10-20Z" fill="#38bdf8"/><rect x="30.5" y="22" width="3" height="22" rx="1.5" fill="#0f172a"/></svg>
 <div class="copy"><div class="eyebrow">A ROSE MADE OF LITTLE MOMENTS</div>
 <div class="season-text" id="tSpring"><h2>الربيع</h2><p>هون بلشت البذرة تكبر لحالها من أول حديث بيننا شوشتي</p></div>
@@ -60,43 +60,65 @@ const state={gather:0};let W=0,H=0,D=1,points=[],raf=0,clock=0,resizeObserver;
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const ease=v=>{v=clamp(v);return v*v*(3-2*v)};
 const rnd=(a,b)=>a+Math.random()*(b-a);
-function add(x,y,type,size){
+function add(x,y,type,size,palette=0){
  const seed=Math.random(),angle=rnd(0,Math.PI*2),radius=rnd(.18,.82);
- points.push({x,y,type,size,seed,angle,radius,phase:rnd(0,Math.PI*2),drift:rnd(.3,1.5)});
+ points.push({x,y,type,size,palette,seed,angle,radius,phase:rnd(0,Math.PI*2),drift:rnd(.3,1.5)});
 }
 function buildRose(){
  points=[];
- const cx=.5,cy=.405,r=.235;
- // Petal surface points: each layer grows into its exact rose silhouette.
- const layers=[{n:10,rr:.72,len:.72,w:.32},{n:9,rr:.53,len:.62,w:.29},{n:8,rr:.34,len:.50,w:.25},{n:7,rr:.16,len:.37,w:.21}];
- const perPetal=mobile?94:145;
- layers.forEach((layer,li)=>{
-  for(let i=0;i<layer.n;i++){
-   const a=i*Math.PI*2/layer.n+li*.27;
-   for(let k=0;k<perPetal;k++){
-    const u=Math.sqrt(Math.random()),v=rnd(-1,1);
-    const along=(u-.5)*2*layer.len*r;
-    const across=v*layer.w*r*Math.sin(Math.PI*u);
-    const x=cx+Math.cos(a)*layer.rr*r*.30+Math.cos(a+Math.PI/2)*across+Math.cos(a)*along*.30;
-    const y=cy+Math.sin(a)*layer.rr*r*.16+Math.sin(a+Math.PI/2)*across*.22+Math.sin(a)*along*.24;
-    add(x,y,li===3?'inner':'petal',rnd(.65,1.35));
+ // Five blooms, gathered like a hand-tied bouquet.
+ const blooms=[
+  {x:.50,y:.285,r:.105,palette:0},
+  {x:.365,y:.365,r:.078,palette:1},
+  {x:.635,y:.365,r:.079,palette:2},
+  {x:.425,y:.205,r:.066,palette:3},
+  {x:.575,y:.205,r:.067,palette:4}
+ ];
+ const perPetal=mobile?8:14;
+ blooms.forEach((b,bi)=>{
+  const layers=[{n:9,rr:.69,len:.70,w:.31},{n:8,rr:.49,len:.61,w:.28},{n:7,rr:.30,len:.49,w:.24},{n:6,rr:.13,len:.34,w:.20}];
+  layers.forEach((layer,li)=>{
+   for(let i=0;i<layer.n;i++){
+    const a=i*Math.PI*2/layer.n+li*.31+bi*.19;
+    for(let k=0;k<perPetal;k++){
+     const u=Math.sqrt(Math.random()),v=rnd(-1,1);
+     const along=(u-.5)*2*layer.len*b.r;
+     const across=v*layer.w*b.r*Math.sin(Math.PI*u);
+     const x=b.x+Math.cos(a)*layer.rr*b.r*.30+Math.cos(a+Math.PI/2)*across+Math.cos(a)*along*.30;
+     const y=b.y+Math.sin(a)*layer.rr*b.r*.16+Math.sin(a+Math.PI/2)*across*.23+Math.sin(a)*along*.24;
+     add(x,y,li===3?'inner':'petal',rnd(.7,1.35),b.palette);
+    }
    }
+  });
+  for(let i=0;i<(mobile?24:42);i++){
+   const a=Math.random()*Math.PI*2,rr=Math.sqrt(Math.random())*b.r*.045;
+   add(b.x+Math.cos(a)*rr,b.y+Math.sin(a)*rr*.55,'gold',rnd(.8,1.35),b.palette);
   }
  });
- // Golden heart of the rose.
- for(let i=0;i<(mobile?130:210);i++){
-  const a=Math.random()*Math.PI*2,rr=Math.sqrt(Math.random())*r*.035;
-  add(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr*.55,'gold',rnd(.8,1.5));
+ // Stems converge into one tied bouquet instead of a single flower stalk.
+ const line=(x1,y1,x2,y2,n,type,size,palette=0)=>{
+  for(let i=0;i<n;i++){const t=Math.random();add(x1+(x2-x1)*t+rnd(-.0015,.0015),y1+(y2-y1)*t,type,rnd(size*.65,size*1.25),palette)}
+ };
+ blooms.forEach((b,i)=>{
+  const endX=.5+(b.x-.5)*.23;
+  line(b.x,b.y+b.r*.42,endX,.765,mobile?62:105,'stem',1.15,i);
+ });
+ // Leaves around the stems.
+ line(.49,.57,.365,.505,mobile?55:90,'leaf',1.1);
+ line(.51,.60,.645,.525,mobile?55:90,'leaf',1.1);
+ line(.49,.66,.405,.605,mobile?42:70,'leaf',1.0);
+ line(.51,.66,.595,.60,mobile?42:70,'leaf',1.0);
+ line(.49,.57,.365,.505,mobile?20:35,'vein',.65);
+ line(.51,.60,.645,.525,mobile?20:35,'vein',.65);
+ // A soft ribbon ties the stems together.
+ line(.445,.695,.555,.695,mobile?28:48,'ribbon',1.25);
+ line(.445,.695,.465,.725,mobile?12:20,'ribbon',1.0);
+ line(.555,.695,.535,.725,mobile?12:20,'ribbon',1.0);
+ // A restrained halo of pollen around the bouquet.
+ for(let i=0;i<(mobile?35:60);i++){
+  const a=Math.random()*Math.PI*2,rr=rnd(.12,.20);
+  add(.5+Math.cos(a)*rr,.34+Math.sin(a)*rr*.55,'spark',rnd(.45,.9));
  }
- // Stem, small leaves, and fine veins form from the same particle field.
- const line=(x1,y1,x2,y2,n,type,size)=>{for(let i=0;i<n;i++){const t=Math.random();add(x1+(x2-x1)*t+rnd(-.0015,.0015),y1+(y2-y1)*t,type,rnd(size*.65,size*1.25))}};
- line(.5,.49,.5,.79,mobile?420:650,'stem',1.15);
- line(.5,.64,.405,.565,mobile?130:190,'leaf',1.05);
- line(.5,.69,.595,.615,mobile?130:190,'leaf',1.05);
- line(.5,.64,.405,.565,mobile?55:85,'vein',.65);
- line(.5,.69,.595,.615,mobile?55:85,'vein',.65);
- // A few pollen sparks around the bloom.
- for(let i=0;i<(mobile?90:150);i++){const a=Math.random()*Math.PI*2,rr=rnd(.075,.16);add(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr*.52,'spark',rnd(.5,1.1))}
 }
 function resize(){
  const rect=canvas.getBoundingClientRect();W=rect.width;H=rect.height;
@@ -108,8 +130,16 @@ function color(p){
  if(p.type==='stem')return p.seed>.5?'#71966a':'#426b4c';
  if(p.type==='leaf')return p.seed>.5?'#8bad78':'#527c58';
  if(p.type==='vein')return '#b6c58a';
- if(p.type==='inner')return ['#9d214d','#c33c69','#e66f94'][Math.floor(p.seed*3)];
- return ['#a92d58','#c63c69','#df6488','#f08da8','#f7b4c4'][Math.floor(p.seed*5)];
+ if(p.type==='ribbon')return p.seed>.5?'#f5d39b':'#c88b70';
+ const palettes=[
+  ['#9e2851','#bd3c69','#e56c91','#f39ab0','#f8c0cb'],
+  ['#a8324b','#d14b5d','#ed8290','#f5a6aa','#f8c5bd'],
+  ['#8d315b','#b94c7d','#d879a1','#eaa1bb','#f3c1d0'],
+  ['#a83b50','#cf5b68','#e9858a','#f2afb0','#f7ccbf'],
+  ['#8f3151','#b84b69','#d9778c','#eda3ad','#f5c4c8']
+ ];
+ if(p.type==='inner')return palettes[p.palette%5][Math.floor(p.seed*2)];
+ return palettes[p.palette%5][Math.floor(p.seed*5)];
 }
 function render(now){
  raf=requestAnimationFrame(render);const t=now*.001;clock=t;
