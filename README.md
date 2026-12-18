@@ -20,6 +20,6 @@ Then open `http://127.0.0.1:8000`.
 Deploy the repository root to Cloudflare Pages with no build command.
 
 ## Technology
-The current deployed scene is a static HTML page using **Canvas 2D and vanilla JavaScript** for its particle animation. It has no npm build step and Cloudflare Pages serves the repository root directly. Three.js, GLSL shaders, GSAP, and Lottie are available as future toolkit options, but are not yet runtime dependencies in this build.
+The main branch now includes a standalone Three.js 3D word-rose experience in `rose.html`, choreographed with GSAP. The original particle-dream experience remains in `index.html`. The rose uses procedural 3D petal geometry with multilingual love phrases mapped onto the petals, layered bloom choreography, gentle camera/flower motion, and a reduced-motion/static fallback. Cloudflare Pages still serves the repository root directly with no build step.
 
 Python provides the optional local preview server. iOS Safari and Android browsers render the scene natively in the browser.
