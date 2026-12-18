@@ -82,7 +82,7 @@ function buildFlower(){
  });
  const heart=new THREE.Mesh(new THREE.SphereGeometry(.19,24,18),new THREE.MeshPhysicalMaterial({color:0xd98b68,metalness:.18,roughness:.28,clearcoat:.9}));heart.position.set(0,.12,.34);heart.scale.set(1,.72,.72);flower.add(heart);
  const gold=new THREE.Mesh(new THREE.SphereGeometry(.115,18,14),new THREE.MeshStandardMaterial({color:0xf4d49c,metalness:.55,roughness:.25}));gold.position.set(0,.15,.42);flower.add(gold);
- flower.traverse(o=>{if(o.isMesh){const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>{m.transparent=true;solidMaterials.push(m)})}});
+ flower.traverse(o=>{if(o.isMesh){const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>{m.transparent=true;m.depthWrite=false;solidMaterials.push(m)})}});
 }
 function buildParticleCloud(){
  const triangles=[];let total=0;const va=new THREE.Vector3(),vb=new THREE.Vector3(),vc=new THREE.Vector3();
