@@ -39,7 +39,7 @@ const canvas=document.getElementById('art'),ctx=canvas.getContext('2d',{alpha:fa
 if(!ctx)return;
 const $=id=>document.getElementById(id),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),mix=(a,b,p)=>a+(b-a)*p;
 const smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
-let W=0,H=0,D=1,t=0,last=0,paused=false,raf=0,stars=[],particles=[],weather=[],sparks=[];
+let W=0,H=0,D=1,t=0,last=0,lastDraw=0,paused=false,raf=0,stars=[],particles=[],weather=[],sparks=[];
 const palettes=[
 {sky:['#091020','#1c3442','#35504e'],leaf:['#527e55','#83a96c','#b4c78b'],water:['#173e50','#36717a'],accent:'#efb3ca',kind:'summer'},
 {sky:['#160f1b','#563a39','#a66b4e'],leaf:['#a64d2f','#dc8847','#e6b56c'],water:['#263d4a','#53727a'],accent:'#efb184',kind:'autumn'},
@@ -47,12 +47,12 @@ const palettes=[
 {sky:['#171126','#59405a','#9b7184'],leaf:['#d88eaf','#efc0d0','#a9c98e'],water:['#294b59','#6d8b83'],accent:'#f6c3d6',kind:'spring'}];
 function rng(seed){let x=seed|0;return()=>{x=(x+0x6D2B79F5)|0;let n=Math.imul(x^x>>>15,1|x);n=(n+Math.imul(n^n>>>7,61|n))^n;return((n^n>>>14)>>>0)/4294967296}}
 const rand=rng(82731),R=(a,b)=>a+(b-a)*rand();
-function resize(){D=Math.min(devicePixelRatio||1,innerWidth<700?1.7:2);W=innerWidth;H=innerHeight;canvas.width=Math.round(W*D);canvas.height=Math.round(H*D);ctx.setTransform(D,0,0,D,0,0);
+function resize(){D=Math.min(devicePixelRatio||1,innerWidth<700?1.25:1.75);W=innerWidth;H=innerHeight;canvas.width=Math.round(W*D);canvas.height=Math.round(H*D);ctx.setTransform(D,0,0,D,0,0);
 stars=Array.from({length:Math.min(130,Math.floor(W*H/5200))},()=>({x:R(0,W),y:R(0,H*.64),r:R(.4,1.4),a:R(.2,.75),p:R(0,8)}));}
 addEventListener('resize',resize,{passive:true});resize();
 const lerpPoint=(a,b,p)=>({x:mix(a.x,b.x,p),y:mix(a.y,b.y,p)});
 function makeTargets(){
- const count=2600,bouquet=[],tree=[];
+ const count=Math.min(1600,Math.max(850,Math.floor(W*H/330))),bouquet=[],tree=[];
  const flowers=[
   {x:.36,y:.35,r:.078,n:480,type:'rose'},
   {x:.50,y:.29,r:.088,n:520,type:'rose'},
@@ -93,9 +93,9 @@ function makeTargets(){
  for(let i=0;i<count;i++){
   const r=rand(),a=rand()*Math.PI*2;
   let x,y,z=R(-1,1);
-  if(i<360){const u=rand();x=.5+(rand()-.5)*(.018+u*.09);y=.42+u*.30}
-  else if(i<920){const side=i%2?1:-1,u=rand();x=.5+side*(.03+u*.27);y=.35+u*.11+Math.sin(u*Math.PI)*.055}
-  else if(i<1700){const u=rand(),side=i%2?1:-1;x=.5+side*(.06+u*.28);y=.28+rand()*.16+u*.08}
+  if(i<count*.14){const u=rand();x=.5+(rand()-.5)*(.018+u*.09);y=.42+u*.30}
+  else if(i<count*.36){const side=i%2?1:-1,u=rand();x=.5+side*(.03+u*.27);y=.35+u*.11+Math.sin(u*Math.PI)*.055}
+  else if(i<count*.66){const u=rand(),side=i%2?1:-1;x=.5+side*(.06+u*.28);y=.28+rand()*.16+u*.08}
   else {const strand=Math.floor(rand()*18),u=rand(),side=strand%2?1:-1;x=.5+side*(.08+(strand%9)*.026)+Math.sin(u*5+strand)*.012;y=.38+u*(.12+(strand%5)*.025)}
   tree.push({x,y,z,kind:i<360?'bark':'leaf',tone:rand()});
  }
@@ -120,9 +120,9 @@ function drawParticleScene(p,blend){
   for(let k=0;k<7;k++){let x=cx+(k-3)*scale*17;ctx.beginPath();ctx.moveTo(cx,base-scale*55);ctx.quadraticCurveTo(x,base-scale*135,x+(k-3)*scale*7,base-scale*(225+Math.abs(k-3)*7));ctx.stroke()}ctx.restore();
  }
  for(const q of particles){
-  const pos=lerpPoint(q.b,q.w,blend),wind=Math.sin(t*.72+q.phase)*(.002+blend*.004);
+  const pos=lerpPoint(q.b,q.w,blend),wind=Math.sin(t*.72+q.phase)*(.004+blend*.012);
   const x=cx+(pos.x-.5)*unit+wind*W;
-  const y=base+(pos.y-.55)*unit+Math.cos(t*.63+q.phase)*(.0015+blend*.003)*H;
+  const y=base+(pos.y-.55)*unit+Math.cos(t*.63+q.phase)*(.003+blend*.006)*H;
   const z=pos.z||0,size=q.size*(.78+.22*Math.sin(t*1.5+q.phase))*(1+z*.08);
   let col;
   if(blend<.52){
@@ -133,7 +133,7 @@ function drawParticleScene(p,blend){
    if(pos.kind==='bark')col=['#49372d','#79563e','#a17b5d'][Math.floor(q.tone*3)];
    else col=p.leaf[Math.floor(q.tone*3)];
   }
-  ctx.globalAlpha=.74+.26*Math.sin(t*1.2+q.phase);ctx.fillStyle=col;ctx.shadowColor=col;ctx.shadowBlur=blend<.52?5:2.5;
+  ctx.globalAlpha=.74+.26*Math.sin(t*1.2+q.phase);ctx.fillStyle=col;
   ctx.beginPath();ctx.arc(x,y,size*(blend<.52?1.05:1),0,Math.PI*2);ctx.fill();
  }
  ctx.globalAlpha=1;ctx.shadowBlur=0;
@@ -160,8 +160,8 @@ function drawSparks(dt){for(const s of sparks){s.x+=s.vx*dt;s.y+=s.vy*dt;s.vy+=2
 const lines=['// bouquet.js · particles gather into a bloom','const bloom = gather(petals, goldenAngle);','// morph: flowers → willow canopy','const tree = lerp(bloom, willow, smoothstep(t));','// lakeside.js · four seasons, one quiet place','swing.angle = sin(time * 1.25) * amplitude;','snowfall();  // a little winter for you ♡'];let line=0,char=0,codeTimer=0;
 function typeCode(dt){codeTimer+=dt;if(codeTimer>.055){codeTimer=0;char++;if(char>lines[line].length){char=0;line=(line+1)%lines.length} $('code').textContent=lines[line].slice(0,char)}}
 function updateText(stage,season){if(stage===0){$('season').textContent='01 · THE BLOOM';$('title').textContent='كل هالجمال ما بيكمل إلا بوجودك يا شوشتي';$('sub').textContent='حتى الزهور تعرف كيف تبتسم حين تمرّين'}else if(stage===1){$('season').textContent='02 · THE TRANSFORMATION';$('title').textContent='ومن وردة لوردة... بتكبر الحكاية';$('sub').textContent='كل جزيئة بتلاقي مكانها لتصنع عالماً جديداً'}else{const data=[['03 · SUMMER','بكل الفصول... بتضلي أجمل حكاياتي','حتى لو تغيّر كل شيء حولنا'],['04 · AUTUMN','حتى أوراق الخريف بتصير أجمل معك','كل فصل إله حكاية... وانتي أحلاها'],['05 · WINTER','لو الدنيا برد... وجودك دفا','بتمنى قلبك يضل دافي ومطمّن'],['06 · SPRING','كل مرة بتزهري من جديد يا شوشتي','وبتضلي أجمل من كل الربيع']][season];$('season').textContent=data[0];$('title').textContent=data[1];$('sub').textContent=data[2]}}
-function frame(now){raf=requestAnimationFrame(frame);let dt=Math.min(.04,(now-last)/1000||.016);last=now;if(!paused)t+=dt;const stage=t<11?0:t<17?1:2,season=stage<2?0:Math.floor((t-17)/10)%4,p=palettes[season];background(p);
- if(stage===0){drawParticleScene(p,0);butterfly()}else if(stage===1){drawTreeStructure(p);drawParticleScene(p,smooth((t-11)/6));swing(p);butterfly()}else{drawTreeStructure(p);drawParticleScene(p,1);swing(p);seasonWeather(p,season);butterfly()}
+function frame(now){raf=requestAnimationFrame(frame);if(W<700&&now-lastDraw<1000/30)return;let dt=Math.min(.05,(now-last)/1000||.016);last=now;lastDraw=now;if(!paused)t+=dt;const stage=t<5?0:t<9?1:2,season=stage<2?0:Math.floor((t-9)/9)%4,p=palettes[season];background(p);
+ if(stage===0){drawParticleScene(p,0);butterfly()}else if(stage===1){drawTreeStructure(p);drawParticleScene(p,smooth((t-5)/4));swing(p);butterfly()}else{drawTreeStructure(p);drawParticleScene(p,1);swing(p);seasonWeather(p,season);butterfly()}
  updateText(stage,season);typeCode(dt);drawSparks(dt)}
 canvas.addEventListener('pointerdown',e=>burst(e.clientX,e.clientY));
 $('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'متابعة':'إيقاف الحركة';if(!paused)last=performance.now()};
