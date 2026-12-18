@@ -514,7 +514,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mobile=matchMedia('(max-width:700px)').matches;
 let w=0,h=0,dpr=1,raf=0,last=0,visible=true,elapsed=0;
 const pointer={x:-9999,y:-9999,active:false};
-const count=reduced?0:(mobile?112:210),agents=[];
+const count=reduced?0:(mobile?260:420),agents=[];
 const rand=(a,b)=>a+Math.random()*(b-a);
 function resize(){const r=host.getBoundingClientRect();w=r.width;h=r.height;dpr=Math.min(devicePixelRatio||1,mobile?1.15:1.5);canvas.width=Math.max(1,Math.round(w*dpr));canvas.height=Math.max(1,Math.round(h*dpr));ctx.setTransform(dpr,0,0,dpr,0,0)}
 function heartPoint(i,total){
@@ -523,12 +523,12 @@ function heartPoint(i,total){
  const y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
  return {x:w*.5+(x/18)*Math.min(w*.37,h*.62)*rad,y:h*.60-(y/17)*Math.min(w*.31,h*.43)*rad};
 }
-function make(){agents.length=0;for(let i=0;i<count;i++){const a=rand(0,Math.PI*2),v=rand(.2,.9),target=heartPoint(i,count);agents.push({x:rand(0,w),y:rand(0,h),vx:Math.cos(a)*v,vy:Math.sin(a)*v,phase:rand(0,6.28),size:rand(mobile?2.3:2.8,mobile?4.2:5.1),hue:rand(270,325),tx:target.x,ty:target.y})}}
-function butterfly(a,t){const flap=.22+Math.abs(Math.sin(t*7+a.phase))*.78,s=a.size;ctx.save();ctx.translate(a.x,a.y);ctx.rotate(Math.atan2(a.vy,a.vx)*.22);ctx.globalAlpha=.9;ctx.shadowBlur=10;ctx.shadowColor='hsla('+a.hue+',100%,78%,.95)';ctx.fillStyle='hsla('+a.hue+',95%,79%,.95)';ctx.beginPath();ctx.ellipse(-s*.66,-s*.5,s*.8,s*flap,Math.sin(t+a.phase)*.2,0,Math.PI*2);ctx.ellipse(s*.66,-s*.5,s*.8,s*flap,-Math.sin(t+a.phase)*.2,0,Math.PI*2);ctx.ellipse(-s*.43,s*.45,s*.58,s*flap*.68,-.4,0,Math.PI*2);ctx.ellipse(s*.43,s*.45,s*.58,s*flap*.68,.4,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='#fff5ff';ctx.lineWidth=.65;ctx.beginPath();ctx.moveTo(0,-s*.7);ctx.lineTo(0,s*.85);ctx.stroke();ctx.restore()}
+function make(){agents.length=0;for(let i=0;i<count;i++){const a=rand(0,Math.PI*2),v=rand(.2,.9),target=heartPoint(i,count);agents.push({x:rand(0,w),y:rand(0,h),vx:Math.cos(a)*v,vy:Math.sin(a)*v,phase:rand(0,6.28),size:rand(mobile?1.15:1.35,mobile?1.9:2.25),hue:rand(270,325),tx:target.x,ty:target.y})}}
+function butterfly(a,t){const flap=.22+Math.abs(Math.sin(t*7+a.phase))*.78,s=a.size;ctx.save();ctx.translate(a.x,a.y);ctx.rotate(Math.atan2(a.vy,a.vx)*.22);ctx.globalAlpha=.84;ctx.shadowBlur=4;ctx.shadowColor='hsla('+a.hue+',100%,78%,.95)';ctx.fillStyle='hsla('+a.hue+',95%,79%,.95)';ctx.beginPath();ctx.ellipse(-s*.66,-s*.5,s*.8,s*flap,Math.sin(t+a.phase)*.2,0,Math.PI*2);ctx.ellipse(s*.66,-s*.5,s*.8,s*flap,-Math.sin(t+a.phase)*.2,0,Math.PI*2);ctx.ellipse(-s*.43,s*.45,s*.58,s*flap*.68,-.4,0,Math.PI*2);ctx.ellipse(s*.43,s*.45,s*.58,s*flap*.68,.4,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='#fff5ff';ctx.lineWidth=.65;ctx.beginPath();ctx.moveTo(0,-s*.7);ctx.lineTo(0,s*.85);ctx.stroke();ctx.restore()}
 function frame(now){raf=0;if(!visible)return;const t=now*.001,dt=Math.min(1.8,(now-last)/16.67||1);last=now;elapsed+=dt;ctx.clearRect(0,0,w,h);
 if(!reduced){
  for(let i=0;i<agents.length;i++){const a=agents[i];let sx=0,sy=0,ax=0,ay=0,n=0;
-  for(let j=0;j<agents.length;j++){if(i===j)continue;const b=agents[j],dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy;if(d2<72*72){sx+=b.vx;sy+=b.vy;n++}if(d2<22*22&&d2>.01){ax-=dx/d2;ay-=dy/d2}}
+  for(let j=0;j<agents.length;j++){if(i===j)continue;const b=agents[j],dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy;if(d2<29*29){sx+=b.vx;sy+=b.vy;n++}if(d2<9*9&&d2>.01){ax-=dx/d2;ay-=dy/d2}}
   if(n){a.vx+=(sx/n-a.vx)*.009*dt;a.vy+=(sy/n-a.vy)*.009*dt}
   a.vx+=ax*.045*dt;a.vy+=ay*.045*dt;
   // The flock gradually locks into a filled heart silhouette.
