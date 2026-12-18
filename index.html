@@ -66,7 +66,7 @@ function add(x,y,type,size){
 }
 function buildRose(){
  points=[];
- const cx=.5,cy=.405,r=Math.min(W,H)*.235;
+ const cx=.5,cy=.405,r=.235;
  // Petal surface points: each layer grows into its exact rose silhouette.
  const layers=[{n:10,rr:.72,len:.72,w:.32},{n:9,rr:.53,len:.62,w:.29},{n:8,rr:.34,len:.50,w:.25},{n:7,rr:.16,len:.37,w:.21}];
  const perPetal=mobile?94:145;
