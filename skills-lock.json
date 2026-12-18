@@ -1,0 +1,110 @@
+{
+  "skills": {
+    "design-dna": {
+      "commit": "593e39bc9e3652734653bd75544a333d7d43615e",
+      "computedHash": "8a4b3f7999fed6d1ef1f713f5efb1dbda197df093acbb52e6403afca201fbde9",
+      "skillPath": "SKILL.md",
+      "source": "zanwei/design-dna",
+      "sourceType": "github"
+    },
+    "genjutsu": {
+      "computedHash": "55b0b4c0ced0185ae159bc2eecca94ca996567f917467421ddb488acb0a9fb3b",
+      "source": "genjutsu.athevon.dev",
+      "sourceType": "well-known",
+      "sourceUrl": "https://genjutsu.athevon.dev",
+      "wellKnownDigest": "sha256:7f37d44f880d8396e2815dd45dbeb42c5cef6ae86f5e02459fa67def59ee0852"
+    },
+    "gsap-core": {
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "computedHash": "dfc8ba849fa8b81c8cc60964ee2a5fa8db4b2a2611801cf549a5b267b8284fa5",
+      "skillPath": "skills/gsap-core/SKILL.md",
+      "source": "greensock/gsap-skills",
+      "sourceType": "github"
+    },
+    "gsap-frameworks": {
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "computedHash": "25f2f1f85c3d7a6431623c50e894af58213cc96d4e6660564be80ca011b883f6",
+      "skillPath": "skills/gsap-frameworks/SKILL.md",
+      "source": "greensock/gsap-skills",
+      "sourceType": "github"
+    },
+    "gsap-performance": {
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "computedHash": "4dd4382cad329927a248fbe55c426901f2bf4f5c598db6ef5ec38c19861b829f",
+      "skillPath": "skills/gsap-performance/SKILL.md",
+      "source": "greensock/gsap-skills",
+      "sourceType": "github"
+    },
+    "gsap-plugins": {
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "computedHash": "328b52a98e9704c0349ba2cee23a6a92376c06b6b1fd3e60e5c20395b55e25e8",
+      "skillPath": "skills/gsap-plugins/SKILL.md",
+      "source": "greensock/gsap-skills",
+      "sourceType": "github"
+    },
+    "gsap-react": {
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "computedHash": "35fd08f2cbfc945f1a8cdd39e232882a19e27781a4043ee1bc71f65432f03389",
+      "skillPath": "skills/gsap-react/SKILL.md",
+      "source": "greensock/gsap-skills",
+      "sourceType": "github"
+    },
+    "gsap-scrolltrigger": {
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "computedHash": "c29c5a0fb1506a7f577fe68282eafc6df14b8d2b8ecd24f1f05836f5a0957b67",
+      "skillPath": "skills/gsap-scrolltrigger/SKILL.md",
+      "source": "greensock/gsap-skills",
+      "sourceType": "github"
+    },
+    "gsap-timeline": {
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "computedHash": "622140f48b7aa6bcf2f4d4c050b8fa20effa533688a1650854f5ffc1be169a0b",
+      "skillPath": "skills/gsap-timeline/SKILL.md",
+      "source": "greensock/gsap-skills",
+      "sourceType": "github"
+    },
+    "gsap-utils": {
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "computedHash": "d05b56284eea0118d481b8c673aff27cae66199282995bfe78315785f561002d",
+      "skillPath": "skills/gsap-utils/SKILL.md",
+      "source": "greensock/gsap-skills",
+      "sourceType": "github"
+    },
+    "lottie-animation": {
+      "commit": "4aeef54b92e68befcc13c78474921daffb879e81",
+      "computedHash": "ccf7de4ceaf2d30fa982c44b0d9da633bfec039f479861aa03adee1e6dc769ec",
+      "skillPath": "skills/lottie-animation/SKILL.md",
+      "source": "iart-ai/web-animation-skills",
+      "sourceType": "github"
+    },
+    "motion-design": {
+      "commit": "d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb",
+      "computedHash": "be5bc38a720ec04b0c78ebf33b30e2bc8fde2d0cb3c5d4f37d383059d341802f",
+      "skillPath": "skills/motion-design/SKILL.md",
+      "source": "LottieFiles/motion-design-skill",
+      "sourceType": "github"
+    },
+    "particle-system": {
+      "commit": "e4430a8537dbc7427941ba717a6af4b5e9ca8d32",
+      "computedHash": "2c305b0ad7bc492b32cee3a72cbf210365d256d14719089544f29830d02e93cf",
+      "skillPath": "skills/particle-system/SKILL.md",
+      "source": "iart-ai/webgl-animation-skills",
+      "sourceType": "github"
+    },
+    "shader-glsl": {
+      "commit": "e4430a8537dbc7427941ba717a6af4b5e9ca8d32",
+      "computedHash": "13c6d214108493e085d6b8f8d9a02c1c35b6e03b0408fc39e403b8b7629281ca",
+      "skillPath": "skills/shader-glsl/SKILL.md",
+      "source": "iart-ai/webgl-animation-skills",
+      "sourceType": "github"
+    },
+    "threejs-animation": {
+      "commit": "e4430a8537dbc7427941ba717a6af4b5e9ca8d32",
+      "computedHash": "1ae6ef10e34897deec59f4f2f8e5feaf82251188cf03941ffce789f98b5864d6",
+      "skillPath": "skills/threejs-animation/SKILL.md",
+      "source": "iart-ai/webgl-animation-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
