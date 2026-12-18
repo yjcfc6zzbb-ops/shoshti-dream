@@ -3,172 +3,184 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080b18">
-<title>For Shoushti · A Dream in Particles</title>
+<meta name="theme-color" content="#09070d">
+<title>For Shoushti · A Bouquet in Particles</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600&display=swap');
-:root{color-scheme:dark;--gold:#e9c89b;--pink:#f2abc7}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080b18;color:#fff;font-family:Cairo,system-ui,sans-serif}
-#art{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
-.vignette{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(4,7,18,.28),transparent 24%,transparent 65%,rgba(4,7,18,.82)),radial-gradient(ellipse at center,transparent 35%,rgba(2,4,12,.3))}
-.top{position:absolute;top:env(safe-area-inset-top,0);left:0;right:0;padding:17px 18px;display:flex;justify-content:space-between;direction:ltr;color:#f0d9bd;font:10px ui-monospace,monospace;letter-spacing:.13em;opacity:.85;pointer-events:none}
-#season{position:absolute;top:58px;left:0;right:0;text-align:center;color:rgba(255,240,220,.68);font:10px ui-monospace,monospace;letter-spacing:.24em;pointer-events:none}
-.copy{position:absolute;left:15px;right:15px;bottom:calc(112px + env(safe-area-inset-bottom,0px));text-align:center;pointer-events:none;text-shadow:0 2px 24px #080b18}
-.kicker{font:9px ui-monospace,monospace;letter-spacing:.23em;color:#f1d6ac;margin-bottom:7px}
-h1{font-family:Amiri,serif;font-weight:400;font-size:clamp(27px,7vw,46px);line-height:1.35;margin:0 auto 3px;color:#fff0e4}
-#sub{font-size:11px;color:#ead9d5;opacity:.9;font-weight:300;min-height:22px}
-.console{position:absolute;bottom:calc(62px + env(safe-area-inset-bottom,0px));left:12px;right:12px;height:34px;overflow:hidden;border-top:1px solid rgba(222,202,174,.16);padding:7px 4px 0;direction:ltr;color:rgba(186,215,211,.7);font:9px/1.5 ui-monospace,monospace;white-space:nowrap;text-align:left}
-.console b{color:#f0b4c8;font-weight:400}.cursor{display:inline-block;width:5px;height:10px;background:#e8a9c4;vertical-align:-2px;animation:blink 1s steps(2) infinite}
-@keyframes blink{50%{opacity:0}}
-.controls{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:0;right:0;display:flex;justify-content:center;gap:8px;direction:ltr}
-button{border:1px solid rgba(245,217,160,.35);background:rgba(12,16,31,.58);backdrop-filter:blur(12px);color:#f8e9d1;border-radius:24px;padding:8px 15px;font:500 11px Cairo,sans-serif}
-button:active{transform:scale(.96)}
-@media(prefers-reduced-motion:reduce){.cursor{animation:none}}
+:root{color-scheme:dark}*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#09070d;color:#fff0e8;font-family:Cairo,system-ui,sans-serif}
+body{min-height:100svh;overflow-x:hidden;background:radial-gradient(ellipse at 50% 36%,#26101c 0%,#100b14 54%,#08070d 100%)}
+main{width:min(100%,760px);min-height:100svh;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.brand{font:9px ui-monospace,monospace;letter-spacing:.28em;color:#c99aa7;text-align:center}
+h1{font:400 clamp(27px,7vw,43px)/1.35 Amiri,serif;text-align:center;margin:0;color:#fff0e7}
+.sub{font-size:11px;color:#d7bdc4;text-align:center;margin:0 0 2px}
+#stage{width:100%;height:min(59svh,560px);min-height:330px;position:relative;border:1px solid rgba(255,190,205,.12);border-radius:20px;overflow:hidden;background:#0b0811;box-shadow:0 20px 65px rgba(0,0,0,.45),0 0 65px rgba(170,40,85,.08)}
+#art{width:100%;height:100%;display:block}
+#stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,4,10,.12),transparent 28%,transparent 76%,rgba(5,4,10,.24))}
+.terminal{width:100%;border:1px solid rgba(255,190,205,.14);border-radius:15px;overflow:hidden;background:rgba(5,5,10,.82);direction:ltr}
+.terminal-head{height:31px;padding:0 11px;display:flex;align-items:center;gap:6px;border-bottom:1px solid rgba(255,255,255,.07);font:9px ui-monospace,monospace;letter-spacing:.12em;color:#b99ba8}
+.dot{width:6px;height:6px;border-radius:50%;background:#e58a9d}.dot:nth-child(2){background:#e7c17c}.dot:nth-child(3){background:#7fa88b}
+.terminal-head span:last-child{margin-left:auto;color:#d18da0}
+#code{height:104px;overflow:hidden;padding:10px 13px;font:9px/1.8 ui-monospace,SFMono-Regular,Menlo,monospace;color:#897985}
+.code-line{white-space:nowrap;opacity:.26;transition:opacity .25s,color .25s}
+.code-line.active{opacity:1;color:#ffd1d8;text-shadow:0 0 12px rgba(255,130,160,.24)}
+.code-line b{display:inline-block;width:22px;color:#695766;font-weight:400}
+.signature{font:9px ui-monospace,monospace;letter-spacing:.16em;color:#9c7888}
+.controls{display:flex;justify-content:center;gap:9px;margin-top:2px}
+button{border:1px solid rgba(244,190,195,.35);background:rgba(255,255,255,.035);color:#ffe4df;border-radius:99px;padding:10px 18px;font:600 11px Cairo,sans-serif}
+button:active{transform:scale(.97)}
+@media(min-height:800px){#stage{height:min(62svh,590px)}#code{height:112px}}
+@media(max-width:390px){main{padding-left:10px;padding-right:10px}#stage{min-height:300px;height:53svh}#code{height:88px;font-size:8px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<canvas id="art" aria-label="مشهد فني متحرك من الجزيئات لشوشتي"></canvas><div class="vignette"></div>
-<div class="top"><span>SHOUSHTI · A DREAM IN PARTICLES</span><span>MADE WITH LOVE ♡</span></div>
-<div id="season">01 · THE BLOOM</div>
-<div class="copy"><div class="kicker">A LITTLE WORLD MADE FOR YOU</div><h1 id="title">كل هالجمال ما بيكمل إلا بوجودك يا شوشتي</h1><div id="sub">حتى الزهور تعرف كيف تبتسم حين تمرّين</div></div>
-<div class="console"><span id="code"></span><i class="cursor"></i></div>
-<div class="controls"><button id="restart">↻ من البداية</button><button id="pause">إيقاف الحركة</button></div>
+<main>
+<div class="brand">A LITTLE UNIVERSE · MADE FOR SHOSHTI</div>
+<h1>باقة ورد بتتكوّن من أجلك يا شوشتي</h1>
+<p class="sub">كل نقطة بتلاقي مكانها… لحتى تصير وردة</p>
+<section id="stage"><canvas id="art" aria-label="أنيميشن باقة ورد تتكون من آلاف الجزيئات"></canvas></section>
+<section class="terminal">
+ <div class="terminal-head"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>BOUQUET.JS — PARTICLE FORMATION</span><span>LIVE</span></div>
+ <div id="code"></div>
+</section>
+<div class="signature">halilcolak.dev · PARTICLE ART</div>
+<div class="controls"><button id="replay">↻ أعيدي تكوين الباقة</button><button id="pause">إيقاف الحركة</button></div>
+</main>
 <script>
 (()=>{'use strict';
 const canvas=document.getElementById('art'),ctx=canvas.getContext('2d',{alpha:false});
-if(!ctx)return;
-const $=id=>document.getElementById(id),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),mix=(a,b,p)=>a+(b-a)*p;
-const smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
-let W=0,H=0,D=1,t=0,last=0,lastDraw=0,paused=false,raf=0,stars=[],particles=[],weather=[],sparks=[];
-const palettes=[
-{sky:['#091020','#1c3442','#35504e'],leaf:['#527e55','#83a96c','#b4c78b'],water:['#173e50','#36717a'],accent:'#efb3ca',kind:'summer'},
-{sky:['#160f1b','#563a39','#a66b4e'],leaf:['#a64d2f','#dc8847','#e6b56c'],water:['#263d4a','#53727a'],accent:'#efb184',kind:'autumn'},
-{sky:['#0a1425','#344b62','#8298a8'],leaf:['#a9c6d8','#dceaf0','#f5f7fa'],water:['#263d58','#637f98'],accent:'#dcefff',kind:'winter'},
-{sky:['#171126','#59405a','#9b7184'],leaf:['#d88eaf','#efc0d0','#a9c98e'],water:['#294b59','#6d8b83'],accent:'#f6c3d6',kind:'spring'}];
-function rng(seed){let x=seed|0;return()=>{x=(x+0x6D2B79F5)|0;let n=Math.imul(x^x>>>15,1|x);n=(n+Math.imul(n^n>>>7,61|n))^n;return((n^n>>>14)>>>0)/4294967296}}
-const rand=rng(82731),R=(a,b)=>a+(b-a)*rand();
-function resize(){D=Math.min(devicePixelRatio||1,innerWidth<700?1.25:1.75);W=innerWidth;H=innerHeight;canvas.width=Math.round(W*D);canvas.height=Math.round(H*D);ctx.setTransform(D,0,0,D,0,0);
-stars=Array.from({length:Math.min(130,Math.floor(W*H/5200))},()=>({x:R(0,W),y:R(0,H*.64),r:R(.4,1.4),a:R(.2,.75),p:R(0,8)}));}
-addEventListener('resize',resize,{passive:true});resize();
-const lerpPoint=(a,b,p)=>({x:mix(a.x,b.x,p),y:mix(a.y,b.y,p)});
-function makeTargets(){
- const count=Math.min(1600,Math.max(850,Math.floor(W*H/330))),bouquet=[],tree=[];
- const flowers=[
-  {x:.36,y:.35,r:.078,n:480,type:'rose'},
-  {x:.50,y:.29,r:.088,n:520,type:'rose'},
-  {x:.64,y:.36,r:.076,n:450,type:'rose'},
-  {x:.43,y:.45,r:.068,n:390,type:'rose'},
-  {x:.58,y:.46,r:.070,n:390,type:'rose'},
-  {x:.28,y:.43,r:.064,n:120,type:'lily'},
-  {x:.72,y:.44,r:.066,n:120,type:'lily'},
-  {x:.50,y:.20,r:.061,n:130,type:'lily'}
- ];
- const pickFlower=[];
- for(const f of flowers)for(let k=0;k<f.n;k++)pickFlower.push(f);
- while(pickFlower.length<count)pickFlower.push(flowers[Math.floor(rand()*flowers.length)]);
- // Distribute particles over real layered petal surfaces, flower centres and pollen.
- for(let i=0;i<count;i++){
-  const f=pickFlower[i],a=rand()*Math.PI*2,u=Math.sqrt(rand()),layer=rand();
-  let x,y;
-  if(f.type==='rose'){
-   const petal= Math.floor(rand()*7),ang=a+petal*Math.PI*2/7;
-   const r=f.r*(.17+.83*u),curl=Math.sin(u*Math.PI)*f.r*.22;
-   x=f.x+Math.cos(ang)*r;
-   y=f.y+Math.sin(ang)*r*.66-curl;
-   if(layer<.20){x=f.x+Math.cos(a)*f.r*.18*u;y=f.y+Math.sin(a)*f.r*.14*u}
-  }else{
-   const petal=Math.floor(rand()*6),ang=a+petal*Math.PI/3;
-   const r=f.r*(.12+.88*u),shape=Math.sin(u*Math.PI)*.20;
-   x=f.x+Math.cos(ang)*r;
-   y=f.y+Math.sin(ang)*r*.72-Math.cos(ang)*shape*f.r;
+const codeBox=document.getElementById('code');
+const lines=[
+"const bouquet = new ParticleSystem(2400);",
+"particles.scatter({ origin: 'darkness' });",
+"wrapper.form({ color: rosePink, delay: 0.8 });",
+"stems.grow({ duration: 2.2, easing: 'smooth' });",
+"rose.petals.unfold({ layers: 4, delay: 3.1 });",
+"lily.bloom({ petals: 6, stamen: 'gold' });",
+"camera.pushIn({ from: 'wide', to: 'macro' });",
+"butterfly.pixelate({ color: '#65c9ff' });",
+"render({ light: 'soft', depth: true });"
+];
+let W=0,H=0,D=1,particles=[],butterfly=[],start=performance.now(),paused=false,pausedAt=0,raf=0,last=0,line=0,clock=0;
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=v=>{v=clamp(v);return v*v*(3-2*v)};
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function add(x,y,type,delay,scale=1){particles.push({x,y,type,delay,scale:scale*rnd(.72,1.28),seed:Math.random()*9,drift:rnd(-.025,.025),phase:rnd(0,6.28)})}
+function rose(cx,cy,r,delay){
+ for(let layer=0;layer<4;layer++){
+  const n=[9,8,7,5][layer],rr=r*[.82,.59,.37,.17][layer],len=r*[.55,.48,.39,.30][layer];
+  for(let i=0;i<n;i++){
+   const a=i*Math.PI*2/n+layer*.25;
+   for(let k=0;k<90;k++){
+    const u=Math.sqrt(Math.random()),v=rnd(-1,1);
+    const along=(u-.5)*2*len,across=v*len*.38*Math.sin(Math.PI*u);
+    const x=cx+Math.cos(a)*rr+Math.cos(a+Math.PI/2)*across+Math.cos(a)*along;
+    const y=cy+Math.sin(a)*rr*.55+Math.sin(a+Math.PI/2)*across*.72+Math.sin(a)*along*.55;
+    add(x,y,'rose',delay+layer*.18+Math.random()*.12,rnd(.65,1.3));
+   }
   }
-  bouquet.push({x,y,z:R(-1,1),kind:f.type,tone:rand()});
  }
- // Add green leaves and long stems to the bouquet silhouette.
- for(let i=0;i<260;i++){
-  const side=i%2?1:-1,u=rand(),x=.5+side*(.04+u*.18);
-  bouquet[i]={x,y:.49+u*.17,z:R(-.6,.6),kind:'leaf',tone:rand()};
- }
- // Willow: a dense, asymmetric crown, drooping tendrils and a branching trunk.
- for(let i=0;i<count;i++){
-  const r=rand(),a=rand()*Math.PI*2;
-  let x,y,z=R(-1,1);
-  if(i<count*.14){const u=rand();x=.5+(rand()-.5)*(.018+u*.09);y=.42+u*.30}
-  else if(i<count*.36){const side=i%2?1:-1,u=rand();x=.5+side*(.03+u*.27);y=.35+u*.11+Math.sin(u*Math.PI)*.055}
-  else if(i<count*.66){const u=rand(),side=i%2?1:-1;x=.5+side*(.06+u*.28);y=.28+rand()*.16+u*.08}
-  else {const strand=Math.floor(rand()*18),u=rand(),side=strand%2?1:-1;x=.5+side*(.08+(strand%9)*.026)+Math.sin(u*5+strand)*.012;y=.38+u*(.12+(strand%5)*.025)}
-  tree.push({x,y,z,kind:i<360?'bark':'leaf',tone:rand()});
- }
- particles=Array.from({length:count},(_,i)=>({b:bouquet[i],w:tree[i],phase:R(0,Math.PI*2),size:R(.55,1.55),speed:R(.45,1.2),tone:rand()}));
- weather=Array.from({length:120},()=>({x:R(0,1),y:R(0,1),speed:R(.025,.09),phase:R(0,8),size:R(1,2.6)}));
-}function gradient(colors){let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,colors[0]);g.addColorStop(.56,colors[1]);g.addColorStop(1,colors[2]);return g}
-function background(p){ctx.fillStyle=gradient(p.sky);ctx.fillRect(0,0,W,H);
- for(const s of stars){ctx.globalAlpha=s.a*(.58+.42*Math.sin(t*1.1+s.p));ctx.fillStyle='#fff1d8';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
- let glow=ctx.createRadialGradient(W*.78,H*.2,1,W*.78,H*.2,Math.min(W,H)*.25);glow.addColorStop(0,'rgba(255,225,194,.19)');glow.addColorStop(1,'rgba(255,225,194,0)');ctx.fillStyle=glow;ctx.fillRect(0,0,W,H)}
-function drawParticleScene(p,blend){
- const scale=Math.min(W/390,H/700),cx=W*.5,base=H*.70,unit=Math.min(W,H)*1.12;
- // Bouquet wrapper, stems and a fine ribbon are visible only before the morph.
- if(blend<.48){
-  ctx.save();ctx.translate(cx,base);ctx.scale(scale,scale);ctx.globalAlpha=1-smooth(blend/.48);
-  ctx.fillStyle='#b96e8b';ctx.beginPath();ctx.moveTo(-112,-125);ctx.quadraticCurveTo(-48,-75,0,-54);ctx.quadraticCurveTo(48,-75,112,-125);ctx.lineTo(15,88);ctx.quadraticCurveTo(0,102,-15,88);ctx.closePath();ctx.fill();
-  ctx.strokeStyle='#f1c2d2';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-66,-88);ctx.quadraticCurveTo(0,-28,66,-88);ctx.stroke();
-  ctx.strokeStyle='#e9c89b';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-25,14);ctx.quadraticCurveTo(0,36,25,14);ctx.stroke();ctx.restore();
- }
- // A few true stems and hanging willow branches reinforce the silhouette while particles morph.
- if(blend<1){
-  ctx.save();ctx.globalAlpha=(1-blend)*.75;ctx.strokeStyle='#52734d';ctx.lineWidth=2;
-  for(let k=0;k<7;k++){let x=cx+(k-3)*scale*17;ctx.beginPath();ctx.moveTo(cx,base-scale*55);ctx.quadraticCurveTo(x,base-scale*135,x+(k-3)*scale*7,base-scale*(225+Math.abs(k-3)*7));ctx.stroke()}ctx.restore();
- }
- for(const q of particles){
-  const pos=lerpPoint(q.b,q.w,blend),wind=Math.sin(t*.72+q.phase)*(.004+blend*.012);
-  const x=cx+(pos.x-.5)*unit+wind*W;
-  const y=base+(pos.y-.55)*unit+Math.cos(t*.63+q.phase)*(.003+blend*.006)*H;
-  const z=pos.z||0,size=q.size*(.78+.22*Math.sin(t*1.5+q.phase))*(1+z*.08);
-  let col;
-  if(blend<.52){
-   if(pos.kind==='leaf')col=['#496b45','#6d9258','#9dbb78'][Math.floor(q.tone*3)];
-   else if(pos.kind==='lily')col=['#fff0dc','#f4c4d5','#f4a9c7','#d986ad'][Math.floor(q.tone*4)];
-   else col=['#9f315b','#c94d79','#e77e9f','#f2abc3','#ffd6df','#f8d3a0'][Math.floor(q.tone*6)];
-  }else{
-   if(pos.kind==='bark')col=['#49372d','#79563e','#a17b5d'][Math.floor(q.tone*3)];
-   else col=p.leaf[Math.floor(q.tone*3)];
+ for(let i=0;i<34;i++){const a=Math.random()*6.28,rr=Math.sqrt(Math.random())*r*.13;add(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr*.5,'roseCore',delay+1.1,rnd(.7,1.3))}
+}
+function lily(cx,cy,r,delay){
+ for(let p=0;p<6;p++){
+  const a=p*Math.PI/3;
+  for(let i=0;i<170;i++){
+   const u=Math.sqrt(Math.random()),v=rnd(-1,1),rad=r*(.12+.88*u);
+   const side=v*r*.105*Math.sin(Math.PI*u);
+   add(cx+Math.cos(a)*rad-Math.sin(a)*side,cy+Math.sin(a)*rad*.48+Math.cos(a)*side*.6,'lily',delay+u*.4,rnd(.7,1.2));
   }
-  ctx.globalAlpha=.74+.26*Math.sin(t*1.2+q.phase);ctx.fillStyle=col;
-  ctx.beginPath();ctx.arc(x,y,size*(blend<.52?1.05:1),0,Math.PI*2);ctx.fill();
  }
+ for(let i=0;i<55;i++){const a=Math.random()*6.28;add(cx+Math.cos(a)*r*.12,cy+Math.sin(a)*r*.07,'gold',delay+.7,rnd(.7,1.2))}
+}
+function linePoints(x1,y1,x2,y2,n,type,delay){for(let i=0;i<n;i++){const u=Math.random();add(x1+(x2-x1)*u+rnd(-.003,.003),y1+(y2-y1)*u,type,delay,rnd(.65,1.1))}}
+function leaf(cx,cy,angle,len,delay){
+ for(let i=0;i<105;i++){const u=Math.random(),v=rnd(-1,1),w=Math.sin(Math.PI*u)*.014*v;add(cx+Math.cos(angle)*len*u-Math.sin(angle)*w,cy+Math.sin(angle)*len*u+Math.cos(angle)*w,'leaf',delay+u*.25,rnd(.6,1.1))}
+}
+function wrapper(){
+ // particles trace and fill a tapered bouquet-paper silhouette
+ for(let i=0;i<620;i++){
+  const u=Math.random(),v=Math.random(),x=.5+(u-.5)*(.15+.28*v),y=.68+v*.18;
+  add(x,y,'paper',.8+Math.random()*.65,rnd(.7,1.25));
+ }
+ linePoints(.34,.66,.66,.66,90,'paperEdge',1);
+ linePoints(.36,.83,.46,.70,55,'paperEdge',1.1);linePoints(.64,.83,.54,.70,55,'paperEdge',1.1);
+ // satin knot and ribbon tails
+ for(let i=0;i<100;i++){const a=Math.random()*6.28;add(.5+Math.cos(a)*.018,.82+Math.sin(a)*.008,'ribbon',1.8)}
+ linePoints(.49,.82,.43,.91,45,'ribbon',1.9);linePoints(.51,.82,.57,.91,45,'ribbon',1.9);
+}
+function build(){
+ particles=[];
+ // wrapper and stems assemble before the flowers
+ wrapper();
+ const stems=[[.43,.53,.45,.77],[.5,.47,.5,.79],[.57,.53,.55,.77],[.36,.53,.45,.77],[.64,.54,.55,.77]];
+ stems.forEach((s,i)=>linePoints(s[0],s[1],s[2],s[3],90,'stem',1.15+i*.12));
+ leaf(.43,.65,-2.45,.10,1.8);leaf(.56,.63,-.65,.11,1.9);leaf(.48,.58,2.7,.09,2.0);leaf(.60,.69,.25,.08,2.1);leaf(.39,.69,2.8,.08,2.1);
+ rose(.43,.43,.075,3.3);rose(.57,.42,.073,3.6);rose(.50,.34,.085,3.0);rose(.46,.52,.058,4.1);rose(.55,.52,.058,4.3);
+ lily(.34,.46,.065,4.2);lily(.66,.46,.065,4.4);lily(.5,.25,.061,4.0);
+ // blue pixel butterfly composed of square points
+ butterfly=[];
+ for(let side of [-1,1])for(let i=0;i<95;i++){
+  const u=Math.random(),v=rnd(-1,1),x=.5+side*(.008+.045*u),y=.22+v*.025*(1-u*.5);
+  butterfly.push({x,y,side,phase:Math.random()*6.28,size:rnd(1.2,2.8)});
+ }
+}
+function resize(){const r=canvas.getBoundingClientRect();D=Math.min(devicePixelRatio||1,innerWidth<600?1.5:2);W=r.width;H=r.height;canvas.width=Math.round(W*D);canvas.height=Math.round(H*D);ctx.setTransform(D,0,0,D,0,0);build()}
+new ResizeObserver(resize).observe(canvas);
+function color(p,t){
+ if(p.type==='paper')return ['#54243a','#81354f','#a84b68','#c16c83'][Math.floor(p.seed*4)%4];
+ if(p.type==='paperEdge')return '#e6a9b4';
+ if(p.type==='ribbon')return '#f1c8c8';
+ if(p.type==='stem')return '#345c3d';
+ if(p.type==='leaf')return ['#244b36','#3d7650','#6b9b65'][Math.floor(p.seed*3)%3];
+ if(p.type==='gold')return ['#ffcf77','#f3a94c','#fff0b6'][Math.floor(p.seed*3)%3];
+ if(p.type==='roseCore')return '#8d173e';
+ if(p.type==='lily')return ['#fff0e6','#f8c8d6','#f09ab9','#d76b91'][Math.floor(p.seed*4)%4];
+ return ['#9e214b','#c32d5a','#e24c75','#f27e9b','#f8b4c3'][Math.floor(p.seed*5)%5];
+}
+function butterflyDraw(t,progress){
+ const bx=W*(.5+.22*Math.sin(t*.52)),by=H*(.20+.055*Math.sin(t*1.2));
+ const flap=Math.sin(t*8);
+ butterfly.forEach(p=>{const wing=1+flap*.18;const x=bx+(p.x-.5)*W*wing,y=by+(p.y-.22)*H+Math.sin(t*2+p.phase)*2;ctx.fillStyle='#74cfff';ctx.globalAlpha=.7+.3*Math.sin(t*4+p.phase);ctx.shadowColor='#48baff';ctx.shadowBlur=7;ctx.fillRect(x,y,p.size,p.size)});
  ctx.globalAlpha=1;ctx.shadowBlur=0;
-}function drawTreeStructure(p){
- const cx=W*.5,ground=H*.70,s=Math.min(W/390,H/700);
- // Tree architecture is drawn as fine tapered branches, not a solid cartoon silhouette.
- ctx.save();ctx.translate(cx,ground);ctx.scale(s,s);ctx.lineCap='round';
- const bark=ctx.createLinearGradient(-20,0,20,0);bark.addColorStop(0,'#392b28');bark.addColorStop(.48,'#a27b5c');bark.addColorStop(1,'#49352e');
- ctx.strokeStyle=bark;ctx.lineWidth=19;ctx.beginPath();ctx.moveTo(0,18);ctx.bezierCurveTo(-12,-70,15,-170,0,-292);ctx.stroke();
- for(const side of [-1,1]){
-  ctx.strokeStyle='#79583f';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(0,-166);ctx.bezierCurveTo(side*55,-205,side*116,-250,side*164,-290);ctx.stroke();
-  for(let k=0;k<7;k++){const u=k/7;ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(side*(35+u*110),-190-u*95);ctx.quadraticCurveTo(side*(72+u*110),-270-u*28,side*(83+u*130),-340-u*10);ctx.stroke()}
- }
- ctx.restore();
- const y=ground,g=ctx.createLinearGradient(0,y,0,H);g.addColorStop(0,p.water[0]);g.addColorStop(.55,p.water[1]);g.addColorStop(1,'#091522');ctx.fillStyle=g;ctx.fillRect(0,y,W,H-y);
- // Distant shoreline, reeds and broken reflections.
- ctx.fillStyle='rgba(7,19,27,.52)';ctx.beginPath();ctx.moveTo(0,y+7);ctx.quadraticCurveTo(W*.28,y-13,W*.52,y+5);ctx.quadraticCurveTo(W*.78,y+18,W,y+1);ctx.lineTo(W,y+24);ctx.lineTo(0,y+24);ctx.fill();
- for(let i=0;i<68;i++){const yy=y+15+i*4.3,x=(i*79+t*12)%(W+100)-50;ctx.globalAlpha=.08+.07*Math.sin(i+t);ctx.strokeStyle=i%3?'#d5e8e4':'#f1d3bf';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,yy);ctx.lineTo(x+12+(i%7)*8,yy);ctx.stroke()}ctx.globalAlpha=1;
-}function swing(p){let x=W*.5,y=H*.7,s=Math.min(W/390,H/700),a=Math.sin(t*1.25)*.16;ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.strokeStyle='#e3c9a8';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-35,-290);ctx.lineTo(-25,-88);ctx.moveTo(35,-290);ctx.lineTo(25,-88);ctx.stroke();ctx.rotate(a);ctx.fillStyle='#986a4c';ctx.shadowColor=p.accent;ctx.shadowBlur=9;ctx.fillRect(-47,-88,94,9);ctx.restore();ctx.shadowBlur=0}
-function butterfly(){let x=W*(.5+.22*Math.sin(t*.72)),y=H*(.29+.07*Math.sin(t*1.6)),flap=Math.sin(t*8)*.55;ctx.save();ctx.translate(x,y);ctx.shadowColor='#76caff';ctx.shadowBlur=17;for(let side of [-1,1]){ctx.save();ctx.scale(side,1);ctx.rotate(-flap);ctx.fillStyle='#77caff';ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(33,-34,29,2);ctx.quadraticCurveTo(19,18,0,4);ctx.fill();ctx.restore()}ctx.strokeStyle='#d8f2ff';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(0,-3);ctx.lineTo(0,12);ctx.stroke();ctx.restore()}
-function seasonWeather(p,index){let isSnow=index===2,count=isSnow?78:index===1?52:32;ctx.globalAlpha=.68;for(let i=0;i<count;i++){let q=weather[i],x=(q.x*W+Math.sin(t*.7+q.phase)*14+W)%W,y=(q.y*H+t*q.speed*H* (isSnow?1.7:1.1))%(H+20);ctx.fillStyle=isSnow?'#f1f7ff':index===1?'#e9a05b':index===3?'#f5bfd4':'#d8e8c5';ctx.beginPath();if(isSnow)ctx.arc(x,y,q.size,0,Math.PI*2);else{ctx.ellipse(x,y,q.size*1.5,q.size*.65,t+q.phase,0,Math.PI*2)}ctx.fill()}ctx.globalAlpha=1}
-function burst(x,y){for(let i=0;i<36;i++){let a=R(0,Math.PI*2),v=R(20,100);sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:R(.5,1.2),r:R(1,2.8)})}}
-function drawSparks(dt){for(const s of sparks){s.x+=s.vx*dt;s.y+=s.vy*dt;s.vy+=25*dt;s.life-=dt;ctx.globalAlpha=clamp(s.life,0,1);ctx.fillStyle='#ffd9e8';ctx.shadowColor='#ffb9d2';ctx.shadowBlur=12;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()}sparks=sparks.filter(s=>s.life>0);ctx.globalAlpha=1;ctx.shadowBlur=0}
-const lines=['// bouquet.js · particles gather into a bloom','const bloom = gather(petals, goldenAngle);','// morph: flowers → willow canopy','const tree = lerp(bloom, willow, smoothstep(t));','// lakeside.js · four seasons, one quiet place','swing.angle = sin(time * 1.25) * amplitude;','snowfall();  // a little winter for you ♡'];let line=0,char=0,codeTimer=0;
-function typeCode(dt){codeTimer+=dt;if(codeTimer>.055){codeTimer=0;char++;if(char>lines[line].length){char=0;line=(line+1)%lines.length} $('code').textContent=lines[line].slice(0,char)}}
-function updateText(stage,season){if(stage===0){$('season').textContent='01 · THE BLOOM';$('title').textContent='كل هالجمال ما بيكمل إلا بوجودك يا شوشتي';$('sub').textContent='حتى الزهور تعرف كيف تبتسم حين تمرّين'}else if(stage===1){$('season').textContent='02 · THE TRANSFORMATION';$('title').textContent='ومن وردة لوردة... بتكبر الحكاية';$('sub').textContent='كل جزيئة بتلاقي مكانها لتصنع عالماً جديداً'}else{const data=[['03 · SUMMER','بكل الفصول... بتضلي أجمل حكاياتي','حتى لو تغيّر كل شيء حولنا'],['04 · AUTUMN','حتى أوراق الخريف بتصير أجمل معك','كل فصل إله حكاية... وانتي أحلاها'],['05 · WINTER','لو الدنيا برد... وجودك دفا','بتمنى قلبك يضل دافي ومطمّن'],['06 · SPRING','كل مرة بتزهري من جديد يا شوشتي','وبتضلي أجمل من كل الربيع']][season];$('season').textContent=data[0];$('title').textContent=data[1];$('sub').textContent=data[2]}}
-function frame(now){raf=requestAnimationFrame(frame);if(W<700&&now-lastDraw<1000/30)return;let dt=Math.min(.05,(now-last)/1000||.016);last=now;lastDraw=now;if(!paused)t+=dt;const stage=t<5?0:t<9?1:2,season=stage<2?0:Math.floor((t-9)/9)%4,p=palettes[season];background(p);
- if(stage===0){drawParticleScene(p,0);butterfly()}else if(stage===1){drawTreeStructure(p);drawParticleScene(p,smooth((t-5)/4));swing(p);butterfly()}else{drawTreeStructure(p);drawParticleScene(p,1);swing(p);seasonWeather(p,season);butterfly()}
- updateText(stage,season);typeCode(dt);drawSparks(dt)}
-canvas.addEventListener('pointerdown',e=>burst(e.clientX,e.clientY));
-$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'متابعة':'إيقاف الحركة';if(!paused)last=performance.now()};
-$('restart').onclick=()=>{t=0;paused=false;last=performance.now();sparks=[];$('pause').textContent='إيقاف الحركة'};
-document.addEventListener('visibilitychange',()=>{last=performance.now()});
-makeTargets(); // Build the particle clouds before the first frame.
-last=performance.now();raf=requestAnimationFrame(frame);
+}
+function draw(now){
+ raf=requestAnimationFrame(draw);if(paused)return;
+ const t=(now-start)/1000,cycle=t%17,progress=ease((cycle-.35)/7.2);
+ ctx.clearRect(0,0,W,H);
+ const bg=ctx.createRadialGradient(W*.5,H*.46,1,W*.5,H*.5,Math.max(W,H)*.8);bg.addColorStop(0,'#21101b');bg.addColorStop(.6,'#100a14');bg.addColorStop(1,'#08070d');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ // camera push-in and pull-back gives the bouquet a cinematic reveal
+ const zoom=1+.10*ease((cycle-7)/3)-.07*ease((cycle-11)/3);
+ ctx.save();ctx.translate(W*.5,H*.52);ctx.scale(zoom,zoom);ctx.translate(-W*.5,-H*.52);
+ // faint floor glow
+ const glow=ctx.createRadialGradient(W*.5,H*.76,2,W*.5,H*.76,W*.48);glow.addColorStop(0,'rgba(177,54,91,.15)');glow.addColorStop(1,'rgba(177,54,91,0)');ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
+ particles.forEach(p=>{
+  const local=ease((cycle-p.delay)/1.65);
+  const angle=p.seed+cycle*(.7+p.drift*12),spread=(1-local);
+  const sx=W*.5+Math.cos(angle)*W*(.12+spread*.34),sy=H*.52+Math.sin(angle)*H*(.12+spread*.36);
+  const tx=p.x*W,ty=p.y*H;
+  const x=sx+(tx-sx)*local+Math.sin(cycle*1.4+p.phase)*spread*5;
+  const y=sy+(ty-sy)*local+Math.cos(cycle*1.1+p.phase)*spread*5;
+  const pulse=.75+.25*Math.sin(cycle*2+p.phase),size=p.scale*(p.type==='gold'?1.25:1)*pulse;
+  ctx.globalAlpha=local*(.72+.28*pulse);ctx.fillStyle=color(p,cycle);
+  if(p.type==='paper'||p.type==='paperEdge'||p.type==='ribbon'){ctx.shadowColor='#e58ca9';ctx.shadowBlur=local*4;ctx.fillRect(x,y,size*1.2,size*1.2)}
+  else{ctx.shadowColor=p.type==='gold'?'#ffd28a':'#f45b8c';ctx.shadowBlur=local*5;ctx.beginPath();ctx.arc(x,y,size*.72,0,Math.PI*2);ctx.fill()}
+ });
+ ctx.globalAlpha=1;ctx.shadowBlur=0;
+ butterflyDraw(cycle,progress);
+ // floating foreground petals
+ for(let i=0;i<15;i++){const phase=(cycle*.055+i*.071)%1,x=(i*79+Math.sin(cycle*.8+i)*16)%W,y=H*(.12+phase*.8);ctx.save();ctx.translate(x,y);ctx.rotate(cycle*.6+i);ctx.globalAlpha=.36*(1-phase*.55);ctx.fillStyle=i%2?'#ef769b':'#ffc0cb';ctx.beginPath();ctx.ellipse(0,0,2.5,5,0,0,Math.PI*2);ctx.fill();ctx.restore()}
+ ctx.restore();ctx.globalAlpha=1;ctx.shadowBlur=0;
+ // reset the whole sequence every 17 seconds; first 15 seconds are the main animation
+ if(cycle>15.8){start=now-(t-cycle)*1000}
+ // code line progression
+ if(now-last>1000){last=now;line=(line+1)%lines.length;codeBox.innerHTML=lines.map((s,i)=>'<div class="code-line '+(i===line?'active':'')+'"><b>'+String(i+1).padStart(2,'0')+'</b>'+s.replaceAll('&','&amp;').replaceAll('<','&lt;')+'</div>').join('')}
+}
+document.getElementById('replay').onclick=()=>{start=performance.now();line=0;last=0};
+document.getElementById('pause').onclick=e=>{paused=!paused;if(paused){pausedAt=performance.now();e.currentTarget.textContent='متابعة الحركة'}else{start+=performance.now()-pausedAt;e.currentTarget.textContent='إيقاف الحركة';last=performance.now()}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!paused)start+=0});
+build();resize();last=performance.now();raf=requestAnimationFrame(draw);
 })();
 </script>
 </body></html>
