@@ -61,7 +61,7 @@ html,body{margin:0;width:100%;background:#09070e;color:#fff;font-family:Cairo,sy
 .art-meter label{display:flex;justify-content:space-between;font:8px ui-monospace,monospace;letter-spacing:.16em;color:#f0dfb7;margin-bottom:7px}
 .art-meter i{display:block;height:2px;background:#ffffff35}
 .art-meter b{display:block;height:100%;width:0;background:#f5d785;box-shadow:0 0 12px #f5d785}
-#nightScroll{background:#07152e}
+#nightScroll{background:#07152e}\n.night-stars{position:absolute;z-index:1;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;mix-blend-mode:screen;opacity:0;transform:scale(1.025);animation:night-drift 48s ease-in-out infinite alternate;transition:opacity .35s ease}\n@keyframes night-drift{from{transform:translate3d(0,0,0) scale(1.025)}to{transform:translate3d(-.7%,.35%,0) scale(1.055)}}\n@media(prefers-reduced-motion:reduce){.night-stars{animation:none;transform:none}}
 #sakuraScroll{background:#f8dfe5}
 #sakuraScroll .art-overlay h2{color:#fff5f5;text-shadow:0 3px 22px #572d43}
 #sakuraScroll .art-kicker{color:#ffe2e8}
@@ -149,7 +149,7 @@ html,body{margin:0;width:100%;background:#09070e;color:#fff;font-family:Cairo,sy
 
 <section class="art-scroll" id="nightScroll">
  <div class="art-sticky">
-  <canvas id="nightCanvas" aria-label="سماء ليلية مرسومة بالنجوم والدوامات والقرية"></canvas>
+  <canvas id="nightCanvas" aria-label="سماء ليلية مرسومة بالنجوم والدوامات والقرية"></canvas>\n  <img class="night-stars" id="nightStars" src="/assets/night-sky.svg" alt="" aria-hidden="true">
   <div class="night-code" id="nightCode"><strong>✦ starry-night.js</strong><span class="muted">01</span> <span class="accent">const</span> sky = createSpiral();<br><span class="muted">02</span> paint(<span class="accent">"ultramarine"</span>);<br><span class="muted">03</span> stars.glow();<br><span class="muted">04</span> village.reveal();<br><span class="muted">05</span> <span class="accent">await</span> moonrise();</div>
   <div class="art-overlay"><div class="art-kicker">CHAPTER 02 · A SKY FULL OF LIGHT</div><h2>ليلة النجوم</h2><p>كل نجمة إلها حكاية… والسماء عم ترسمها قدامك يا شوشتي</p></div>
   <div class="art-meter"><label><span>THE NIGHT UNFOLDS</span><span id="nightPct">00%</span></label><i><b id="nightBar"></b></i></div>
@@ -393,7 +393,7 @@ function setup(){
 }
 function resize(){for(const o of Object.values(contexts)){const r=o.c.getBoundingClientRect();o.d=Math.min(devicePixelRatio||1,innerWidth<600?1.25:1.6);o.w=r.width;o.h=r.height;o.c.width=Math.max(1,Math.round(r.width*o.d));o.c.height=Math.max(1,Math.round(r.height*o.d));o.ctx.setTransform(o.d,0,0,o.d,0,0);draw(o)}}
 function progress(o){if(reduced)return 1;const r=document.getElementById(o.id).getBoundingClientRect(),travel=document.getElementById(o.id).offsetHeight-innerHeight;return clamp(-r.top/Math.max(1,travel))}
-function update(){for(const o of Object.values(contexts)){o.p=progress(o);document.getElementById(o.pct).textContent=String(Math.round(o.p*100)).padStart(2,'0')+'%';document.getElementById(o.bar).style.width=(o.p*100)+'%';if(o.id==='nightScroll'){const code=document.getElementById('nightCode');if(code)code.style.opacity=String(.18+.78*ease((o.p-.05)/.35))}const r=document.getElementById(o.id).getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)draw(o)}}
+function update(){for(const o of Object.values(contexts)){o.p=progress(o);document.getElementById(o.pct).textContent=String(Math.round(o.p*100)).padStart(2,'0')+'%';document.getElementById(o.bar).style.width=(o.p*100)+'%';if(o.id==='nightScroll'){const code=document.getElementById('nightCode');if(code)code.style.opacity=String(.18+.78*ease((o.p-.05)/.35))};const stars=document.getElementById('nightStars');if(stars)stars.style.opacity=String(.12+.88*ease((o.p-.015)/.38))const r=document.getElementById(o.id).getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)draw(o)}}
 
 function pixelScene(o,paint){
  const {ctx:c,w:W,h:H}=o;
@@ -463,57 +463,7 @@ function night(o){
    for(let yy=-5;yy<=5;yy++)for(let xx=-2;xx<=6;xx++)if((xx-3)*(xx-3)+yy*yy<27)rect(c,mx+xx,my+yy,1,1,'#173958');
    rect(c,mx-2,my-3,2,1,'#fff0b4');rect(c,mx-4,my+1,2,1,'#fff0b4');
   }
-  // A much richer Milky Way: dense pinpricks, colored stars, clustered constellations and bright flares.
-  const starReveal=reveal(.045,.34),starColors=['#fff8df','#f7e9bd','#b9e4ed','#d6c9ff','#f4c9a0','#a9d5df'];
-  const seeded=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)};
-  for(let i=0;i<360;i++){
-   const x=Math.floor(seeded(i+11)*C),y=Math.floor(seeded(i+79)*R*.66);
-   const twinkle=.48+.52*Math.pow(Math.sin(i*8.31),2),a=starReveal*twinkle;
-   if(a<.06)continue;
-   const size=seeded(i+143)>.94?3:seeded(i+143)>.72?2:1;
-   c.globalAlpha=a;
-   rect(c,x,y,size,size,starColors[i%starColors.length]);
-   if(i%23===0){
-    pixelStar(c,x,y,2,i%46===0?'#f8e4a3':'#c4e7f2');
-    rect(c,x-3,y,7,1,'#b8d9e6');rect(c,y?x:x,y-3,1,7,'#b8d9e6');
-   }else if(i%9===0){
-    rect(c,x-1,y,3,1,'#f8e9bd');rect(c,x,y-1,1,3,'#f8e9bd');
-   }
-   c.globalAlpha=1;
-  }
-  // Star clusters and delicate constellation lines, like tiny connected stories.
-  const constellations=[
-   [[.10,.18],[.14,.13],[.19,.16],[.22,.10],[.27,.13]],
-   [[.38,.24],[.42,.19],[.47,.22],[.50,.15]],
-   [[.57,.09],[.61,.13],[.66,.10],[.70,.16],[.75,.12]],
-   [[.08,.39],[.13,.35],[.17,.40],[.21,.34]],
-   [[.37,.43],[.42,.39],[.46,.44],[.51,.40]]
-  ];
-  const lineReveal=reveal(.18,.47);
-  if(lineReveal>.02){
-   c.globalAlpha=.34*lineReveal;c.strokeStyle='#a9d8e8';c.lineWidth=.65;
-   constellations.forEach((points,k)=>{
-    c.beginPath();points.forEach((pt,i)=>{const x=pt[0]*C,y=pt[1]*R;i?c.lineTo(x,y):c.moveTo(x,y)});c.stroke();
-    points.forEach((pt,i)=>{const x=pt[0]*C,y=pt[1]*R;rect(c,x-1,y-1,2,2,k%2?'#d6d5f3':'#ffe8b0')});
-   });
-   c.globalAlpha=1;
-  }
-  // A soft diagonal Milky Way made from layered blue-white dust pixels.
-  const milky=reveal(.12,.42);
-  for(let i=0;i<520*milky;i++){
-   const t=seeded(i+901),x=Math.floor(t*C),center=R*(.31+.13*Math.sin(t*5.8)),spread=(seeded(i+1401)-.5)*R*.19;
-   const y=Math.floor(center+spread);
-   if(y>0&&y<R*.65)rect(c,x,y,seeded(i+1801)>.9?2:1,1,i%5===0?'#b9dce5':i%3===0?'#a5bddc':'#718fb7');
-  }
-  // Occasional falling stars appear as the scroll reveals the whole sky.
-  const shooting=reveal(.48,.78);
-  for(let i=0;i<4;i++){
-   const q=(p*.9+i*.29)%1,x=C*(.12+i*.205+q*.18),y=R*(.08+i*.065+q*.10);
-   if(q<.24&&shooting>.1){
-    c.globalAlpha=shooting*(1-q/.24);pixelLine(c,x,y,x-7,y-3,'#d9eff0',1);rect(c,x,y,2,2,'#fff8d8');c.globalAlpha=1;
-   }
-  }
-  // Low, wind-swept clouds echo the curved sky strokes.
+  // Stars and the Milky Way are now rendered by the Python-generated transparent SVG overlay.\n  // Low, wind-swept clouds echo the curved sky strokes.
   const clouds=reveal(.22,.53);
   for(let j=0;j<5;j++){const cx=C*(.12+j*.19),cy=R*(.56+(j%2)*.045);
    for(let i=0;i<90*clouds;i++){const t=i/90,ang=t*Math.PI*2.2;
