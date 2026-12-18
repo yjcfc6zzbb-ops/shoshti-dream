@@ -61,7 +61,10 @@ html,body{margin:0;width:100%;background:#09070e;color:#fff;font-family:Cairo,sy
 .art-meter label{display:flex;justify-content:space-between;font:8px ui-monospace,monospace;letter-spacing:.16em;color:#f0dfb7;margin-bottom:7px}
 .art-meter i{display:block;height:2px;background:#ffffff35}
 .art-meter b{display:block;height:100%;width:0;background:#f5d785;box-shadow:0 0 12px #f5d785}
-#nightScroll{background:#07152e}\n.night-stars{position:absolute;z-index:1;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;mix-blend-mode:screen;opacity:0;transform:scale(1.025);animation:night-drift 48s ease-in-out infinite alternate;transition:opacity .35s ease}\n@keyframes night-drift{from{transform:translate3d(0,0,0) scale(1.025)}to{transform:translate3d(-.7%,.35%,0) scale(1.055)}}\n@media(prefers-reduced-motion:reduce){.night-stars{animation:none;transform:none}}
+#nightScroll{background:#07152e}
+.night-stars{position:absolute;z-index:1;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;mix-blend-mode:screen;opacity:0;transform:scale(1.025);animation:night-drift 48s ease-in-out infinite alternate;transition:opacity .35s ease}
+@keyframes night-drift{from{transform:translate3d(0,0,0) scale(1.025)}to{transform:translate3d(-.7%,.35%,0) scale(1.055)}}
+@media(prefers-reduced-motion:reduce){.night-stars{animation:none;transform:none}}
 #sakuraScroll{background:#f8dfe5}
 #sakuraScroll .art-overlay h2{color:#fff5f5;text-shadow:0 3px 22px #572d43}
 #sakuraScroll .art-kicker{color:#ffe2e8}
@@ -149,7 +152,8 @@ html,body{margin:0;width:100%;background:#09070e;color:#fff;font-family:Cairo,sy
 
 <section class="art-scroll" id="nightScroll">
  <div class="art-sticky">
-  <canvas id="nightCanvas" aria-label="سماء ليلية مرسومة بالنجوم والدوامات والقرية"></canvas>\n  <img class="night-stars" id="nightStars" src="/assets/night-sky.svg" alt="" aria-hidden="true">
+  <canvas id="nightCanvas" aria-label="سماء ليلية مرسومة بالنجوم والدوامات والقرية"></canvas>
+  <img class="night-stars" id="nightStars" src="/assets/night-sky.svg" alt="" aria-hidden="true">
   <div class="night-code" id="nightCode"><strong>✦ starry-night.js</strong><span class="muted">01</span> <span class="accent">const</span> sky = createSpiral();<br><span class="muted">02</span> paint(<span class="accent">"ultramarine"</span>);<br><span class="muted">03</span> stars.glow();<br><span class="muted">04</span> village.reveal();<br><span class="muted">05</span> <span class="accent">await</span> moonrise();</div>
   <div class="art-overlay"><div class="art-kicker">CHAPTER 02 · A SKY FULL OF LIGHT</div><h2>ليلة النجوم</h2><p>كل نجمة إلها حكاية… والسماء عم ترسمها قدامك يا شوشتي</p></div>
   <div class="art-meter"><label><span>THE NIGHT UNFOLDS</span><span id="nightPct">00%</span></label><i><b id="nightBar"></b></i></div>
@@ -463,7 +467,8 @@ function night(o){
    for(let yy=-5;yy<=5;yy++)for(let xx=-2;xx<=6;xx++)if((xx-3)*(xx-3)+yy*yy<27)rect(c,mx+xx,my+yy,1,1,'#173958');
    rect(c,mx-2,my-3,2,1,'#fff0b4');rect(c,mx-4,my+1,2,1,'#fff0b4');
   }
-  // Stars and the Milky Way are now rendered by the Python-generated transparent SVG overlay.\n  // Low, wind-swept clouds echo the curved sky strokes.
+  // Stars and the Milky Way are now rendered by the Python-generated transparent SVG overlay.
+  // Low, wind-swept clouds echo the curved sky strokes.
   const clouds=reveal(.22,.53);
   for(let j=0;j<5;j++){const cx=C*(.12+j*.19),cy=R*(.56+(j%2)*.045);
    for(let i=0;i<90*clouds;i++){const t=i/90,ang=t*Math.PI*2.2;
