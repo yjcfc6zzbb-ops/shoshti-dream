@@ -733,6 +733,28 @@ resize();make();start();addEventListener('resize',()=>{resize();make();start()},
 .dawn-foot{position:absolute;z-index:2;bottom:calc(7% + env(safe-area-inset-bottom));left:12px;right:12px;text-align:center;color:#ffe3d4;font:9px ui-monospace,monospace;letter-spacing:.2em;text-shadow:0 2px 12px #231326}
 @media(max-width:600px){.dawn-chapter{min-height:100svh;min-height:100dvh}.dawn-copy{top:calc(7% + env(safe-area-inset-top))}.dawn-copy h2{font-size:43px}.dawn-copy p{font-size:10px}.dawn-foot{font-size:8px;letter-spacing:.12em}}
 @media(prefers-reduced-motion:reduce){.dawn-foot{letter-spacing:.08em}}
+
+/* The final letter — a quiet, warm closing chapter */
+.love-letter{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;padding:clamp(76px,12vw,140px) 20px calc(76px + env(safe-area-inset-bottom));display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at 50% 18%,#42243a 0%,#211426 38%,#100b17 72%,#08070e 100%)}
+.love-letter:before,.love-letter:after{content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(2px)}
+.love-letter:before{width:min(75vw,520px);height:min(75vw,520px);top:7%;left:-22%;background:radial-gradient(circle,#d88ba522 0%,transparent 68%)}
+.love-letter:after{width:min(70vw,480px);height:min(70vw,480px);right:-24%;bottom:4%;background:radial-gradient(circle,#e8c99d18 0%,transparent 70%)}
+.love-letter-inner{width:min(760px,100%);margin:auto;opacity:0;transform:translateY(28px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.love-letter.is-visible .love-letter-inner{opacity:1;transform:translateY(0)}
+.love-letter-kicker{font:9px ui-monospace,monospace;letter-spacing:.25em;color:#e7b6c7}
+.love-letter-ornament{display:flex;align-items:center;justify-content:center;gap:13px;margin:22px auto 18px;color:#e8c99d;font:18px Georgia,serif}
+.love-letter-ornament:before,.love-letter-ornament:after{content:"";width:48px;height:1px;background:linear-gradient(90deg,transparent,#d8a9b8)}
+.love-letter-ornament:after{transform:scaleX(-1)}
+.love-letter h2{font:400 clamp(34px,8vw,58px)/1.35 Amiri,serif;color:#fff0ec;margin:0 0 28px;text-shadow:0 8px 35px #0008}
+.love-letter-copy{padding:clamp(22px,5vw,42px);border:1px solid #e8c99d30;border-radius:24px;background:linear-gradient(145deg,#ffffff0c,#ffffff04);box-shadow:0 24px 80px #0005,inset 0 1px #ffffff0a;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);text-align:right}
+.love-letter-copy p{font:400 clamp(16px,3.7vw,19px)/2.15 Amiri,serif;color:#f1dfe4;margin:0 0 24px;white-space:normal}
+.love-letter-copy p:last-child{margin-bottom:0}
+.love-letter-copy .dear{color:#f4c5d3;font-weight:700}
+.love-letter-sign{margin-top:30px;color:#e8c99d;font:italic 17px Georgia,serif;letter-spacing:.12em}
+.love-letter-heart{display:block;margin-top:16px;color:#e8a9bf;font-size:23px;animation:letter-heartbeat 2.8s ease-in-out infinite}
+@keyframes letter-heartbeat{0%,100%{transform:scale(1);opacity:.82}50%{transform:scale(1.12);opacity:1}}
+@media(max-width:600px){.love-letter{padding-left:14px;padding-right:14px}.love-letter-copy{padding:22px 18px;border-radius:19px}.love-letter-copy p{line-height:2.05;margin-bottom:21px}.love-letter h2{margin-bottom:22px}}
+@media(prefers-reduced-motion:reduce){.love-letter-inner{opacity:1;transform:none;transition:none}.love-letter-heart{animation:none}}
 </style>
 <section class="dawn-chapter" id="dawnChapter" aria-label="وادي الفجر بعد ليلة النجوم">
  <canvas id="dawnCanvas" aria-hidden="true"></canvas>
@@ -744,6 +766,35 @@ resize();make();start();addEventListener('resize',()=>{resize();make();start()},
  </div>
  <div class="dawn-foot">A NEW DAY BEGINS</div>
 </section>
+
+<section class="love-letter" id="loveLetter" aria-labelledby="loveLetterTitle">
+ <div class="love-letter-inner">
+  <div class="love-letter-kicker">A LETTER FROM MY HEART · FOR SHOSHTI</div>
+  <div class="love-letter-ornament" aria-hidden="true">✦</div>
+  <h2 id="loveLetterTitle">كلام من قلب حمودي لشوشتي</h2>
+  <div class="love-letter-copy" lang="ar" dir="rtl">
+   <p><span class="dear">شوشتييي يا روح قلبي</span> انتي والله ما بعرف كيف أوصفلك قديش بحبك وقديش انتي غالية علي قلبي انتي مش بس حبيبتي انتي أجمل شي صار بحياتي وأحن جزء من دنيتي انتي فرحتي وراحتي والإنسانة اللي وجودها لحاله بيخليني أحمد ربي ألف مرة إني عرفتها بحب تفاصيلك كلها بحب ضحكتك وحكيك ودلعك وحتى لحظات زعلك وتعبك وبحب أكون الشخص اللي تلجأي إله لما الدنيا تتعبك وتلاقي عنده الحنية والراحة اللي بتستاهليها يا طفلتي والله لو أحكي من هون لبكرا ما بوفيكي حقك ولا بوصفلك مكانتك بقلبي انتي أغلى من كل هالدنيا عندي وبتمنى أكون دايما سبب بضحكتك وراحتك وفخرك بحالك وبدي تظلي عارفة إنك محبوبة ومقدرة وإن أحلامك وتعبك ومشاعرك كلهم مهمين عندي</p>
+   <p>وبالمناسبة يا شوشتييي بتمنى من كل قلبي يكون الموقع عجبك وفرح قلبك ولو شوي 🥹❤️ أنا لسا بتعلم اللغات وبحاول أفهم أشياء جديدة وأطور من حالي وكل يوم بتعلم شغلة جديدة وبجرب أشياء مختلفة ولسا عندي كثير أشياء نفسي أتعلمها وأعملها إلك يمكن مش كل شي بطلع معي من أول مرة ويمكن أغلط وأعيد وأجرب بس والله بستمتع بكل لحظة بقضيها وأنا بعمل شي إلك وبفكر كيف أخليه أجمل وأحلى عشان أشوفك مبسوطة يا روحي انتي بتستاهلي كل شي حلو</p>
+   <p>ويا طفلتي بدي أكون دايما الشخص اللي تحسي معه بالأمان والراحة واللي تقدري تحكيله كل شي بقلبك بدون خوف ولا تردد وأنا رح أضل أشجعك وأآمن فيكي وبأحلامك وأفرح لكل خطوة بتعمليها بحياتك كنبغيك بزاف بزاف يا ملكتي ويا أجمل أقداري ويا شوشتي اللي قلبي اختارها من بين كل هالعالم مواحااات لا نهائية يا عيون حمودي ❤️🥹</p>
+  </div>
+  <div class="love-letter-sign">S · ♡ · S</div>
+  <span class="love-letter-heart" aria-hidden="true">♥</span>
+ </div>
+</section>
+<script>
+(()=>{
+ const letter=document.getElementById('loveLetter');
+ if(!letter)return;
+ if(!('IntersectionObserver' in window)){letter.classList.add('is-visible');return;}
+ const observer=new IntersectionObserver(entries=>{
+  if(entries.some(entry=>entry.isIntersecting)){
+   letter.classList.add('is-visible');
+   observer.disconnect();
+  }
+ },{threshold:.08});
+ observer.observe(letter);
+})();
+</script>
 <script>
 (()=>{'use strict';
 const host=document.getElementById('dawnChapter'),canvas=document.getElementById('dawnCanvas');
