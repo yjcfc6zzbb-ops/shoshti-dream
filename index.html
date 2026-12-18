@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080b18"><meta name="description" content="A generative dream made for Shoushti.">
+<title>For Shoushti · A Generative Dream</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap');
+:root{color-scheme:dark;--gold:#f5d9a0;--pink:#f3a8c6}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080b18;color:#fff;font-family:Cairo,system-ui,sans-serif}
+#stage{position:fixed;inset:0}canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 38%,rgba(3,5,15,.48) 100%),linear-gradient(0deg,rgba(4,6,17,.72),transparent 38%,rgba(4,6,17,.14))}
+.topline{position:fixed;top:env(safe-area-inset-top,14px);left:0;right:0;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;letter-spacing:.16em;text-transform:uppercase;font-size:10px;color:#d9c8b1;opacity:.82}
+.topline span:last-child{letter-spacing:.05em}
+.copy{position:fixed;left:18px;right:18px;bottom:calc(8vh + env(safe-area-inset-bottom,0px));text-align:center;pointer-events:none;text-shadow:0 2px 24px #080b18}
+.kicker{font-size:10px;letter-spacing:.32em;color:#f1d8b0;margin-bottom:12px;opacity:.85}
+h1{font-family:Amiri,serif;font-weight:400;font-size:clamp(30px,7vw,58px);line-height:1.28;margin:0 auto 9px;color:#fff0df;text-shadow:0 0 30px rgba(244,186,207,.22)}
+#sub{font-size:clamp(12px,3vw,15px);font-weight:300;color:#ead9d4;opacity:.82;min-height:28px}
+.controls{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:0;right:0;display:flex;justify-content:center;gap:10px;direction:ltr}
+button{border:1px solid rgba(245,217,160,.34);background:rgba(12,16,31,.48);backdrop-filter:blur(14px);color:#f8e9d1;border-radius:30px;padding:10px 17px;font:500 11px Cairo,sans-serif;letter-spacing:.04em}
+button:active{transform:scale(.97);background:rgba(245,217,160,.16)}
+#sound{display:none}
+#hint{position:fixed;top:58px;left:0;right:0;text-align:center;color:rgba(255,255,255,.55);font-size:10px;letter-spacing:.08em;pointer-events:none}
+#loading{position:fixed;inset:0;display:grid;place-items:center;background:#080b18;z-index:5;transition:opacity 1s}
+#loading.hide{opacity:0;pointer-events:none}
+.loader{text-align:center;color:#e9d5bd;font:12px Cairo}.orb{width:9px;height:9px;border-radius:50%;background:#f3b4cf;box-shadow:0 0 24px #f3b4cf;margin:0 auto 18px;animation:pulse 1.2s infinite alternate}
+@keyframes pulse{to{transform:scale(2);opacity:.45}}
+@media(min-width:700px){.copy{bottom:9vh}.topline{padding:28px 42px}}
+</style>
+</head>
+<body>
+<div id="stage"></div><div class="vignette"></div>
+<div id="loading"><div class="loader"><div class="orb"></div>يتم ترتيب حلم صغير...</div></div>
+<div class="topline"><span>SHOUSHTI · A DREAM IN PARTICLES</span><span id="chapter">01 / THE BLOOM</span></div>
+<div id="hint">المسي الشاشة لتتركي أثراً من الضوء</div>
+<div class="copy"><div class="kicker">A LITTLE UNIVERSE, MADE OF LIGHT</div><h1 id="title">كل هالجمال ما بيكمل إلا بوجودك يا شوشتي</h1><div id="sub">حتى الزهور تعرف كيف تبتسم حين تمرّين</div></div>
+<div class="controls"><button id="replay">↻ من البداية</button><button id="pause">إيقاف الحركة</button></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const mount=document.querySelector('#stage'), title=document.querySelector('#title'), sub=document.querySelector('#sub'), chapter=document.querySelector('#chapter');
+const isMobile=matchMedia('(max-width:700px)').matches;
+const renderer=new THREE.WebGLRenderer({antialias:!isMobile,alpha:false,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,isMobile?1.5:2));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;mount.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color('#080b18');scene.fog=new THREE.FogExp2('#10172a',.027);
+const camera=new THREE.PerspectiveCamera(43,innerWidth/innerHeight,.1,180);camera.position.set(0,2.6,17);
+const clock=new THREE.Clock();let elapsed=0,paused=false,started=performance.now(),burst=[];
+const rand=(a,b)=>a+Math.random()*(b-a), clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), smooth=(a,b,x)=>{let t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
+const group=new THREE.Group();scene.add(group);
+const palette={pink:new THREE.Color('#f5a9c8'),cream:new THREE.Color('#ffe4ca'),gold:new THREE.Color('#ffc77e'),blue:new THREE.Color('#73caff'),green:new THREE.Color('#8dc99c'),ice:new THREE.Color('#b9e6ff')};
+function makePoints(count,fn,size=0.045){const pos=new Float32Array(count*3),col=new Float32Array(count*3),sizes=new Float32Array(count);for(let i=0;i<count;i++){const p=fn(i,count);pos.set([p.x,p.y,p.z],i*3);const c=p.c||palette.cream;col.set([c.r,c.g,c.b],i*3);sizes[i]=p.s||size}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));g.setAttribute('aSize',new THREE.BufferAttribute(sizes,1));return g}
+const pointMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,vertexColors:true,uniforms:{uTime:{value:0},uPixel:{value:renderer.getPixelRatio()},uGlow:{value:1}},vertexShader:`attribute float aSize;uniform float uTime,uPixel;varying vec3 vColor;void main(){vColor=color;vec3 p=position;p.y+=sin(uTime*1.1+position.x*1.7+position.z)*.018;vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;gl_PointSize=aSize*uPixel*(230.0/-mv.z);}`,fragmentShader:`varying vec3 vColor;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;float core=smoothstep(.5,.02,d);float halo=exp(-d*13.);gl_FragColor=vec4(vColor*(.75+halo*1.5),core*.9);}`});
+const material=pointMat;
+function addCloud(geo,mat=material){const p=new THREE.Points(geo,mat);group.add(p);return p}
+function flowerPoint(i,n,cx,cy,cz,kind){const k=i%5, per=Math.floor(i/5), petals=17, a=per*2.399963+ k*.12, r=.12+Math.sqrt(per/Math.max(1,n/5))*.85;const petal=Math.sin(a*petals*.5);const x=Math.cos(a)*r*.52,y=Math.sin(a)*r*.43;const z=.25*Math.sin(r*3)+.08*Math.cos(a*2);let c=kind%2?palette.pink:palette.cream;if(Math.random()<.12)c=palette.gold;return{x:cx+x,y:cy+y,z:cz+z,c,s:rand(.025,.065)}}
+function bouquet(){const n=18000;return makePoints(n,(i)=>{const f=Math.floor(i/2700),local=i%2700,cx=(f%3-1)*1.35,cy=1.2-Math.floor(f/3)*1.15;let p=flowerPoint(local,2700,cx,cy,0,f);if(local>2150){const t=(local-2150)/550;p={x:cx+rand(-.16,.16),y:cy-1.0-t*2.0,z:rand(-.22,.22),c:palette.green,s:rand(.02,.05)}}return p},.04)}
+function tree(){const n=22000;return makePoints(n,(i)=>{const part=i%100, u=Math.random();if(part<24){const y=-3+u*7;const rad=.18*(1-u)+.035;return{x:rand(-rad,rad),y,z:rand(-rad,rad),c:new THREE.Color('#96765d'),s:.045}}const a=rand(0,Math.PI*2),r=Math.pow(Math.random(),.55)*4.2,y=2.1+Math.sin(a*3)*.35+rand(-1.4,1.6);const x=Math.cos(a)*r,z=Math.sin(a)*r*.56;let c=[new THREE.Color('#8fbe8a'),new THREE.Color('#b2d99b'),new THREE.Color('#e2c58b')][Math.floor(rand(0,3))];return{x,y,z,c,s:rand(.025,.075)}})}
+function butterfly(){return makePoints(1600,(i)=>{const t=i/1600*Math.PI*2,wing=Math.abs(Math.sin(t*2));return{x:Math.sign(Math.sin(t))*wing*1.15,y:Math.cos(t)*.7,z:Math.sin(t*3)*.16,c:palette.blue,s:rand(.025,.075)}},.04)}
+function stars(){return makePoints(2800,()=>({x:rand(-22,22),y:rand(-11,14),z:rand(-22,-5),c:new THREE.Color(rand(.45,.9),rand(.55,.85),1),s:rand(.012,.04)}))}
+const starCloud=addCloud(stars());starCloud.position.z=-3;
+const flowerCloud=addCloud(bouquet());const treeCloud=addCloud(tree());treeCloud.visible=false;treeCloud.position.y=-.15;
+const butterflyCloud=addCloud(butterfly());butterflyCloud.scale.setScalar(.45);
+const floorGeo=new THREE.PlaneGeometry(100,100);const floorMat=new THREE.MeshBasicMaterial({color:'#0a1522',transparent:true,opacity:.3});const floor=new THREE.Mesh(floorGeo,floorMat);floor.rotation.x=-Math.PI/2;floor.position.y=-4.2;scene.add(floor);
+const waterGeo=new THREE.PlaneGeometry(42,18,90,50);const waterMat=new THREE.ShaderMaterial({transparent:true,uniforms:{uTime:{value:0},uSeason:{value:0}},vertexShader:`uniform float uTime;varying vec2 vUv;varying float wave;void main(){vUv=uv;vec3 p=position;float w=sin(p.x*.7+uTime*1.2)*.12+cos(p.y*1.3+uTime*.8)*.08;p.z+=w;wave=w;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,fragmentShader:`uniform float uTime,uSeason;varying vec2 vUv;varying float wave;void main(){vec3 a=vec3(.025,.22,.28),b=vec3(.23,.42,.53);vec3 c=mix(a,b,smoothstep(.0,1.,vUv.y));float glint=pow(max(0.,sin(vUv.x*110.+uTime*2.)*sin(vUv.y*65.-uTime)),18.);c+=glint*.3;gl_FragColor=vec4(c,.72);}`});
+const water=new THREE.Mesh(waterGeo,waterMat);water.rotation.x=-Math.PI/2;water.position.set(0,-3.5,-4);water.scale.set(1,1,1);scene.add(water);water.visible=false;
+const moon=new THREE.Mesh(new THREE.SphereGeometry(.72,32,32),new THREE.MeshBasicMaterial({color:'#fff0cf'}));moon.position.set(5,6,-9);scene.add(moon);const moonGlow=new THREE.PointLight('#ffe2b0',45,35);moonGlow.position.copy(moon.position);scene.add(moonGlow);
+const swing=new THREE.Group();scene.add(swing);swing.visible=false;
+const ropeMat=new THREE.LineBasicMaterial({color:'#d6b78c',transparent:true,opacity:.8});
+function rope(points){const g=new THREE.BufferGeometry().setFromPoints(points);swing.add(new THREE.Line(g,ropeMat))}
+const anchorY=2.2,seatY=-1.2;for(const x of [-.75,.75]){const pts=[];for(let j=0;j<=24;j++){const t=j/24;pts.push(new THREE.Vector3(x*(1-t*.16),anchorY+(seatY-anchorY)*t,0))}rope(pts)}
+const seat=new THREE.Mesh(new THREE.BoxGeometry(1.9,.12,.55),new THREE.MeshStandardMaterial({color:'#9b6848',roughness:.85}));seat.position.set(0,seatY,0);swing.add(seat);const swingLight=new THREE.PointLight('#f4c98f',2,5);swingLight.position.set(0,0,1);swing.add(swingLight);
+const ambient=new THREE.AmbientLight('#9eb5d5',1.6);scene.add(ambient);const key=new THREE.DirectionalLight('#ffe0b4',2.3);key.position.set(-4,8,7);scene.add(key);
+function heartBurst(x,y){for(let i=0;i<110;i++){const a=rand(0,Math.PI*2),r=rand(.2,1.6);burst.push({p:new THREE.Vector3(x+Math.cos(a)*r,y+Math.sin(a)*r,rand(-1,1)),v:new THREE.Vector3(rand(-.015,.015),rand(.01,.05),rand(-.01,.01)),life:rand(1.2,2.4)})}}
+let burstCloud=addCloud(makePoints(1,()=>({x:0,y:0,z:0,c:palette.pink,s:.1})));
+function updateBurst(dt){if(!burst.length)return;const pos=[],col=[],sz=[];for(const b of burst){b.life-=dt;b.p.addScaledVector(b.v,dt*30);b.v.y-=dt*.018;if(b.life>0){pos.push(b.p.x,b.p.y,b.p.z);col.push(1,.55,.76);sz.push(.09)}}burst=burst.filter(b=>b.life>0);const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setAttribute('aSize',new THREE.Float32BufferAttribute(sz,1));burstCloud.geometry.dispose();burstCloud.geometry=g}
+const seasons=[{name:'SUMMER',color:'#163b42',leaf:'#94c78d'},{name:'AUTUMN',color:'#543a32',leaf:'#df9b61'},{name:'WINTER',color:'#26374b',leaf:'#d6e8f1'},{name:'SPRING',color:'#49354b',leaf:'#e9a9c7'}];
+function setCopy(stage){const copy=[
+['01 / THE BLOOM','كل هالجمال ما بيكمل إلا بوجودك يا شوشتي','حتى الزهور تعرف كيف تبتسم حين تمرّين'],
+['02 / THE LAKESIDE','ولو تعبتي... تعالي ارتاحي هون شوي','خلي هالنسمة تاخد عن قلبك تعب اليوم'],
+['03 / FOUR SEASONS','بكل الفصول... بتضلي أجمل حكاياتي','حتى لو تغيّر كل شيء حولنا'],
+['04 / JUST FOR YOU','هاي اللحظة إلك انتي وبس','يا رب الأيام الجاية تكون أحنّ على قلبك']
+][stage];chapter.textContent=copy[0];title.textContent=copy[1];sub.textContent=copy[2]}
+function update(t,dt){material.uniforms.uTime.value=t;waterMat.uniforms.uTime.value=t;starCloud.rotation.y=t*.008;starCloud.material=material;
+const intro=smooth(0,5,t),treeIn=smooth(13,18,t);flowerCloud.visible=t<18;treeCloud.visible=t>13;flowerCloud.scale.setScalar(1-intro*.03);flowerCloud.rotation.y=Math.sin(t*.15)*.08;
+if(t<14){camera.position.x=Math.sin(t*.16)*.45;camera.position.y=2.4+Math.sin(t*.22)*.16;camera.position.z=17-Math.sin(intro*Math.PI)*1.3}
+if(t>=13){const phase=(t-13)/9;water.visible=true;swing.visible=true;const seasonIndex=Math.floor((t-18)/11)%4;const blend=((t-18)%11)/11;const season=t<18?0:seasonIndex;const s=seasons[season];scene.fog.color.set(s.color);waterMat.uniforms.uSeason.value=season;treeCloud.material=material;treeCloud.rotation.y=Math.sin(t*.1)*.04;swing.rotation.z=Math.sin(t*1.5)*.16;camera.position.set(Math.sin(t*.1)*.7,2.3+Math.sin(t*.2)*.18,16.5);camera.lookAt(0,0,-1);setCopy(t<18?1:t<25?2:3);if(t>=18)chapter.textContent='0'+(season+1)+' / '+s.name}
+if(t<13){scene.fog.color.set('#10172a');camera.lookAt(0,0,0);setCopy(0)}
+if(t>48){started=performance.now();elapsed=0}
+}
+function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);if(!paused){elapsed+=dt;update(elapsed,dt);updateBurst(dt)}renderer.render(scene,camera)}
+animate();
+renderer.domElement.addEventListener('pointerdown',e=>{const x=(e.clientX/innerWidth-.5)*12,y=-(e.clientY/innerHeight-.5)*8;heartBurst(x,y)});
+document.querySelector('#pause').onclick=()=>{paused=!paused;document.querySelector('#pause').textContent=paused?'متابعة':'إيقاف الحركة'};
+document.querySelector('#replay').onclick=()=>{elapsed=0;burst=[];paused=false;document.querySelector('#pause').textContent='إيقاف الحركة'};
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,isMobile?1.5:2))});
+setTimeout(()=>document.querySelector('#loading').classList.add('hide'),700);
+</script>
+</body></html>
