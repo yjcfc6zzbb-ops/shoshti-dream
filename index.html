@@ -120,7 +120,7 @@ function buildParticleCloud(){
  'float spread=mix(.08,mix(.48,1.55,aSeed),smoothstep(.16,.95,uDissolve));',
  'vec3 flow=vec3(sin(aSeed*37.0+uTime*.8),cos(aSeed*51.0+uTime*.63),sin(aSeed*23.0-uTime*.7));',
  'vec3 p=position+d*(dir*spread+flow*(.12+.48*aSeed));vec4 mv=modelViewMatrix*vec4(p,1.0);gl_Position=projectionMatrix*mv;',
- 'gl_PointSize=clamp((1.3+aSeed*2.3)*(7.0/max(1.0,-mv.z)),1.0,5.0);vAlpha=smoothstep(.08,.24,uDissolve)*(1.0-smoothstep(.96,1.08,uDissolve)*.12);vSeed=aSeed;}'
+ 'gl_PointSize=clamp((2.2+aSeed*3.6)*(8.0/max(1.0,-mv.z)),1.8,7.5);vAlpha=smoothstep(.10,.30,uDissolve)*(1.0-smoothstep(.96,1.08,uDissolve)*.12);vSeed=aSeed;}'
  ].join('\\n');
  const fragment=['varying float vAlpha;varying float vSeed;','void main(){float r=length(gl_PointCoord-.5);if(r>.5||vAlpha<.015)discard;','vec3 c=mix(vec3(.68,.19,.36),vec3(1.0,.79,.61),smoothstep(.72,.98,vSeed));c=mix(c,vec3(1.0,.91,.87),smoothstep(.94,1.0,vSeed));gl_FragColor=vec4(c,vAlpha*(1.0-smoothstep(.22,.5,r)));}'].join('\\n');
  particleMaterial=new THREE.ShaderMaterial({uniforms:particleUniforms,transparent:true,depthWrite:false,vertexShader:vertex,fragmentShader:fragment});
@@ -129,14 +129,14 @@ function buildParticleCloud(){
 function addWeather(){for(let i=0;i<34;i++){const dot=document.createElement('span');dot.className='weather-dot';dot.style.left=rand(0,100)+'%';dot.style.setProperty('--size',rand(3,8)+'px');dot.style.setProperty('--duration',rand(7,15)+'s');dot.style.setProperty('--delay',(-rand(0,16))+'s');dot.style.setProperty('--drift',rand(-45,45)+'px');weatherEl.appendChild(dot)}}
 function addStars(){const count=mobile?280:520,pos=new Float32Array(count*3);for(let i=0;i<count;i++){pos[i*3]=rand(-5,5);pos[i*3+1]=rand(-4,5);pos[i*3+2]=rand(-2.5,2)}const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));stars=new THREE.Points(geo,new THREE.PointsMaterial({color:0xffdbe8,size:.018,transparent:true,opacity:.7,depthWrite:false}));scene.add(stars)}
 function resize(){if(!renderer||!camera)return;const w=canvas.clientWidth||innerWidth,h=canvas.clientHeight||innerHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1.25:1.6));renderer.setSize(w,h,false)}
-function render(){if(disposed||!renderer)return;const dt=Math.min(clock.getDelta(),.04),time=clock.elapsedTime,d=reduced?0:state.dissolve;particleUniforms.uDissolve.value=d;particleUniforms.uTime.value=time;solidMaterials.forEach(mat=>{mat.opacity=1-smooth(.12,.43,d)});if(flower&&!reduced){flower.rotation.y=Math.sin(time*.34)*.085;flower.rotation.z=Math.sin(time*.48)*.014;flower.position.y=Math.sin(time*.62)*.035}if(stars)stars.rotation.y+=dt*.003;renderer.render(scene,camera)}
+function render(){if(disposed||!renderer)return;const dt=Math.min(clock.getDelta(),.04),time=clock.elapsedTime,d=reduced?0:state.dissolve;particleUniforms.uDissolve.value=d;particleUniforms.uTime.value=time;solidMaterials.forEach(mat=>{mat.opacity=1-smooth(.30,.85,d)});if(flower&&!reduced){flower.rotation.y=Math.sin(time*.34)*.085;flower.rotation.z=Math.sin(time*.48)*.014;flower.position.y=Math.sin(time*.62)*.035}if(stars)stars.rotation.y+=dt*.003;renderer.render(scene,camera)}
 function setupScroll(){
  if(!window.gsap||!window.ScrollTrigger){document.querySelector('#fallback').style.display='grid';return}
  gsap.registerPlugin(ScrollTrigger);
  const badge=document.querySelector('#seasonBadge'),percent=document.querySelector('#percent'),hud=document.querySelector('#hudProgress');
  const tl=gsap.timeline({scrollTrigger:{trigger:'#journey',start:'top top',end:'bottom bottom',scrub:1.1,pin:'#stage',pinSpacing:false,invalidateOnRefresh:true,onUpdate:self=>{const p=self.progress;percent.textContent=String(Math.round(p*100)).padStart(2,'0')+'%';hud.style.width=(p*100)+'%';const season=p<.45?'spring':p<.67?'summer':p<.89?'autumn':'winter';badge.textContent=({spring:'الربيع',summer:'الصيف',autumn:'الخريف',winter:'الشتاء'})[season];document.querySelector('#stage').className='stage mood-'+season}}});
  gsap.set('#tSummer,#tAutumn,#tWinter',{opacity:0,y:22});
- tl.to(state,{dissolve:1,duration:2.65,ease:'none'},.75)
+ tl.to(state,{dissolve:1,duration:1.35,ease:'none'},.60)
  .to('#bgSummer',{opacity:1,duration:.35,ease:'none'},2.05).to('#tSpring',{opacity:0,y:-22,duration:.22,ease:'none'},2.02).to('#tSummer',{opacity:1,y:0,duration:.25,ease:'none'},2.24).to('#butterfly',{x:-145,y:55,rotation:-12,scale:1.06,duration:.55,ease:'none'},2.0)
  .to('#bgAutumn',{opacity:1,duration:.35,ease:'none'},3.05).to('#tSummer',{opacity:0,y:-22,duration:.22,ease:'none'},3.02).to('#tAutumn',{opacity:1,y:0,duration:.25,ease:'none'},3.24).to('#butterfly',{x:-35,y:142,rotation:10,scale:.94,duration:.55,ease:'none'},3.02)
  .to('#bgWinter',{opacity:1,duration:.35,ease:'none'},4.05).to('#tAutumn',{opacity:0,y:-22,duration:.22,ease:'none'},4.02).to('#tWinter',{opacity:1,y:0,duration:.25,ease:'none'},4.24).to('#butterfly',{x:-175,y:12,rotation:-7,scale:1.02,duration:.55,ease:'none'},4.02);
