@@ -2,18 +2,29 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#100914"><title>Shoshti Dream · Rose to Seasons</title>
+<meta name="theme-color" content="#100914">
+<meta name="description" content="رحلة فنية تفاعلية لشوشتي: باقة ورد تتفتح، أربعة فصول، ليلة النجوم وحديقة ساكورا">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shoshti Dream · عالم صغير من الجمال">
+<meta property="og:description" content="وردة وفصول وسماء مليانة نجوم… حكاية مرسومة لشوشتي">
+<meta name="twitter:card" content="summary">
+<title>Shoshti Dream · Rose to Seasons</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <style>
 :root{color-scheme:dark;--gold:#e8c99d;--pink:#f0b7ca}*{box-sizing:border-box}
-html,body{margin:0;width:100%;background:#09070e;color:#fff;font-family:Cairo,system-ui,sans-serif}html{scroll-behavior:auto}body{overflow-x:hidden;background:#09070e}
+html,body{margin:0;width:100%;background:#09070e;color:#fff;font-family:Cairo,system-ui,sans-serif}html{scroll-behavior:auto;scroll-padding-top:16px}body{overflow-x:hidden;background:#09070e}
+.skip-link{position:fixed;z-index:30;top:10px;right:10px;padding:10px 16px;border-radius:99px;background:#fff0dc;color:#211321;font-size:12px;transform:translateY(-160%);transition:transform .2s}.skip-link:focus{transform:translateY(0)}
+:focus-visible{outline:2px solid #f5d785;outline-offset:4px}
+.intro,.finale{position:relative;overflow:hidden}.intro:before,.finale:before{content:"✦ · ✧ · ✦";position:absolute;top:14%;left:50%;transform:translateX(-50%);color:#e8c99d55;font:18px Georgia,serif;letter-spacing:1.1em;white-space:nowrap;pointer-events:none}
+.intro-inner,.finale>div{position:relative;z-index:1}
 .intro,.finale{min-height:78svh;display:grid;place-items:center;text-align:center;padding:32px 22px;background:radial-gradient(ellipse at 50% 42%,#302033 0%,#15101d 48%,#09070e 100%)}
 .intro-inner{max-width:720px}.kicker{font:9px ui-monospace,monospace;letter-spacing:.24em;color:#e4b8c7}
 .intro h1,.finale h2{font:400 clamp(35px,8vw,68px)/1.4 Amiri,serif;color:#fff0ec;margin:16px 0 8px}
-.intro p,.finale p{font-size:12px;line-height:2;color:#d8c4cf}.scroll-note{margin-top:38px;display:inline-flex;align-items:center;gap:12px;color:#e9c5d0;font-size:11px}.scroll-note i{display:block;width:1px;height:38px;background:linear-gradient(#e9b7c8,transparent)}
+.intro p,.finale p{font-size:12px;line-height:2.15;color:#d8c4cf}.intro p{max-width:32em;margin:0 auto}.scroll-note{margin-top:38px;display:inline-flex;align-items:center;gap:12px;color:#e9c5d0;font-size:11px}.scroll-note i{display:block;width:1px;height:38px;background:linear-gradient(#e9b7c8,transparent)}
 .journey{height:560svh;position:relative}.stage{height:100svh;min-height:560px;position:relative;overflow:hidden;isolation:isolate;background:#120d19}
 .bg-layer{position:absolute;inset:0;opacity:0;z-index:-3}.bg-spring{opacity:1;background:linear-gradient(180deg,#251326 0%,#59384c 43%,#263d36 100%)}
 .bg-summer{background:linear-gradient(180deg,#07517b 0%,#36a6c4 50%,#e3b85b 100%)}.bg-autumn{background:linear-gradient(180deg,#3d1d22 0%,#a34e31 49%,#e6a56c 100%)}.bg-winter{background:linear-gradient(180deg,#081529 0%,#1e3c69 52%,#93b9d4 100%)}
@@ -35,7 +46,7 @@ html,body{margin:0;width:100%;background:#09070e;color:#fff;font-family:Cairo,sy
 .final-mark{display:block;margin-top:24px;font:18px Georgia,serif;letter-spacing:.35em;color:#edc3ce}.fallback{display:none;position:absolute;z-index:3;left:14px;right:14px;bottom:calc(30% + env(safe-area-inset-bottom));max-width:340px;margin:auto;place-items:center;text-align:center;padding:10px 14px;border:1px solid #ffffff35;border-radius:12px;background:#160e1acc;backdrop-filter:blur(10px);color:#ffe6ed;font-size:11px}
 .starry-entry{display:inline-flex;align-items:center;gap:9px;margin-top:20px;padding:11px 18px;border:1px solid #e8c99d88;border-radius:99px;color:#ffe8c8;text-decoration:none;font-size:11px;background:#100b18aa;box-shadow:0 8px 30px #0003}.starry-entry:active{transform:scale(.98)}
 @media(max-width:600px){.journey{height:540svh}.stage{min-height:520px}.topline{font-size:7px;letter-spacing:.1em;top:calc(16px + env(safe-area-inset-top))}.season-badge{top:calc(48px + env(safe-area-inset-top));font-size:10px}.butterfly{width:43px;height:43px;top:21%;right:11%}.copy{left:5%;right:5%;bottom:calc(19% + env(safe-area-inset-bottom))}.season-text h2{font-size:42px}.season-text p{font-size:11px}.hud{left:14px;right:14px;bottom:calc(20px + env(safe-area-inset-bottom))}.scroll-cue{display:none}}
-@media(prefers-reduced-motion:reduce){.scroll-note i{display:none}.weather-dot{animation:none;display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scroll-note i{display:none}.weather-dot{animation:none;display:none}.skip-link{transition:none}}
 .pixel-float{position:absolute;z-index:4;opacity:0;pointer-events:none;image-rendering:pixelated;filter:drop-shadow(0 3px 8px #12091a88)}#pixelCat{width:76px;height:58px;left:10%;bottom:27%}#pixelHeart{width:30px;height:27px;left:24%;top:34%}#pixelStar{width:30px;height:30px;right:18%;bottom:36%}.butterfly{image-rendering:pixelated;filter:drop-shadow(0 3px 5px #38bdf855)}
 
 /* One continuous scroll: Van Gogh-inspired night + Sakura garden */
@@ -56,11 +67,12 @@ html,body{margin:0;width:100%;background:#09070e;color:#fff;font-family:Cairo,sy
 #sakuraScroll .art-kicker{color:#ffe2e8}
 #sakuraScroll .art-overlay p{color:#fff0f3}
 .night-code{position:absolute;z-index:3;left:5%;bottom:calc(66px + env(safe-area-inset-bottom));width:min(230px,46vw);padding:9px 11px;border:1px solid #9bb5cb55;border-radius:8px;background:#071326c9;backdrop-filter:blur(8px);box-shadow:0 8px 28px #0006;color:#b9d1d8;font:8px/1.75 ui-monospace,monospace;direction:ltr;text-align:left;pointer-events:none;opacity:.92}.night-code strong{display:block;color:#f0d78e;font-weight:500;margin-bottom:3px}.night-code .muted{color:#718fa9}.night-code .accent{color:#9ed2c5}@media(max-width:600px){.night-code{left:12px;bottom:calc(65px + env(safe-area-inset-bottom));width:155px;font-size:7px;padding:6px 8px}}\n@media(max-width:600px){.art-sticky{min-height:540px}.art-overlay{top:calc(24px + env(safe-area-inset-top))}.art-overlay h2{font-size:39px}.art-meter{left:18px;right:18px}}
-@media(prefers-reduced-motion:reduce){.art-scroll{height:180svh}}
+@media(prefers-reduced-motion:reduce){.journey{height:100svh}.art-scroll{height:100svh}.art-sticky{position:relative;top:auto}.season-text{transition:none!important}}
 
 </style></head>
 <body>
-<section class="intro"><div class="intro-inner"><div class="kicker">A LITTLE UNIVERSE · MADE FOR SHOUSHTI</div><h1>في كل وردة<br>حكاية بتشبهك</h1><p>ابدئي من أول بتلة… وخلي السكرول يحكي الباقي</p><div class="scroll-note">انزلي بهدوء لتبدأ الحكاية <i></i></div><div class="scroll-note">والحكاية لسه بتكمل… انزلي لتكتشفي عوالم ثانية</div></div></section>
+<a class="skip-link" href="#journey">تخطي للمشاهد</a>
+<section class="intro" aria-label="مقدمة الرحلة"><div class="intro-inner"><div class="kicker">A LITTLE UNIVERSE · MADE FOR SHOUSHTI</div><h1>في كل وردة<br>حكاية بتشبهك</h1><p>ابدئي من أول بتلة… وخلي السكرول يحكي الباقي</p><div class="scroll-note">انزلي بهدوء لتبدأ الحكاية <i></i></div><div class="scroll-note">والحكاية لسه بتكمل… انزلي لتكتشفي عوالم ثانية</div></div></section>
 <section class="journey" id="journey"><div class="stage mood-spring" id="stage">
 <div class="bg-layer bg-spring" id="bgSpring"></div><div class="bg-layer bg-summer" id="bgSummer"></div><div class="bg-layer bg-autumn" id="bgAutumn"></div><div class="bg-layer bg-winter" id="bgWinter"></div><div class="scrim"></div><div class="weather" id="weather" aria-hidden="true"></div>
 <canvas id="roseCanvas" aria-label="بوكيه ورد يتكوّن تدريجيًا من الجزيئات مع التمرير"></canvas>
@@ -78,7 +90,8 @@ html,body{margin:0;width:100%;background:#09070e;color:#fff;font-family:Cairo,sy
 
 <section class="art-scroll" id="nightScroll">
  <div class="art-sticky">
-  <canvas id="nightCanvas" aria-label="سماء ليلية مرسومة بالنجوم والدوامات والقرية"></canvas>\n  <div class="night-code" id="nightCode"><strong>✦ starry-night.js</strong><span class="muted">01</span> <span class="accent">const</span> sky = createSpiral();<br><span class="muted">02</span> paint(<span class="accent">"ultramarine"</span>);<br><span class="muted">03</span> stars.glow();<br><span class="muted">04</span> village.reveal();<br><span class="muted">05</span> <span class="accent">await</span> moonrise();</div>
+  <canvas id="nightCanvas" aria-label="سماء ليلية مرسومة بالنجوم والدوامات والقرية"></canvas>
+  <div class="night-code" id="nightCode"><strong>✦ starry-night.js</strong><span class="muted">01</span> <span class="accent">const</span> sky = createSpiral();<br><span class="muted">02</span> paint(<span class="accent">"ultramarine"</span>);<br><span class="muted">03</span> stars.glow();<br><span class="muted">04</span> village.reveal();<br><span class="muted">05</span> <span class="accent">await</span> moonrise();</div>
   <div class="art-overlay"><div class="art-kicker">CHAPTER 02 · A SKY FULL OF LIGHT</div><h2>ليلة النجوم</h2><p>كل نجمة إلها حكاية… والسماء عم ترسمها قدامك يا شوشتي</p></div>
   <div class="art-meter"><label><span>THE NIGHT UNFOLDS</span><span id="nightPct">00%</span></label><i><b id="nightBar"></b></i></div>
  </div>
@@ -97,6 +110,7 @@ html,body{margin:0;width:100%;background:#09070e;color:#fff;font-family:Cairo,sy
 const canvas=document.querySelector('#roseCanvas'),ctx=canvas.getContext('2d',{alpha:true});
 const mobile=matchMedia('(max-width:700px)').matches,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const stage=document.querySelector('#stage'),fallback=document.querySelector('#fallback');
+if(!ctx){fallback.style.display='grid';fallback.textContent='المتصفح لا يدعم رسم المشهد هنا، لكن باقي الحكاية تظل متاحة';return}
 const state={gather:0};let W=0,H=0,D=1,resizeObserver;
 const SW=180,SH=300;
 const sprite=document.createElement('canvas');sprite.width=SW;sprite.height=SH;
@@ -176,15 +190,15 @@ function buildPixelBouquet(){
  for(let x=79;x<102;x+=5)put(x,253,colors.cream);
  // Extract only opaque pixels; every pixel is a real square in the finished sprite.
  const data=sctx.getImageData(0,0,SW,SH).data;pixels=[];
- for(let y=0;y<SH;y++)for(let x=0;x<SW;x++){const i=(y*SW+x)*4;if(data[i+3]>0){pixels.push({x,y,r:data[i],g:data[i+1],b:data[i+2],a:data[i+3],sx:Math.random()*SW,sy:Math.random()*SH})}}
+ for(let y=0;y<SH;y++)for(let x=0;x<SW;x++){const i=(y*SW+x)*4;if(data[i+3]>0){pixels.push({x,y,r:data[i],g:data[i+1],b:data[i+2],a:data[i+3],sx:(x*37+y*17+11)%SW,sy:(x*13+y*29+7)%SH})}}
 }
 function resize(){
  const rect=canvas.getBoundingClientRect();W=rect.width;H=rect.height;
- D=Math.min(devicePixelRatio||1,mobile?1.5:2);canvas.width=Math.round(W*D);canvas.height=Math.round(H*D);
+ D=Math.min(devicePixelRatio||1,mobile?1.25:1.6);canvas.width=Math.round(W*D);canvas.height=Math.round(H*D);
  ctx.setTransform(D,0,0,D,0,0);buildPixelBouquet();
 }
 function render(){
- const gather=reduced?1:ease(state.gather),scatter=1-gather;
+ const gather=reduced?1:ease(state.gather);
  imageData.data.fill(0);
  for(const p of pixels){
   const x=Math.round(p.sx+(p.x-p.sx)*gather),y=Math.round(p.sy+(p.y-p.sy)*gather);
@@ -206,7 +220,8 @@ function render(){
 let drawPending=false;
 function requestDraw(){if(drawPending)return;drawPending=true;requestAnimationFrame(()=>{drawPending=false;render()})}
 function setupScroll(){
- if(!window.gsap||!window.ScrollTrigger){fallback.style.display='grid';return}
+ if(reduced){state.gather=1;stage.className='stage mood-spring';document.querySelector('#seasonBadge').textContent='الربيع';return}
+ if(!window.gsap||!window.ScrollTrigger){state.gather=1;requestDraw();fallback.style.display='grid';fallback.textContent='المشهد التفاعلي غير متاح الآن، لكن باقة الورد ظاهرة وباقي الحكاية متاحة';return}
  gsap.registerPlugin(ScrollTrigger);
  const badge=document.querySelector('#seasonBadge'),percent=document.querySelector('#percent'),hud=document.querySelector('#hudProgress');
  const tl=gsap.timeline({scrollTrigger:{trigger:'#journey',start:'top top',end:'bottom bottom',scrub:1.05,pin:'#stage',pinSpacing:false,invalidateOnRefresh:true,onUpdate:self=>{
@@ -226,7 +241,7 @@ function setupScroll(){
 }
 try{resize();resizeObserver=new ResizeObserver(()=>{resize();requestDraw()});resizeObserver.observe(canvas);setupScroll();requestDraw()}
 catch(error){fallback.style.display='grid';fallback.textContent='تعذر تشغيل المشهد: '+error.message;console.error(error)}
-addEventListener('pagehide',()=>{if(resizeObserver)resizeObserver.disconnect()},{once:true});
+addEventListener('pagehide',()=>{if(resizeObserver)resizeObserver.disconnect();if(window.ScrollTrigger)ScrollTrigger.getAll().forEach(t=>t.kill())},{once:true});
 })();
 </script>
 <script>
@@ -236,14 +251,14 @@ const scenes=[
  {id:'nightScroll',canvas:'nightCanvas',pct:'nightPct',bar:'nightBar'},
  {id:'sakuraScroll',canvas:'sakuraCanvas',pct:'sakuraPct',bar:'sakuraBar'}
 ];
-const contexts={};
+const contexts={},reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function setup(){
  for(const s of scenes){const c=document.getElementById(s.canvas),ctx=c.getContext('2d',{alpha:false});contexts[s.id]={...s,c,ctx,w:0,h:0,d:1,p:0};}
  resize();update();
 }
 function resize(){for(const o of Object.values(contexts)){const r=o.c.getBoundingClientRect();o.d=Math.min(devicePixelRatio||1,innerWidth<600?1.25:1.6);o.w=r.width;o.h=r.height;o.c.width=Math.max(1,Math.round(r.width*o.d));o.c.height=Math.max(1,Math.round(r.height*o.d));o.ctx.setTransform(o.d,0,0,o.d,0,0);draw(o)}}
-function progress(o){const r=document.getElementById(o.id).getBoundingClientRect(),travel=document.getElementById(o.id).offsetHeight-innerHeight;return clamp(-r.top/Math.max(1,travel))}
-function update(){for(const o of Object.values(contexts)){o.p=progress(o);document.getElementById(o.pct).textContent=String(Math.round(o.p*100)).padStart(2,'0')+'%';document.getElementById(o.bar).style.width=(o.p*100)+'%';if(o.id==='nightScroll'){const code=document.getElementById('nightCode');if(code)code.style.opacity=String(.18+.78*ease((o.p-.05)/.35))}draw(o)}}
+function progress(o){if(reduced)return 1;const r=document.getElementById(o.id).getBoundingClientRect(),travel=document.getElementById(o.id).offsetHeight-innerHeight;return clamp(-r.top/Math.max(1,travel))}
+function update(){for(const o of Object.values(contexts)){o.p=progress(o);document.getElementById(o.pct).textContent=String(Math.round(o.p*100)).padStart(2,'0')+'%';document.getElementById(o.bar).style.width=(o.p*100)+'%';if(o.id==='nightScroll'){const code=document.getElementById('nightCode');if(code)code.style.opacity=String(.18+.78*ease((o.p-.05)/.35))}const r=document.getElementById(o.id).getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)draw(o)}}
 
 function pixelScene(o,paint){
  const {ctx:c,w:W,h:H}=o;
