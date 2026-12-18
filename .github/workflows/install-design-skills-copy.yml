@@ -51,6 +51,26 @@ jobs:
       - name: Install Lottie runtime integration skill
         run: npx --yes skills add iart-ai/web-animation-skills --skill lottie-animation --agent claude-code --copy -y
 
+      - name: Install Impeccable design review
+        run: npx --yes skills add pbakaus/impeccable --skill impeccable --agent claude-code --copy -y
+
+      - name: Install Hallmark design skill
+        run: npx --yes skills add Nutlope/hallmark --skill hallmark --agent claude-code --copy -y
+
+      - name: Install UI UX Pro Max
+        run: npx --yes skills add nextlevelbuilder/ui-ux-pro-max-skill --skill ui-ux-pro-max --agent claude-code --copy -y
+
+      - name: Install Taste frontend design skill
+        run: npx --yes skills add Leonxlnx/taste-skill --skill design-taste-frontend --agent claude-code --copy -y
+
+      - name: Install Cloudflare security audit
+        run: npx --yes skills add cloudflare/security-audit-skill --skill security-audit --agent claude-code --copy -y
+
+      - name: Install selected MengTo visual skills
+        run: |
+          npx --yes skills add MengTo/Skills --skill hover-particle-dissolve --agent claude-code --copy -y
+          npx --yes skills add MengTo/Skills --skill animate-ink-landscapes --agent claude-code --copy -y
+
       - name: Confirm portable skill files
         run: |
           npx --yes skills list
@@ -63,8 +83,15 @@ jobs:
           test -f .claude/skills/particle-system/SKILL.md
           test -f .claude/skills/motion-design/SKILL.md
           test -f .claude/skills/lottie-animation/SKILL.md
+          test -f .claude/skills/impeccable/SKILL.md
+          test -f .claude/skills/hallmark/SKILL.md
+          test -f .claude/skills/ui-ux-pro-max/SKILL.md
+          test -f .claude/skills/design-taste-frontend/SKILL.md
+          test -f .claude/skills/security-audit/SKILL.md
+          test -f .claude/skills/hover-particle-dissolve/SKILL.md
+          test -f .claude/skills/animate-ink-landscapes/SKILL.md
           skill_count=$(find .claude/skills -type f -name SKILL.md | wc -l)
-          test "$skill_count" -ge 15
+          test "$skill_count" -ge 22
           echo "Verified $skill_count portable skill files."
 
       - name: Commit installed skills and lockfile
