@@ -1,6 +1,6 @@
 # Design & Animation Toolkit
 
-This repository installs project-scoped Claude Code Agent Skills into the canonical `.agents/skills/` directory, with Claude Code entry-point links in `.claude/skills/`, through the GitHub Actions workflow `.github/workflows/install-design-skills.yml`. The workflow also writes `skills-lock.json` so the installed sources and versions can be reviewed.
+This repository installs project-scoped Claude Code Agent Skills as portable, real directories in `.claude/skills/` through `.github/workflows/install-design-skills-copy.yml`. It uses the Skills CLI `--copy` option so the skills are committed with the project rather than relying on symlinks to an untracked global folder. `skills-lock.json` records the upstream sources and revisions.
 
 ## Included skill packs
 
@@ -36,11 +36,6 @@ Do not add npm dependencies until the project has an explicit module/build strat
 
 ## Install and update
 
-The workflow runs on the first push that adds or changes its workflow file, or manually through GitHub Actions `workflow_dispatch`. It uses Node.js 22.20 and the Vercel Skills CLI. Review the canonical `.agents/skills/` files, the Claude Code links in `.claude/skills/`, and `skills-lock.json` after the workflow completes.
+The workflow uses Node.js 22.20 and the Vercel Skills CLI. It verifies the project JavaScript and checks that all 15 skill instructions exist as real files under `.claude/skills/`. It can be run again from GitHub Actions using `workflow_dispatch`.
 
-To refresh installed skills later, run from the repository root in a Claude Code-capable Node environment:
-
-```bash
-npx skills update -y
-npx skills list
-```
+To refresh the skills later, open GitHub Actions and manually run **Install design and animation skills (portable copies)**. Keep the `--copy` installation mode; a generic update command may recreate symlinks instead of portable project files. You can inspect the installed list with `npx skills list` in a Node.js environment.
