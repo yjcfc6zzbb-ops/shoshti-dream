@@ -724,7 +724,7 @@ resize();make();start();addEventListener('resize',()=>{resize();make();start()},
 <style>
 /* Final chapter: Dawn Valley — lightweight Canvas 2D scene */
 .dawn-chapter{position:relative;min-height:112svh;min-height:112dvh;overflow:hidden;display:grid;place-items:center;isolation:isolate;background:#11182c}
-#dawnCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#dawnCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated; image-rendering:crisp-edges}
 .dawn-vignette{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#11182c22 0%,transparent 35%,#11101c22 72%,#09091288 100%)}
 .dawn-copy{position:absolute;z-index:2;top:calc(8% + env(safe-area-inset-top));left:7%;right:7%;text-align:center;text-shadow:0 3px 22px #182039aa;pointer-events:none}
 .dawn-copy .art-kicker{color:#ffe2c4;letter-spacing:.25em}
@@ -742,50 +742,63 @@ resize();make();start();addEventListener('resize',()=>{resize();make();start()},
   <h2>حين يبدأ الضوء من جديد</h2>
   <p>وبعد كل سماء بعيدة… يطلع فجر جديد<br>وتصحى الأرض على ألوان ما كانت مبينة بالليل</p>
  </div>
- <div class="dawn-foot">A NEW LIGHT · A QUIET BEGINNING</div>
-</section>
-<script>
+ <div class="dawn-<script>
 (()=>{'use strict';
 const host=document.getElementById('dawnChapter'),canvas=document.getElementById('dawnCanvas');
 if(!host||!canvas)return;
-const ctx=canvas.getContext('2d');if(!ctx)return;
+const ctx=canvas.getContext('2d',{alpha:false});if(!ctx)return;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let w=0,h=0,dpr=1,raf=0,visible=false,startAt=0;
-const rand=(a,b)=>a+Math.random()*(b-a);
-const motes=Array.from({length:48},()=>({x:Math.random(),y:rand(.35,.95),r:rand(.7,2),phase:rand(0,6.28),speed:rand(.12,.38)}));
-const flowers=Array.from({length:34},(_,i)=>({x:(i+.5)/34+rand(-.012,.012),y:rand(.78,.96),s:rand(3,8),h:rand(330,355),phase:rand(0,6.28)}));
-function resize(){const r=host.getBoundingClientRect();w=r.width;h=r.height;dpr=Math.min(devicePixelRatio||1,innerWidth<600?1.25:1.6);canvas.width=Math.max(1,Math.round(w*dpr));canvas.height=Math.max(1,Math.round(h*dpr));ctx.setTransform(dpr,0,0,dpr,0,0);draw(0)}
-function poly(points,color){ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(points[0][0],points[0][1]);for(let i=1;i<points.length;i++)ctx.lineTo(points[i][0],points[i][1]);ctx.closePath();ctx.fill()}
+let w=0,h=0,raf=0,visible=false,origin=0,last=0,elapsed=0;
+const block=4;
+const clouds=[{x:.12,y:.25,s:1.1,v:.012},{x:.58,y:.19,s:.8,v:.008},{x:.82,y:.31,s:1.3,v:.01}];
+const fireflies=Array.from({length:38},(_,i)=>({x:((i*37)%97)/100,y:.55+((i*19)%39)/100,p:i*1.73,v:.3+(i%5)*.09}));
+const blooms=Array.from({length:44},(_,i)=>({x:((i*29)%97)/100,y:.83+((i*13)%15)/100,phase:i*1.2,color:i%3}));
+function resize(){const r=host.getBoundingClientRect();w=Math.max(1,Math.ceil(r.width/block));h=Math.max(1,Math.ceil(r.height/block));canvas.width=w;canvas.height=h;ctx.imageSmoothingEnabled=false;draw(elapsed)}
+function rect(x,y,ww,hh,color){ctx.fillStyle=color;ctx.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(ww)),Math.max(1,Math.round(hh)))}
+function polygon(points,color){ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(Math.round(points[0][0]),Math.round(points[0][1]));for(let i=1;i<points.length;i++)ctx.lineTo(Math.round(points[i][0]),Math.round(points[i][1]));ctx.closePath();ctx.fill()}
+function cloud(x,y,s){const k=s;const color='#d79a9d';rect(x,y,13*k,3*k,color);rect(x+3*k,y-2*k,7*k,2*k,color);rect(x+16*k,y+1*k,5*k,2*k,'#a97991');rect(x+4*k,y+3*k,16*k,1*k,'#f0b6a7')}
 function draw(t){
- const c=ctx,W=w,H=h;if(!W||!H)return;
- const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#202b50');g.addColorStop(.32,'#71506d');g.addColorStop(.57,'#e39a91');g.addColorStop(.76,'#f2c49b');g.addColorStop(1,'#253b3d');c.fillStyle=g;c.fillRect(0,0,W,H);
- // Dawn glow and rising sun.
- const sx=W*.72,sy=H*.43,glow=c.createRadialGradient(sx,sy,2,sx,sy,W*.48);glow.addColorStop(0,'#fff5cfcc');glow.addColorStop(.12,'#ffd9a866');glow.addColorStop(.42,'#f8b9a022');glow.addColorStop(1,'#f8b9a000');c.fillStyle=glow;c.fillRect(0,0,W,H);
- const sunR=Math.min(W,H)*.075;c.fillStyle='#ffe8bf';c.beginPath();c.arc(sx,sy,sunR,0,Math.PI*2);c.fill();
- // Distant layered mountain silhouettes.
- poly([[0,H*.65],[W*.12,H*.48],[W*.25,H*.62],[W*.42,H*.43],[W*.57,H*.62],[W*.75,H*.47],[W,H*.64],[W,H],[0,H]],'#3d4960');
- poly([[0,H*.72],[W*.18,H*.59],[W*.32,H*.69],[W*.52,H*.54],[W*.7,H*.7],[W*.88,H*.56],[W,H*.68],[W,H],[0,H]],'#293e4a');
- poly([[0,H*.79],[W*.18,H*.7],[W*.36,H*.78],[W*.57,H*.66],[W*.76,H*.8],[W,H*.69],[W,H],[0,H]],'#1c3439');
- // A winding river catches the sunrise.
- c.beginPath();c.moveTo(W*.47,H);c.bezierCurveTo(W*.62,H*.88,W*.33,H*.83,W*.52,H*.72);c.bezierCurveTo(W*.66,H*.64,W*.55,H*.61,W*.67,H*.58);c.lineTo(W*.76,H*.58);c.bezierCurveTo(W*.63,H*.67,W*.78,H*.72,W*.58,H*.83);c.bezierCurveTo(W*.45,H*.91,W*.58,H*.95,W*.53,H);c.closePath();c.fillStyle='#e9b9a7';c.globalAlpha=.72;c.fill();c.globalAlpha=1;
- c.strokeStyle='#ffe9c7';c.lineWidth=2;c.globalAlpha=.52;c.beginPath();c.moveTo(W*.57,H*.96);c.bezierCurveTo(W*.62,H*.88,W*.43,H*.84,W*.57,H*.75);c.stroke();c.globalAlpha=1;
- // River glints.
- for(let i=0;i<24;i++){const y=H*(.69+i*.011),x=W*(.55+Math.sin(i*.7+t*.15)*(.018+i*.0007));c.globalAlpha=.18+.2*Math.sin(t*1.2+i);c.fillStyle='#fff0cf';c.fillRect(x,y,rand(8,22),1.2)}c.globalAlpha=1;
- // Foreground grasses and flower silhouettes.
- for(let i=0;i<95;i++){const x=(i*47)%W,y=H*(.83+(i%13)*.012),lean=Math.sin(i*2.1+t*.5)*5;c.strokeStyle=i%3?'#345247':'#61745a';c.lineWidth=1.3;c.beginPath();c.moveTo(x,y+12);c.quadraticCurveTo(x+lean,y+3,x+lean*1.5,y-9-(i%5)*2);c.stroke()}
- flowers.forEach((f,i)=>{const x=f.x*W,y=f.y*H+Math.sin(t*.8+f.phase)*2;c.strokeStyle='#52694f';c.lineWidth=1.2;c.beginPath();c.moveTo(x,y+12);c.lineTo(x,y-2);c.stroke();for(let k=0;k<5;k++){const a=k*Math.PI*2/5+t*.08;c.fillStyle='hsla('+f.h+',75%,83%,.9)';c.beginPath();c.ellipse(x+Math.cos(a)*f.s*.75,y-3+Math.sin(a)*f.s*.75,f.s*.52,f.s*.8,a,0,Math.PI*2);c.fill()}c.fillStyle='#f7d58e';c.fillRect(x-1.5,y-4,3,3)});
- // Fireflies and drifting dawn dust.
- motes.forEach((m,i)=>{const x=m.x*W+Math.sin(t*m.speed+m.phase)*13,y=m.y*H+Math.cos(t*m.speed*.7+m.phase)*8;c.globalAlpha=.28+.55*(.5+.5*Math.sin(t*1.5+m.phase));c.fillStyle=i%4?'#ffe6ae':'#fff7d8';c.shadowBlur=8;c.shadowColor='#ffe5a8';c.beginPath();c.arc(x,y,m.r,0,Math.PI*2);c.fill()});c.shadowBlur=0;c.globalAlpha=1;
- // Two tiny butterflies cross the glowing air.
- for(let i=0;i<7;i++){const x=((i*.19+t*.018)%1.12-.06)*W,y=H*(.48+(i%3)*.065+Math.sin(t*.7+i)*.018),s=2.2+(i%3)*.55;c.fillStyle=i%2?'#ffe4dc':'#fff0bd';c.globalAlpha=.8;c.beginPath();c.ellipse(x-s,y,s,s*.65,Math.sin(t*3+i)*.3,0,Math.PI*2);c.ellipse(x+s,y,s,s*.65,-Math.sin(t*3+i)*.3,0,Math.PI*2);c.fill();c.globalAlpha=1}
+ const W=w,H=h;if(!W||!H)return;
+ // Dithered, stepped dawn sky.
+ const sky=['#202b50','#293454','#3c3b5b','#604566','#89536e','#b76d7b','#d98c88','#e9ad91','#f0c59b'];
+ for(let y=0;y<H;y++){const q=y/H;rect(0,y,W,1,sky[Math.min(sky.length-1,Math.floor(q*(sky.length-1)))]);}
+ // Pixel sun rises and brightens.
+ const sunX=Math.round(W*.73),sunY=Math.round(H*(.47-.035*Math.sin(t*.22)));
+ for(let r=8;r>=1;r--){rect(sunX-r*3,sunY-r*3,r*6,r*6,['#7b526e55','#a9687a77','#d78a8c88','#f1b69a99','#ffe0ae'][Math.min(4,Math.floor((8-r)/2))])}
+ rect(sunX-5,sunY-5,10,10,'#ffe9bd');rect(sunX-4,sunY-6,8,1,'#fff4d9');
+ // Drifting pixel clouds.
+ clouds.forEach((cl,i)=>{const x=((cl.x+t*cl.v)%1.25)*W-W*.08;cloud(x,cl.y*H,cl.s);});
+ // Far mountains, with stepped snowy highlights.
+ polygon([[0,H*.59],[W*.12,H*.37],[W*.2,H*.51],[W*.37,H*.31],[W*.5,H*.53],[W*.7,H*.35],[W*.83,H*.5],[W,H*.39],[W,H],[0,H]],'#596078');
+ polygon([[W*.12,H*.37],[W*.16,H*.43],[W*.2,H*.51],[W*.37,H*.31],[W*.42,H*.4],[W*.37,H*.36],[W*.32,H*.4]],'#9a8190');
+ polygon([[0,H*.68],[W*.17,H*.52],[W*.31,H*.65],[W*.5,H*.47],[W*.66,H*.64],[W*.84,H*.49],[W,H*.62],[W,H],[0,H]],'#3e5360');
+ polygon([[0,H*.78],[W*.2,H*.66],[W*.36,H*.75],[W*.57,H*.61],[W*.75,H*.76],[W,H*.64],[W,H],[0,H]],'#29474a');
+ // Pixel pine silhouettes.
+ for(let i=0;i<11;i++){const x=(i*W/10+Math.sin(i*9)*2)|0,y=H*(.65+(i%3)*.035),hh=H*(.08+(i%4)*.012);rect(x,y,2,hh,'#1c3539');for(let k=0;k<4;k++)polygon([[x-5+k,y+hh*.2*k],[x+1,y+hh*.2*k-5],[x+7-k,y+hh*.2*k]],'#1b3c3b')}
+ // Winding river built from blocky bends.
+ polygon([[W*.46,H],[W*.51,H*.88],[W*.43,H*.81],[W*.49,H*.74],[W*.59,H*.68],[W*.55,H*.63],[W*.69,H*.59],[W*.78,H*.61],[W*.64,H*.67],[W*.68,H*.72],[W*.55,H*.8],[W*.61,H*.88],[W*.56,H]],'#d99e9a');
+ polygon([[W*.49,H],[W*.53,H*.89],[W*.47,H*.82],[W*.53,H*.75],[W*.61,H*.69],[W*.59,H*.66],[W*.68,H*.62],[W*.71,H*.63],[W*.62,H*.69],[W*.64,H*.73],[W*.53,H*.81],[W*.58,H*.9],[W*.54,H]],'#f6c7a7');
+ for(let i=0;i<18;i++){const yy=Math.floor(H*(.68+i*.014)),xx=Math.floor(W*(.59+Math.sin(i*.8+t*.7)*.035));rect(xx,yy,3+(i%4)*2,1,'#fff0c5')}
+ // Foreground pixel grass and flowers.
+ for(let i=0;i<Math.ceil(W/2);i++){const x=(i*7)%W,y=H*(.86+(i%7)*.018),s=Math.sin(t*1.8+i)*1.5;rect(x+s,y,1,3+(i%3),'#38594b');}
+ blooms.forEach((f,i)=>{const x=f.x*W+Math.sin(t*1.4+f.phase)*1.1,y=f.y*H;const petal=f.color===0?'#f7c4d0':f.color===1?'#fff0c5':'#eaa9c5';rect(x,y-2,2,2,petal);rect(x-2,y,2,2,petal);rect(x+2,y,2,2,petal);rect(x,y+2,2,2,petal);rect(x,y,2,2,'#f8d77f');rect(x,y+3,1,5,'#63815b')});
+ // Floating fireflies: pixel sparks, not smooth circles.
+ fireflies.forEach((f,i)=>{const x=((f.x+Math.sin(t*f.v+f.p)*.018)*W)|0,y=((f.y+Math.cos(t*f.v*.7+f.p)*.012)*H)|0;if(Math.sin(t*2+f.p)>.05){rect(x,y,1,1,'#fff0b2');if(i%4===0)rect(x-1,y,3,1,'#f7d99a66')}});
+ // Tiny block-wing butterflies drift across the valley.
+ for(let i=0;i<8;i++){const x=(((i*.16+t*.014)%1.12-.06)*W)|0,y=(H*(.49+(i%3)*.055+Math.sin(t*.8+i)*.018))|0;const wing=i%2?'#ffe0df':'#fff0bf';rect(x-2,y-1,2,2,wing);rect(x+1,y-1,2,2,wing);rect(x-1,y,1,2,'#4d3d54');rect(x+1,y,1,2,'#4d3d54')}
+ // A few pixel stars fade as the dawn grows.
+ for(let i=0;i<26;i++){const x=(i*31)%W,y=(i*17)%(H*.42);if(Math.sin(t*.4+i)>-.3)rect(x,y,1,1,'#fff0d088')}
 }
-function frame(now){raf=0;if(!visible)return;if(!startAt)startAt=now;draw((now-startAt)/1000);if(!reduced)raf=requestAnimationFrame(frame)}
-function start(){if(!visible)return;if(reduced){draw(0);return}if(!raf){startAt=0;raf=requestAnimationFrame(frame)}}
+function frame(now){raf=0;if(!visible)return;if(!origin)origin=now;const dt=Math.min(.05,(now-last)/1000||0);last=now;elapsed+=dt;draw(elapsed);if(!reduced)raf=requestAnimationFrame(frame)}
+function start(){if(!visible)return;if(reduced){draw(elapsed);return}if(!raf){origin=0;last=0;raf=requestAnimationFrame(frame)}}
 function stop(){if(raf)cancelAnimationFrame(raf);raf=0}
 const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)start();else stop()},{threshold:.01});observer.observe(host);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else{visible=host.getBoundingClientRect().bottom>0&&host.getBoundingClientRect().top<innerHeight;start()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else{const r=host.getBoundingClientRect();visible=r.bottom>0&&r.top<innerHeight;start()}});
 addEventListener('resize',()=>{resize();if(visible)start()},{passive:true});
 addEventListener('pagehide',()=>{stop();observer.disconnect()},{once:true});
+resize();
+})();
+</script>r.disconnect()},{once:true});
 resize();
 })();
 </script>
