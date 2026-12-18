@@ -488,11 +488,11 @@ setup();
 .butterfly-finale{position:relative;min-height:100svh;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 48%,#241b3e 0%,#101326 52%,#080a16 100%);isolation:isolate}
 .butterfly-finale:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 0 24%,#05071288 100%);pointer-events:none}
 #flockCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
-.flock-copy{position:relative;z-index:2;text-align:center;padding:32px 22px;pointer-events:none;text-shadow:0 3px 22px #050712}
+.flock-copy{position:absolute;z-index:2;top:5%;left:0;right:0;text-align:center;padding:24px 18px;pointer-events:none;text-shadow:0 3px 22px #050712}
 .flock-copy .art-kicker{color:#e8c4e9}
-.flock-copy h2{font:400 clamp(34px,8vw,58px)/1.35 Amiri,serif;color:#fff0f7;margin:12px 0}
-.flock-copy p{font:12px/2 Cairo,sans-serif;color:#e0d9ef;max-width:31em;margin:auto}
-.flock-hint{display:block;margin-top:28px;color:#cbb9e8;font:8px ui-monospace,monospace;letter-spacing:.18em}
+.flock-copy h2{font:400 clamp(29px,7vw,50px)/1.25 Amiri,serif;color:#fff0f7;margin:12px 0}
+.flock-copy p{font:11px/1.8 Cairo,sans-serif;color:#e0d9ef;max-width:31em;margin:auto}
+.flock-hint{display:block;margin-top:14px;color:#cbb9e8;font:8px ui-monospace,monospace;letter-spacing:.18em}
 .flock-glow{position:absolute;width:38vw;height:38vw;max-width:340px;max-height:340px;border-radius:50%;background:#b78bff12;filter:blur(38px);pointer-events:none}
 @media(prefers-reduced-motion:reduce){.flock-hint{display:none}}
 </style>
@@ -512,32 +512,39 @@ const canvas=document.getElementById('flockCanvas'),host=document.getElementById
 if(!ctx)return;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mobile=matchMedia('(max-width:700px)').matches;
-let w=0,h=0,dpr=1,raf=0,last=0,visible=true;
+let w=0,h=0,dpr=1,raf=0,last=0,visible=true,elapsed=0;
 const pointer={x:-9999,y:-9999,active:false};
-const count=reduced?0:(mobile?34:62),agents=[];
+const count=reduced?0:(mobile?112:210),agents=[];
 const rand=(a,b)=>a+Math.random()*(b-a);
-function resize(){const r=host.getBoundingClientRect();w=r.width;h=r.height;dpr=Math.min(devicePixelRatio||1,mobile?1.25:1.6);canvas.width=Math.max(1,Math.round(w*dpr));canvas.height=Math.max(1,Math.round(h*dpr));ctx.setTransform(dpr,0,0,dpr,0,0)}
-function make(){agents.length=0;for(let i=0;i<count;i++){const a=rand(0,Math.PI*2),v=rand(.35,1.2);agents.push({x:rand(0,w),y:rand(0,h),vx:Math.cos(a)*v,vy:Math.sin(a)*v,phase:rand(0,6.28),size:rand(3.2,6.3),hue:rand(265,325)})}}
-function butterfly(a,t){const flap=.28+Math.abs(Math.sin(t*5+a.phase))*.72,s=a.size;ctx.save();ctx.translate(a.x,a.y);ctx.rotate(Math.atan2(a.vy,a.vx)*.25);ctx.globalAlpha=.78;ctx.shadowBlur=13;ctx.shadowColor='hsla('+a.hue+',95%,76%,.8)';ctx.fillStyle='hsla('+a.hue+',90%,78%,.9)';ctx.beginPath();ctx.ellipse(-s*.65,-s*.55,s*.78,s*flap,Math.sin(t+a.phase)*.22,0,Math.PI*2);ctx.ellipse(s*.65,-s*.55,s*.78,s*flap,-Math.sin(t+a.phase)*.22,0,Math.PI*2);ctx.ellipse(-s*.45,s*.48,s*.58,s*flap*.72,-.4,0,Math.PI*2);ctx.ellipse(s*.45,s*.48,s*.58,s*flap*.72,.4,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='#fff4ff';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(0,-s*.7);ctx.lineTo(0,s*.9);ctx.stroke();ctx.restore()}
-function frame(now){raf=0;if(!visible)return;const t=now*.001,dt=Math.min(2,(now-last)/16.67||1);last=now;ctx.clearRect(0,0,w,h);
-if(!reduced){for(let i=0;i<agents.length;i++){const a=agents[i];let sx=0,sy=0,ax=0,ay=0,cx=0,cy=0,n=0,near=0;
-for(let j=0;j<agents.length;j++){if(i===j)continue;const b=agents[j],dx=b.x-a.x,dy=b.y-a.y,dist2=dx*dx+dy*dy;if(dist2<105*105){sx+=b.vx;sy+=b.vy;cx+=b.x;cy+=b.y;n++}if(dist2<25*25&&dist2>.01){ax-=dx/dist2;ay-=dy/dist2;near++}}
-if(n){a.vx+=(sx/n-a.vx)*.012*dt;a.vy+=(sy/n-a.vy)*.012*dt;a.vx+=(cx/n-a.x)*.00017*dt;a.vy+=(cy/n-a.y)*.00017*dt}
-a.vx+=ax*.055*dt;a.vy+=ay*.055*dt;
-const homeX=w*.5+Math.sin(t*.22+a.phase)*w*.24,homeY=h*.5+Math.cos(t*.19+a.phase*1.3)*h*.23;
-a.vx+=(homeX-a.x)*.00010*dt;a.vy+=(homeY-a.y)*.00010*dt;
-if(pointer.active){const dx=a.x-pointer.x,dy=a.y-pointer.y,dist=Math.hypot(dx,dy);if(dist<145&&dist>1){const force=(145-dist)/145*.11;a.vx+=dx/dist*force*dt;a.vy+=dy/dist*force*dt}}
-a.vx+=Math.sin(t*.8+a.phase)*.008*dt;a.vy+=Math.cos(t*.7+a.phase)*.008*dt;
-const speed=Math.hypot(a.vx,a.vy),max=1.65;if(speed>max){a.vx=a.vx/speed*max;a.vy=a.vy/speed*max}
-a.x+=a.vx*dt;a.y+=a.vy*dt;
-if(a.x< -20)a.x=w+20;if(a.x>w+20)a.x=-20;if(a.y< -20)a.y=h+20;if(a.y>h+20)a.y=-20;
+function resize(){const r=host.getBoundingClientRect();w=r.width;h=r.height;dpr=Math.min(devicePixelRatio||1,mobile?1.15:1.5);canvas.width=Math.max(1,Math.round(w*dpr));canvas.height=Math.max(1,Math.round(h*dpr));ctx.setTransform(dpr,0,0,dpr,0,0)}
+function heartPoint(i,total){
+ const golden=2.399963229728653,angle=i*golden,rad=Math.sqrt((i+.5)/total);
+ const t=angle, x=16*Math.pow(Math.sin(t),3);
+ const y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+ return {x:w*.5+(x/18)*Math.min(w*.37,h*.62)*rad,y:h*.60-(y/17)*Math.min(w*.31,h*.43)*rad};
 }
-for(const a of agents)butterfly(a,t);
+function make(){agents.length=0;for(let i=0;i<count;i++){const a=rand(0,Math.PI*2),v=rand(.2,.9),target=heartPoint(i,count);agents.push({x:rand(0,w),y:rand(0,h),vx:Math.cos(a)*v,vy:Math.sin(a)*v,phase:rand(0,6.28),size:rand(mobile?2.3:2.8,mobile?4.2:5.1),hue:rand(270,325),tx:target.x,ty:target.y})}}
+function butterfly(a,t){const flap=.22+Math.abs(Math.sin(t*7+a.phase))*.78,s=a.size;ctx.save();ctx.translate(a.x,a.y);ctx.rotate(Math.atan2(a.vy,a.vx)*.22);ctx.globalAlpha=.9;ctx.shadowBlur=10;ctx.shadowColor='hsla('+a.hue+',100%,78%,.95)';ctx.fillStyle='hsla('+a.hue+',95%,79%,.95)';ctx.beginPath();ctx.ellipse(-s*.66,-s*.5,s*.8,s*flap,Math.sin(t+a.phase)*.2,0,Math.PI*2);ctx.ellipse(s*.66,-s*.5,s*.8,s*flap,-Math.sin(t+a.phase)*.2,0,Math.PI*2);ctx.ellipse(-s*.43,s*.45,s*.58,s*flap*.68,-.4,0,Math.PI*2);ctx.ellipse(s*.43,s*.45,s*.58,s*flap*.68,.4,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='#fff5ff';ctx.lineWidth=.65;ctx.beginPath();ctx.moveTo(0,-s*.7);ctx.lineTo(0,s*.85);ctx.stroke();ctx.restore()}
+function frame(now){raf=0;if(!visible)return;const t=now*.001,dt=Math.min(1.8,(now-last)/16.67||1);last=now;elapsed+=dt;ctx.clearRect(0,0,w,h);
+if(!reduced){
+ for(let i=0;i<agents.length;i++){const a=agents[i];let sx=0,sy=0,ax=0,ay=0,n=0;
+  for(let j=0;j<agents.length;j++){if(i===j)continue;const b=agents[j],dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy;if(d2<72*72){sx+=b.vx;sy+=b.vy;n++}if(d2<22*22&&d2>.01){ax-=dx/d2;ay-=dy/d2}}
+  if(n){a.vx+=(sx/n-a.vx)*.009*dt;a.vy+=(sy/n-a.vy)*.009*dt}
+  a.vx+=ax*.045*dt;a.vy+=ay*.045*dt;
+  // The flock gradually locks into a filled heart silhouette.
+  const gather=Math.min(1,Math.max(0,(elapsed-35)/95));
+  const tx=a.tx+Math.sin(t*1.1+a.phase)*2.8,ty=a.ty+Math.cos(t*1.25+a.phase)*2.8;
+  a.vx+=(tx-a.x)*(.0007+gather*.010)*dt;a.vy+=(ty-a.y)*(.0007+gather*.010)*dt;
+  a.vx+=Math.sin(t*1.3+a.phase)*.012*dt;a.vy+=Math.cos(t*1.1+a.phase)*.012*dt;
+  if(pointer.active){const dx=a.x-pointer.x,dy=a.y-pointer.y,d=Math.hypot(dx,dy);if(d<105&&d>1){const f=(105-d)/105*.13;a.vx+=dx/d*f*dt;a.vy+=dy/d*f*dt}}
+  const speed=Math.hypot(a.vx,a.vy),max=mobile?2.2:2.7;if(speed>max){a.vx=a.vx/speed*max;a.vy=a.vy/speed*max}
+  a.x+=a.vx*dt;a.y+=a.vy*dt;
+ }
+ for(const a of agents)butterfly(a,t);
 }
-// faint floating lights
-for(let i=0;i<22;i++){const x=(i*83+Math.sin(t*.3+i)*24)%Math.max(1,w),y=(i*47+Math.cos(t*.25+i)*18)%Math.max(1,h);ctx.globalAlpha=.18+.2*Math.sin(t+i);ctx.fillStyle='#f5d8ff';ctx.fillRect(x,y,1.5,1.5)}ctx.globalAlpha=1;
+for(let i=0;i<26;i++){const x=(i*83+Math.sin(t*.3+i)*24)%Math.max(1,w),y=(i*47+Math.cos(t*.25+i)*18)%Math.max(1,h);ctx.globalAlpha=.16+.18*Math.sin(t+i);ctx.fillStyle='#f5d8ff';ctx.fillRect(x,y,1.5,1.5)}ctx.globalAlpha=1;
 if(!reduced)raf=requestAnimationFrame(frame)}
-function start(){if(!raf&&visible&&!reduced)raf=requestAnimationFrame(frame);else if(reduced){ctx.clearRect(0,0,w,h);}}
+function start(){if(!raf&&visible&&!reduced)raf=requestAnimationFrame(frame);else if(reduced)ctx.clearRect(0,0,w,h)}
 function stop(){if(raf)cancelAnimationFrame(raf);raf=0}
 function point(e){const r=canvas.getBoundingClientRect();pointer.x=e.clientX-r.left;pointer.y=e.clientY-r.top;pointer.active=true}
 canvas.addEventListener('pointermove',point,{passive:true});canvas.addEventListener('pointerleave',()=>{pointer.active=false},{passive:true});canvas.addEventListener('pointerdown',point,{passive:true});
