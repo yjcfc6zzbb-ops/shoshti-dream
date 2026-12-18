@@ -856,4 +856,42 @@ resize();
 <script type="module" src="https://www.ascii-magic.com/ascii/ascii.js"></script>
 
 
+
+<style>
+/* A tiny playful nudge when the page is scrolled too quickly */
+.scroll-playful-note{position:fixed;z-index:9999;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100vw - 32px);padding:12px 19px;border:1px solid #e8c99d66;border-radius:999px;background:linear-gradient(135deg,#2b1929f2,#17111ff2);box-shadow:0 12px 38px #0008,inset 0 1px #ffffff18;color:#fff0e8;font:600 13px/1.7 Cairo, sans-serif;text-align:center;pointer-events:none;opacity:0;visibility:hidden;transform:translate(-50%,16px) scale(.96);transition:opacity .28s ease,transform .28s ease,visibility .28s;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.scroll-playful-note.is-visible{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1)}
+@media(max-width:420px){.scroll-playful-note{font-size:12px;padding:10px 15px;bottom:calc(16px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){.scroll-playful-note{transition:none}}
+</style>
+<div class="scroll-playful-note" id="scrollPlayfulNote" role="status" aria-live="polite" aria-atomic="true">هيييه شوي شوي يا مشاكستي 😂❤️</div>
+<script>
+(()=>{'use strict';
+ const note=document.getElementById('scrollPlayfulNote');
+ if(!note)return;
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let lastY=window.scrollY,lastTime=performance.now(),lastDirection=0,directionDistance=0,directionStartedAt=0,lastShown=-Infinity,hideTimer=0;
+ const show=()=>{
+  const now=performance.now();
+  if(now-lastShown<7500)return;
+  lastShown=now;note.classList.add('is-visible');
+  clearTimeout(hideTimer);
+  hideTimer=setTimeout(()=>note.classList.remove('is-visible'),2600);
+ };
+ window.addEventListener('scroll',()=>{
+  const now=performance.now(),y=window.scrollY,delta=y-lastY,dt=Math.max(8,now-lastTime),direction=Math.sign(delta),speed=Math.abs(delta)/dt*1000;
+  if(direction){
+   const quickReverse=direction!==lastDirection&&lastDirection!==0&&now-directionStartedAt<950&&directionDistance>105;
+   if(direction!==lastDirection){directionDistance=Math.abs(delta);directionStartedAt=now;}
+   else directionDistance+=Math.abs(delta);
+   // Fast momentum scroll, or a quick down-then-up / up-then-down gesture.
+   if(speed>1550||quickReverse)show();
+   lastDirection=direction;
+  }
+  lastY=y;lastTime=now;
+ },{passive:true});
+ if(reduced)note.style.transition='none';
+})();
+</script>
+
 </body></html>
