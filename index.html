@@ -742,7 +742,9 @@ resize();make();start();addEventListener('resize',()=>{resize();make();start()},
   <h2>حين يبدأ الضوء من جديد</h2>
   <p>وبعد كل سماء بعيدة… يطلع فجر جديد<br>وتصحى الأرض على ألوان ما كانت مبينة بالليل</p>
  </div>
- <div class="dawn-<script>
+ <div class="dawn-foot">A NEW DAY BEGINS</div>
+</section>
+<script>
 (()=>{'use strict';
 const host=document.getElementById('dawnChapter'),canvas=document.getElementById('dawnCanvas');
 if(!host||!canvas)return;
@@ -796,9 +798,6 @@ const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersect
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else{const r=host.getBoundingClientRect();visible=r.bottom>0&&r.top<innerHeight;start()}});
 addEventListener('resize',()=>{resize();if(visible)start()},{passive:true});
 addEventListener('pagehide',()=>{stop();observer.disconnect()},{once:true});
-resize();
-})();
-</script>r.disconnect()},{once:true});
 resize();
 })();
 </script>
