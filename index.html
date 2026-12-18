@@ -430,106 +430,160 @@ function pixelStar(c,x,y,s,color){
 }
 function night(o){
  pixelScene(o,(c,C,R,p)=>{
-  // Deep cobalt sky, painted in stepped bands rather than a flat gradient.
-  const sky=['#07132d','#0a1b39','#10294b','#153653','#1a405d','#204b65','#28546b'];
-  for(let y=0;y<R;y++){const k=Math.min(sky.length-1,Math.floor(y/R*sky.length));rect(c,0,y,C,1,sky[k])}
   const reveal=(a,b)=>ease((p-a)/(b-a));
-  // Broad, interlocking currents of blue and turquoise paint.
-  const bands=[
-   [.05,.33,.27,.09,'#285b79'],[.27,.24,.22,.075,'#356b88'],
-   [.53,.34,.27,.085,'#245b7b'],[.78,.43,.18,.07,'#2b6680'],
-   [.15,.53,.20,.06,'#1b4668'],[.62,.17,.18,.055,'#386d88']
+  // A richer, hand-painted ultramarine atmosphere with layered pigment.
+  const sky=['#06132e','#091a39','#0d2344','#12304e','#173b58','#1d465f','#244f66','#2a586c'];
+  for(let y=0;y<R;y++){
+   const k=Math.min(sky.length-1,Math.floor(y/R*sky.length));
+   rect(c,0,y,C,1,sky[k]);
+  }
+  // Fine horizontal pigment strokes create a textured painted sky.
+  const pigment=reveal(.01,.32);
+  for(let i=0;i<360*pigment;i++){
+   const x=(i*47)%C,y=Math.floor((i*29)%Math.max(1,R*.65));
+   const w=2+(i*7%11);
+   rect(c,x,y,w,1,i%5===0?'#315d78':i%3===0?'#244d6b':'#183d5d');
+  }
+  // Long, flowing currents of paint sweep around the sky.
+  const currents=[
+   [0.28,0.29,0.20,0.13,0.0,'#477b91'],
+   [0.67,0.34,0.23,0.14,1.3,'#3c718b'],
+   [0.48,0.16,0.16,0.075,2.2,'#4c7890'],
+   [0.87,0.20,0.11,0.075,0.6,'#477b8c'],
+   [0.15,0.48,0.13,0.065,2.8,'#315f7c'],
+   [0.55,0.51,0.17,0.07,1.8,'#326786']
   ];
-  bands.forEach((s,j)=>{const a=reveal(.015+j*.025,.42+j*.025);if(!a)return;
-   for(let i=0;i<240*a;i++){const t=i/240,ang=t*Math.PI*5+j*.9;
-    const x=s[0]*C+Math.cos(ang)*s[2]*C*(.18+.82*t);
-    const y=s[1]*R+Math.sin(ang)*s[3]*R*(.2+.8*t);
-    rect(c,x,y,2+(i%9===0?2:0),1,i%7===0?'#8db7b5':s[4]);
+  currents.forEach((s,j)=>{
+   const a=reveal(.025+j*.025,.52+j*.025);
+   for(let i=0;i<Math.floor(420*a);i++){
+    const t=i/420,ang=t*Math.PI*7+s[4];
+    const rad=.12+.88*t;
+    const x=s[0]*C+Math.cos(ang)*s[2]*C*rad;
+    const y=s[1]*R+Math.sin(ang)*s[3]*R*rad;
+    rect(c,x,y,2+(i%17===0?2:0),1,i%9===0?'#a4c4bf':i%6===0?'#d6c47f':s[5]);
    }
   });
-  // Signature great spiral: many short, curved, overlapping brush marks.
-  const spirals=[
-   [C*.30,R*.29,C*.17,R*.115,'#e2c66f','#739eb0'],
-   [C*.66,R*.35,C*.20,R*.12,'#6eabc0','#e4ca78'],
-   [C*.49,R*.17,C*.13,R*.075,'#d8bd68','#5c9ab5'],
-   [C*.86,R*.22,C*.105,R*.07,'#85b9c2','#e5c975'],
-   [C*.16,R*.47,C*.105,R*.06,'#d9c77c','#5286a1'],
-   [C*.52,R*.50,C*.15,R*.065,'#4e88a6','#d8c47c']
+  // Great whirling cloud formations, built from broken curved brush strokes.
+  const swirls=[
+   [C*.31,R*.30,C*.155,R*.105,'#d9c47d','#6c9db0'],
+   [C*.67,R*.35,C*.19,R*.115,'#6ea8bc','#e1ca83'],
+   [C*.49,R*.17,C*.125,R*.065,'#d5bd70','#6397b0'],
+   [C*.86,R*.22,C*.10,R*.065,'#80b4bd','#e2c979'],
+   [C*.16,R*.48,C*.10,R*.055,'#d9c77e','#588ca5'],
+   [C*.53,R*.50,C*.145,R*.06,'#528eaa','#d8c47b']
   ];
-  spirals.forEach((s,j)=>{const a=reveal(.04+j*.045,.48+j*.035);if(a<=0)return;
-   const count=Math.floor(520*a);
-   for(let i=0;i<count;i++){const t=i/520,ang=t*Math.PI*7+j*.73;
-    const rad=.10+.90*t,x=s[0]+Math.cos(ang)*s[2]*rad,y=s[1]+Math.sin(ang)*s[3]*rad;
-    const col=i%11<2?s[4]:i%5===0?s[5]:(j%2?'#4f88a5':'#d2bd75');
-    rect(c,x,y,2+(i%13===0?2:0),1,col);
+  swirls.forEach((s,j)=>{
+   const a=reveal(.04+j*.04,.58+j*.035);
+   for(let i=0;i<Math.floor(700*a);i++){
+    const t=i/700,ang=t*Math.PI*8+j*.7,rad=.08+.92*t;
+    const x=s[0]+Math.cos(ang)*s[2]*rad;
+    const y=s[1]+Math.sin(ang)*s[3]*rad;
+    const col=i%19<3?s[4]:i%7===0?s[5]:j%2?'#477f9d':'#c8b875';
+    rect(c,x,y,2+(i%23===0?2:0),1,col);
    }
-   // Broken bright accents make the spiral read as separate brush dabs.
-   for(let i=0;i<55*a;i++){const t=i/55,ang=t*Math.PI*7+j*.73;
-    const x=s[0]+Math.cos(ang)*s[2]*(.1+.9*t),y=s[1]+Math.sin(ang)*s[3]*(.1+.9*t);
-    rect(c,x-1,y-1,3,2,i%2?'#f3dc91':'#a8c9c1');
+   // Small separated highlights make each curl feel like painted impasto.
+   for(let i=0;i<75*a;i++){
+    const t=i/75,ang=t*Math.PI*8+j*.7,rad=.08+.92*t;
+    rect(c,s[0]+Math.cos(ang)*s[2]*rad-1,s[1]+Math.sin(ang)*s[3]*rad-1,3,2,i%3?'#a8c7c2':'#f0d991');
    }
   });
-  // Moon halo built from concentric square-edged rings, then a luminous crescent.
+  // A luminous crescent moon with a broad, soft square-pixel halo.
   const moon=reveal(.08,.30),mx=Math.floor(C*.82),my=Math.floor(R*.19);
   if(moon){
-   for(let ring=10;ring>=1;ring--){const radius=ring*1.5;
-    for(let a=0;a<48;a++){const ang=a*Math.PI/24;
-     if(a%3!==0)rect(c,mx+Math.cos(ang)*radius,my+Math.sin(ang)*radius,1,1,ring>6?'#6d8190':ring>3?'#b39c70':'#e7d18b');
+   for(let ring=14;ring>=1;ring--){
+    const radius=ring*1.35;
+    for(let a=0;a<64;a++){
+     const ang=a*Math.PI/32;
+     if(a%3!==0)rect(c,mx+Math.cos(ang)*radius,my+Math.sin(ang)*radius,1,1,ring>9?'#536f86':ring>5?'#8d987f':ring>2?'#c2ad78':'#f0d995');
     }
    }
-   for(let yy=-6;yy<=6;yy++)for(let xx=-6;xx<=6;xx++)if(xx*xx+yy*yy<43)rect(c,mx+xx,my+yy,1,1,'#f5d985');
-   for(let yy=-5;yy<=5;yy++)for(let xx=-2;xx<=6;xx++)if((xx-3)*(xx-3)+yy*yy<27)rect(c,mx+xx,my+yy,1,1,'#173958');
-   rect(c,mx-2,my-3,2,1,'#fff0b4');rect(c,mx-4,my+1,2,1,'#fff0b4');
+   for(let yy=-7;yy<=7;yy++)for(let xx=-7;xx<=7;xx++)if(xx*xx+yy*yy<58)rect(c,mx+xx,my+yy,1,1,'#f6df9c');
+   for(let yy=-6;yy<=6;yy++)for(let xx=-2;xx<=7;xx++)if((xx-4)*(xx-4)+yy*yy<34)rect(c,mx+xx,my+yy,1,1,'#102b48');
+   rect(c,mx-2,my-4,3,1,'#fff4c9');rect(c,mx-5,my,2,1,'#fff0b7');rect(c,mx-1,my+4,3,1,'#e8d18c');
   }
-  // Stars and the Milky Way are now rendered by the Python-generated transparent SVG overlay.
-  // Low, wind-swept clouds echo the curved sky strokes.
-  const clouds=reveal(.22,.53);
-  for(let j=0;j<5;j++){const cx=C*(.12+j*.19),cy=R*(.56+(j%2)*.045);
-   for(let i=0;i<90*clouds;i++){const t=i/90,ang=t*Math.PI*2.2;
-    rect(c,cx+Math.cos(ang)*(5+t*9),cy+Math.sin(ang)*(1+t*2),2,1,j%2?'#477c96':'#315f7e');
+  // The transparent starfield overlay supplies the fine stars and Milky Way.
+  // Curled low clouds echo the movement of the upper sky.
+  const clouds=reveal(.20,.55);
+  for(let j=0;j<7;j++){
+   const cx=C*(.06+j*.145),cy=R*(.57+(j%3)*.035);
+   for(let i=0;i<Math.floor(120*clouds);i++){
+    const t=i/120,ang=t*Math.PI*2.4+j*.4;
+    const x=cx+Math.cos(ang)*(5+t*13),y=cy+Math.sin(ang)*(1+t*3);
+    rect(c,x,y,2+(i%8===0?2:0),1,j%2?'#477c96':'#315f7e');
    }
   }
-  // Layered blue hills and dark foreground.
-  const hills=reveal(.42,.68);
+  // Distant rolling hills: several overlapping silhouettes and rim-light.
+  const hills=reveal(.40,.70);
   if(hills){
    for(let x=0;x<C;x++){
-    const y1=Math.floor(R*.69+Math.sin(x*.10)*2+Math.sin(x*.035)*4);
-    const y2=Math.floor(R*.77+Math.sin(x*.075+2)*3);
-    rect(c,x,y1,1,R-y1,'#294d68');rect(c,x,y1,1,2,'#527b87');
-    rect(c,x,y2,1,R-y2,'#172e48');
+    const y1=Math.floor(R*.68+Math.sin(x*.075)*3+Math.sin(x*.027)*6);
+    const y2=Math.floor(R*.76+Math.sin(x*.052+2)*4+Math.sin(x*.019)*3);
+    const y3=Math.floor(R*.84+Math.sin(x*.09+1)*2);
+    rect(c,x,y1,1,R-y1,'#294e69');rect(c,x,y1,1,2,'#628493');
+    rect(c,x,y2,1,R-y2,'#1d3a55');rect(c,x,y2,1,1,'#385f74');
+    rect(c,x,y3,1,R-y3,'#132b43');
+   }
+   for(let i=0;i<100;i++){
+    const x=(i*31)%C,y=Math.floor(R*(.70+(i%9)*.012));
+    rect(c,x,y,2+(i%4),1,i%2?'#52788a':'#355d76');
    }
   }
-  // Village: varied houses, stepped roofs, chimneys, doors and glowing windows.
-  const town=reveal(.54,.78);
-  if(town){const base=Math.floor(R*.88);
-   for(let i=0;i<17;i++){const x=Math.floor(i*C/17),w=3+(i%3),hh=5+(i*7%10),y=base-hh;
-    const wall=['#29364b','#354056','#202f46','#465064'][i%4];
-    rect(c,x,y,w,hh,wall);rect(c,x-1,y-2,w+2,2,'#17253b');
-    rect(c,x+1,y-3,Math.max(1,w-2),1,'#9b786d');
-    if(i%3===0)rect(c,x+w-1,y-5,1,4,'#18283d');
-    rect(c,x+1,y+2,1,2,i%2?'#f1d58b':'#d7bd82');
-    if(w>3)rect(c,x+w-2,y+2,1,2,'#e6c77f');
+  // Village with varied rooflines, chimneys, doors and warm windows.
+  const town=reveal(.52,.79);
+  if(town){
+   const base=Math.floor(R*.89);
+   for(let i=0;i<23;i++){
+    const x=Math.floor(i*C/23),w=3+(i%4),hh=5+(i*7%12),y=base-hh;
+    const wall=['#29384c','#39445a','#202f46','#465064','#34435a'][i%5];
+    rect(c,x,y,w,hh,wall);
+    // stepped gables and roof highlights
+    rect(c,x-1,y-2,w+2,2,'#17283e');
+    rect(c,x,y-3,Math.max(1,w-1),1,i%2?'#a17d78':'#6d7180');
+    if(i%3===0){rect(c,x+w-1,y-6,1,4,'#192a40');rect(c,x+w-2,y-6,2,1,'#7f7779');}
+    if(i%4===1)rect(c,x+1,y-4,1,2,'#b08b77');
+    rect(c,x+1,y+2,1,2,i%2?'#f3d88f':'#d7bd82');
+    if(w>4)rect(c,x+w-2,y+3,1,2,'#e6c77f');
     rect(c,x+Math.floor(w/2),base-3,1,3,'#101d31');
    }
-   // Small church and steeple silhouette.
-   const ch=Math.floor(C*.58);rect(c,ch,base-15,7,15,'#17263d');rect(c,ch-2,base-17,11,2,'#182940');
-   rect(c,ch+2,base-21,3,4,'#182940');rect(c,ch+3,base-24,1,3,'#182940');
-   rect(c,ch+3,base-11,1,2,'#f4d68a');
+   // The village church rises above the rooftops.
+   const ch=Math.floor(C*.58);
+   rect(c,ch,base-17,8,17,'#17263d');rect(c,ch-2,base-19,12,2,'#182940');
+   rect(c,ch+2,base-24,4,5,'#182940');rect(c,ch+3,base-28,2,4,'#182940');
+   rect(c,ch+3,base-32,1,4,'#182940');rect(c,ch+1,base-30,5,1,'#182940');
+   rect(c,ch+3,base-12,2,3,'#f4d68a');
   }
-  // Cypress tree: tapered, irregular silhouette with moonlit edges.
-  const tree=reveal(.65,.88);
-  if(tree){const tx=Math.floor(C*.15),top=Math.floor(R*.22),base=R;
-   for(let y=top;y<base;y++){const t=(y-top)/(base-top),width=Math.max(1,Math.floor(t*11));
-    rect(c,tx-Math.floor(width/2),y,width,1,'#0a1a2b');
-    if(y%4===0){rect(c,tx-Math.floor(width/2)-2,y,2,2,'#132d42');rect(c,tx+Math.floor(width/2),y,2,1,'#10283d')}
+  // Cypress: tall, irregular, flame-like silhouette with blue-green lit edges.
+  const tree=reveal(.62,.88);
+  if(tree){
+   const tx=Math.floor(C*.15),top=Math.floor(R*.16),base=R;
+   for(let y=top;y<base;y++){
+    const t=(y-top)/(base-top);
+    const taper=Math.sin(t*Math.PI*.88);
+    const width=Math.max(1,Math.floor(2+taper*13));
+    const sway=Math.sin(t*5)*2;
+    rect(c,tx+sway-Math.floor(width/2),y,width,1,'#091a2b');
+    if(y%3===0){
+     rect(c,tx+sway-Math.floor(width/2)-2,y,2,2,'#18384a');
+     rect(c,tx+sway+Math.floor(width/2),y,2,1,'#102d40');
+    }
    }
-   pixelLine(c,tx,Math.floor(R*.36),tx-7,Math.floor(R*.49),'#0a1a2b',2);
-   pixelLine(c,tx,Math.floor(R*.45),tx+7,Math.floor(R*.58),'#0a1a2b',2);
-   pixelLine(c,tx-1,Math.floor(R*.63),tx-9,Math.floor(R*.70),'#0a1a2b',2);
+   pixelLine(c,tx,Math.floor(R*.35),tx-8,Math.floor(R*.48),'#0a1a2b',2);
+   pixelLine(c,tx,Math.floor(R*.44),tx+8,Math.floor(R*.57),'#0a1a2b',2);
+   pixelLine(c,tx-1,Math.floor(R*.61),tx-10,Math.floor(R*.70),'#0a1a2b',2);
+   pixelLine(c,tx+1,Math.floor(R*.72),tx+9,Math.floor(R*.79),'#0a1a2b',2);
   }
-  // Final foreground brush marks and tiny lit windows.
-  const finish=reveal(.78,.98);
-  if(finish){for(let i=0;i<90*finish;i++){const x=(i*23)%C,y=Math.floor(R*.91+(i%7));rect(c,x,y,2+(i%4),1,i%2?'#203a52':'#31546a')}}
+  // Foreground pigment strokes and a few warm reflections anchor the composition.
+  const finish=reveal(.76,.98);
+  if(finish){
+   for(let i=0;i<150*finish;i++){
+    const x=(i*23)%C,y=Math.floor(R*.91+(i%9));
+    rect(c,x,y,2+(i%5),1,i%3===0?'#6a776e':i%2?'#203a52':'#31546a');
+   }
+   for(let i=0;i<30*finish;i++){
+    const x=(i*37)%C,y=Math.floor(R*.88+(i%4));
+    rect(c,x,y,1,1,'#e0bd79');
+   }
+  }
  });
 }
 function sakura(o){
