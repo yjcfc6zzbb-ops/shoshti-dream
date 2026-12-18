@@ -183,7 +183,13 @@ function init(){
 }
 
 function replay(){
-  if(!flower||!window.gsap)return;
+  if(!flower)return;
+  if(reduced||!window.gsap){
+    if(timeline)timeline.kill();
+    flower.scale.setScalar(1);
+    petals.forEach(p=>{p.pivot.scale.setScalar(1);p.pivot.rotation.z=p.baseZ;p.pivot.rotation.x=p.baseX;});
+    return;
+  }
   if(timeline)timeline.kill();
   timeline=gsap.timeline({defaults:{ease:'power3.out'}});
   flower.scale.setScalar(.001);
