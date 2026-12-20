@@ -57,7 +57,7 @@ footer{border-top:1px solid var(--line);padding:28px 20px;text-align:center;colo
 "use strict";
 const $=s=>document.querySelector(s);
 const particleScenes=[
-{id:1,title:"زهرة من الضوء",name:"BLOOM / RED SPIDER LILY",sub:"A FLOWER UNFOLDING IN THE DARK",kind:"particle",shape:"flower",color:"#ff557b",code:"for petal in petals:\n    angle = petal.index * golden_angle\n    bloom = ease_out_cubic(progress)\n    emit_particles(petal, angle, bloom)\n    reflect_on_water(petal.position)"},
+{id:1,title:"زهرة من الضوء",name:"BLOOM / RED SPIDER LILY",sub:"A FLOWER UNFOLDING IN THE DARK",kind:"particle",shape:"flower",color:"#ff557b",code:"import numpy as np\nfrom lily_geometry import SpiderLily\n\nlily = SpiderLily(petals=6, filaments=18)\nfor frame in animation:\n    progress = frame / total_frames\n    bloom = ease_out_cubic(progress)\n    for petal in lily.petals:\n        theta = petal.angle + sway(frame)\n        curve = bezier_petal(theta, bloom)\n        emit_glowing_particles(curve)\n    draw_stamens(lily.filaments)\n    reflect_on_water(lily, distortion=0.04)\n    dissolve_to_stardust(progress)"},
 {id:2,title:"فراشة مجرّية",name:"COSMIC BUTTERFLY",sub:"WINGS FORMED FROM DUST",kind:"particle",shape:"butterfly",color:"#83d7f1",code:"for particle in wing_particles:\n    x = sin(t) * wing_curve(particle)\n    y = particle.offset\n    glow(particle, color='ice_blue')\n    drift_into_stars(particle)"},
 {id:3,title:"شجرة الأمنيات",name:"WISH TREE / GOLD",sub:"BRANCHES GROW INTO THE NIGHT",kind:"particle",shape:"tree",color:"#e8c58d",code:"def grow_branch(origin, angle, length):\n    draw_branch(origin, angle, length)\n    if length > threshold:\n        grow_branch(tip, angle - spread, length * .72)\n        grow_branch(tip, angle + spread, length * .72)\n    release_golden_leaves()"},
 {id:4,title:"قلب من نجوم",name:"HEART / CONSTELLATION",sub:"A HEART MADE OF A THOUSAND POINTS",kind:"particle",shape:"heart",color:"#ff668b",code:"for p in heart_cloud:\n    target = heart_curve(p.angle)\n    p.position = lerp(p.position, target, spring)\n    p.glow = pulse(time)\n    draw_reflection(p.position)"},
@@ -358,7 +358,7 @@ function animateParticles(now=performance.now()){if(!active||active.kind!=="part
   if(active.shape==="flower"&&i%47===0){ctx.globalAlpha=.45;ctx.strokeStyle="#ffb1bd";ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+Math.sin(t+i)*8,p.y-12);ctx.stroke()}
  }ctx.shadowBlur=0;ctx.globalAlpha=1;
  if(active.shape!=="flower"&&(active.shape==="tree"||active.shape==="heart")){ctx.globalAlpha=.18;ctx.strokeStyle=color;ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(w*.5,h*.58);ctx.lineTo(w*.5,h*.9);ctx.stroke();ctx.globalAlpha=1}
- drawWater(w,h,t,color);raf=requestAnimationFrame(animateParticles)}
+ const codePanel=$("#codeSample").parentElement;if(active.shape==="flower"&&codePanel.scrollHeight>codePanel.clientHeight){const span=codePanel.scrollHeight-codePanel.clientHeight,position=(t*9)%(span*2);codePanel.scrollTop=position<=span?position:span*2-position}drawWater(w,h,t,color);raf=requestAnimationFrame(animateParticles)}
 function drawWater(w,h,t,color){
  const horizon=h*.72;ctx.save();ctx.beginPath();ctx.rect(0,horizon,w,h-horizon);ctx.clip();
  const wash=ctx.createLinearGradient(0,horizon,0,h);wash.addColorStop(0,"#321326aa");wash.addColorStop(.28,"#160d1d");wash.addColorStop(1,"#030307");ctx.fillStyle=wash;ctx.fillRect(0,horizon,w,h-horizon);
