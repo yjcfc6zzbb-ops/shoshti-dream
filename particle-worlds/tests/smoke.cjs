@@ -1,0 +1,16 @@
+const fs = require("node:fs");
+const assert = require("node:assert/strict");
+const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
+const script = html.match(/<script>([\\s\\S]*?)<\\/script>/);
+assert.ok(script, "main script exists");
+new Function(script[1]);
+const particle = script[1].match(/const particleScenes=\\[([\\s\\S]*?)\\];/);
+const ascii = script[1].match(/const asciiScenes=\\[([\\s\\S]*?)\\];/);
+assert.ok(particle && ascii, "both scene catalogs exist");
+assert.equal((particle[1].match(/\\bid:\\s*\\d+/g)||[]).length, 10, "10 particle scenes");
+assert.equal((ascii[1].match(/\\bid:\\s*\\d+/g)||[]).length, 10, "10 ASCII scenes");
+assert.match(script[1], /active\\.id===20\\?1:active\\.id\\+1/, "next wraps after scene 20");
+assert.match(script[1], /canvas\\.width!==pw\\|\\|canvas\\.height!==ph/, "canvas dimensions only reset on change");
+assert.match(script[1], /if\\(!resizeObserver&&"ResizeObserver"in window\\)/, "single observer is created only when absent");
+assert.match(script[1], /function closeScene\\(\\)[\\s\\S]*?resizeObserver=null/, "close disconnects observer");
+console.log("PASS: syntax, 10+10 catalogs, navigation, guarded canvas sizing, observer lifecycle, cleanup");
