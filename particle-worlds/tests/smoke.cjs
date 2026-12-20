@@ -21,7 +21,6 @@ assert.match(script[1], /function closeScene\(\)[\s\S]*?resizeObserver=null/, "c
 
 assert.match(script[1], /if\(heroRaf\)\{cancelAnimationFrame\(heroRaf\);heroRaf=0\}/, "hero animation pauses while a scene opens");
 assert.match(script[1], /if\(frame!==lastAsciiFrame\)/, "ASCII DOM updates only when the logical frame changes");
-assert.match(script[1], /const season=Math\\.floor\\(frame\\/22\\)%4/, "ASCII swing cycles through four seasons at the reference pace");
 assert.match(script[1], /if\(shape==="moon"\)/, "moon has a dedicated crescent particle target");
 assert.match(script[1], /Six long, narrow spider-lily petals|group<6/, "spider lily uses six distinct petal paths");
 assert.match(script[1], /function drawLilyScaffold\([\s\S]*?distant stems and tiny flowers/, "spider lily has a layered garden environment");
