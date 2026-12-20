@@ -46,6 +46,7 @@ const server = http.createServer((req, res) => {
       assert(canvasState.width > 0 && canvasState.height > 0 && canvasState.cssWidth > 0 && canvasState.cssHeight > 0,
         "particle scene " + (i + 1) + " has a sized canvas");
       await page.locator("#stage").screenshot({ path: "test-results/particle-" + String(i + 1).padStart(2, "0") + ".png" });
+      if (i === 0) await page.locator("#modal").screenshot({ path: "test-results/particle-01-full-modal.png" });
       await page.locator("#closeModal").click();
     }
 
