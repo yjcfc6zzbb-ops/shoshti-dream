@@ -29,3 +29,5 @@ The site is a static page. Publish the `particle-worlds` folder as its own Pages
 ## Notes
 
 The browser version uses Canvas 2D for live particle effects and carefully spaced monospace ASCII layouts. The Python script is a separate terminal preview / ASCII study tool. The visible code panel in the browser is an illustrative source excerpt, not a live Python interpreter.
+
+Cloudflare Pages preview project: `shosho-particle-worlds`.
