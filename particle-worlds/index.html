@@ -200,7 +200,7 @@ function makeCard(scene){
 }
 particleScenes.forEach(s=>$("#particleGrid").appendChild(makeCard(s)));
 asciiScenes.forEach(s=>$("#asciiGrid").appendChild(makeCard(s)));
-let active=null,raf=0,heroRaf=0,start=0,particles=[],ctx=null,canvas=null,resizeObserver=null;
+let active=null,raf=0,heroRaf=0,start=0,particles=[],ctx=null,canvas=null,resizeObserver=null,lastAsciiFrame=-1;
 const modal=$("#modal"),asciiStage=$("#asciiStage"),asciiOutput=$("#asciiOutput");
 function openScene(id){
  const scene=all.find(s=>s.id===id);if(!scene)return;
