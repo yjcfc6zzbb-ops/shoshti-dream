@@ -170,7 +170,7 @@ def render(name: str, frame: int) -> str:
     elif name == "rose" and frame % 2:
         lines[0] = "                      *  ."
     elif name == "swing":
-        season = (frame // 22) % 4
+        season = (frame // 8) % 4
         glyph = ("✿", "❧", "❄", "✦")[season]
         wave = ("≈", "∿", "≈", "~")[season]
         lines = [line.replace("✿❧❄✦"[0], glyph) for line in lines]
