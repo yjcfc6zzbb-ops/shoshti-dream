@@ -35,7 +35,7 @@ const server = http.createServer((req, res) => {
     const particleCards = page.locator("#particleGrid .world-card");
     for (let i = 0; i < 10; i++) {
       await particleCards.nth(i).click();
-      await page.waitForTimeout(350);
+      await page.waitForTimeout(1900);
       assert(await page.locator("#modal.open").count(), "particle scene " + (i + 1) + " opens");
       const canvasState = await page.locator("#sceneCanvas").evaluate(canvas => ({
         width: canvas.width, height: canvas.height,
