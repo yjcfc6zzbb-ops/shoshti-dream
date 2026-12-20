@@ -387,7 +387,7 @@ function animateAscii(){if(!active||active.kind!=="ascii")return;const frame=Mat
   if(season===1){for(let k=0;k<4;k++){const row=2+(frame*3+k*5)%13,col=4+(frame*7+k*11)%48;if(lines[row])lines[row]=lines[row].slice(0,col)+"❧"+lines[row].slice(col+1)}}
   if(season===2){for(let k=0;k<10;k++){const row=1+(frame*5+k*3)%23,col=2+(frame*13+k*7)%55;if(lines[row])lines[row]=lines[row].slice(0,col)+"❄"+lines[row].slice(col+1)}}
   if(season===3&&frame%2===0){lines[0]="  ✦      .         ✧       .       ✦"}
-  const sway=Math.sin(frame*.16),backslash=String.fromCharCode(92),leanA=sway>0?"/":backslash,leanB=sway>0?backslash:"/";for(let row=9;row<24;row++){const chars=lines[row].split(""),a=chars.indexOf("|",4),b=chars.indexOf("|",a+1);if(a>=0)chars[a]=leanA;if(b>=0)chars[b]=leanB;lines[row]=chars.join("")}if(lines[25])lines[25]=sway>0?" ||                   "+backslash+"_________/":" ||                   /_________"+backslash;
+  const sway=Math.sin(frame*.16),backslash=String.fromCharCode(92),leanA=sway>0?"╱":backslash,leanB=sway>0?backslash:"╱";for(let row=9;row<29;row++){const chars=lines[row].split(""),a=chars.indexOf("│",4),b=chars.indexOf("│",a+1);if(a>=0)chars[a]=leanA;if(b>=0)chars[b]=leanB;lines[row]=chars.join("")}if(lines[29])lines[29]=sway>0?"     ║                            ╱╰╰╰╰╰╰╰╰╰╰╰╰╰╰╲":"     ║                            ╲╰╰╰╰╰╰╰╰╰╰╰╰╰╰╱";
  }
  if(active.shape==="rain")lines=lines.map((line,i)=>i<13?line.replace(/[:|.]/g,(m,j)=>((j+frame+i)%5===0?"/":m)):line);
  if(active.shape==="ocean")lines=lines.map((line,i)=>i>0?line.replace(/[~∿]/g,(m,j)=>((j+frame)%4===0?"∿":m)):line);
