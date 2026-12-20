@@ -37,10 +37,10 @@ footer{border-top:1px solid var(--line);padding:28px 20px;text-align:center;colo
 <main>
 <section class="intro"><h2>اختاري عالمك يا شوشتي</h2><p>مشاهد مرسومة بالحركة والضوء والرموز — افتحي أي عالم وخليه يتكوّن قدام عيونك.</p></section>
 <section class="catalog">
-<div class="section-top"><h3>01 — PARTICLE WORLDS</h3><span>01 / 05 · LIVE CANVAS</span></div>
+<div class="section-top"><h3>01 — PARTICLE WORLDS</h3><span>01–10 / 20 · LIVE CANVAS</span></div>
 <div class="grid" id="particleGrid"></div>
 <section class="ascii-section">
-<div class="section-top"><h3>02 — BLACK ASCII WORLDS</h3><span>06 / 10 · MONOSPACE ART</span></div>
+<div class="section-top"><h3>02 — BLACK ASCII WORLDS</h3><span>11–20 / 20 · MONOSPACE ART</span></div>
 <div class="grid" id="asciiGrid"></div>
 </section>
 </section>
@@ -61,7 +61,12 @@ const particleScenes=[
 {id:2,title:"فراشة مجرّية",name:"COSMIC BUTTERFLY",sub:"WINGS FORMED FROM DUST",kind:"particle",shape:"butterfly",color:"#83d7f1",code:"for particle in wing_particles:\n    x = sin(t) * wing_curve(particle)\n    y = particle.offset\n    glow(particle, color='ice_blue')\n    drift_into_stars(particle)"},
 {id:3,title:"شجرة الأمنيات",name:"WISH TREE / GOLD",sub:"BRANCHES GROW INTO THE NIGHT",kind:"particle",shape:"tree",color:"#e8c58d",code:"def grow_branch(origin, angle, length):\n    draw_branch(origin, angle, length)\n    if length > threshold:\n        grow_branch(tip, angle - spread, length * .72)\n        grow_branch(tip, angle + spread, length * .72)\n    release_golden_leaves()"},
 {id:4,title:"قلب من نجوم",name:"HEART / CONSTELLATION",sub:"A HEART MADE OF A THOUSAND POINTS",kind:"particle",shape:"heart",color:"#ff668b",code:"for p in heart_cloud:\n    target = heart_curve(p.angle)\n    p.position = lerp(p.position, target, spring)\n    p.glow = pulse(time)\n    draw_reflection(p.position)"},
-{id:5,title:"قمر فوق الماء",name:"MOONRISE / SILVER",sub:"MOONLIGHT BREATHING ON WATER",kind:"particle",shape:"moon",color:"#c6d8f4",code:"moon = sample_circle(radius, phase)\nfor star in sky:\n    twinkle(star, time)\nfor ripple in water:\n    reflect(moon, ripple, distortion)\n    ripple.expand()"}
+{id:5,title:"قمر فوق الماء",name:"MOONRISE / SILVER",sub:"MOONLIGHT BREATHING ON WATER",kind:"particle",shape:"moon",color:"#c6d8f4",code:"moon = sample_circle(radius, phase)\nfor star in sky:\n    twinkle(star, time)\nfor ripple in water:\n    reflect(moon, ripple, distortion)\n    ripple.expand()"},
+{id:6,title:"وردة مخملية",name:"VELVET ROSE",sub:"A rose opening from drifting light",kind:"particle",shape:"rose",color:"#eaa0bf",code:"petals.open(ease(progress))"},
+{id:7,title:"مجرة شوشو",name:"SHOSHO NEBULA",sub:"A spiral galaxy turning in deep space",kind:"particle",shape:"galaxy",color:"#b99aff",code:"stars.orbit(center, speed)"},
+{id:8,title:"سرب طيور",name:"BIRDS AT DUSK",sub:"A flock crosses the fading horizon",kind:"particle",shape:"birds",color:"#d5c8ed",code:"flock.follow(formation_path)"},
+{id:9,title:"ألعاب سماوية",name:"CELESTIAL FIREWORKS",sub:"Light blooms and falls like summer rain",kind:"particle",shape:"fireworks",color:"#ffd28c",code:"sparks.expand(); sparks.fade()"},
+{id:10,title:"اسم شوشو",name:"SHOSHO IN LIGHT",sub:"Her name gathers from drifting stardust",kind:"particle",shape:"name",color:"#f5b7d0",code:"form_letters('SHOSHO', particles=True)"},
 ];
 const asciiScenes=[
 {id:6,title:"وردة ASCII",name:"ASCII / ROSE",sub:"A BLOOM DRAWN CHARACTER BY CHARACTER",kind:"ascii",shape:"rose",color:"#e9b7d3"},
@@ -69,6 +74,12 @@ const asciiScenes=[
 {id:8,title:"قطة ASCII",name:"ASCII / LITTLE CAT",sub:"A QUIET FRIEND IN THE DARK",kind:"ascii",shape:"cat",color:"#d6d5e9"},
 {id:9,title:"مجرة ASCII",name:"ASCII / GALAXY",sub:"A UNIVERSE MADE OF SYMBOLS",kind:"ascii",shape:"galaxy",color:"#a9d6ed"},
 {id:10,title:"مطر الحروف",name:"ASCII / LETTER RAIN",sub:"LETTERS FALL, THEN SPELL SHOSHO",kind:"ascii",shape:"rain",color:"#9ce5c3"}
+,
+{id:11,title:"أرجوحة تحت الصفصاف",name:"THE WILLOW SWING",sub:"A quiet swing beside the lake",kind:"ascii",shape:"swing",color:"#d5c4e8"},
+{id:12,title:"قلب صغير",name:"A HEART FOR YOU",sub:"A heart made from carefully spaced glyphs",kind:"ascii",shape:"heart",color:"#f2a9c5"},
+{id:13,title:"قلعة القمر",name:"MOONLIT CASTLE",sub:"A castle watches the sleeping valley",kind:"ascii",shape:"castle",color:"#d9c7ef"},
+{id:14,title:"موج البحر",name:"OCEAN AT NIGHT",sub:"Waves move beneath a field of stars",kind:"ascii",shape:"ocean",color:"#9ed6e8"},
+{id:15,title:"بيت دافئ",name:"THE LITTLE HOME",sub:"A window glows in the winter night",kind:"ascii",shape:"house",color:"#e9c99a"}
 ];
 const asciiArt={
 rose:[
@@ -168,6 +179,12 @@ rain:[
 "   S H O S H O",
 "  ~~~~~~~~~~~~~~~"
 ]
+,
+swing:["       .                 .       *","          _/\\_","       _/     \\____","     _/   .        \\___","    /  .     .         \\","   /_____________________\\","       ||          ||","       ||    ___   ||","       ||   /   \\  ||"," ~~~~~~||~~~~~~~~~~~~~~~~~~~~","  ~~~~~~~~~~~~~~~~~~~~~~~~~~~"],
+heart:["      .-******-.   .-******-.","    .'        '.'        '.","   /                       \\","  ;                         ;","   \\                       /","    '.                   .'","      '-.             .-'","         '-.       .-'","            '-----'"],
+castle:["              |>>","      |>>     |     <<|","   ___|_______|_______|___","  |  _    _       _    _ |","  |_|_|__|_|_____|_|__|_|_|","  |      |  ___  |      |","  |______|_|___|_|______|"," /_______________________\\"],
+ocean:["    *        .       *"," ~~~~~ ~~~~~ ~~~~~ ~~~~~","   ~~~~~~~ ~~~~~~~~"," ~~~~ ~~~~~~~ ~~~~~~~~","    ~~~~~ ~~~~~~~~ ~~~~"," ~~~~~~~~~~~~~~~~~~~~~~","   ~~~~~~~ ~~~~~~~~"," ~~~~~~~~~~~~~~~~~~~~~~"],
+house:["       /\\","      /  \\","     /____\\","    /|    |\\","   /_|____|_\\","   |  _  _  |","   | | || | |","   | |____| |","   |________|","  /__________\\"]
 };
 const all=[...particleScenes,...asciiScenes];
 function makeCard(scene){
