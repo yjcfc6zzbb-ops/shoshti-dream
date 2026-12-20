@@ -261,10 +261,10 @@ function targetFor(shape,i,n,t,w,h){
   const group=i%12,idx=Math.floor(i/12),u2=(idx%Math.ceil(n/12))/Math.ceil(n/12);
   if(group<6){
    const pet=group,ang=pet*Math.PI/3-Math.PI/2;
-   const along=u2,reach=124,curveX=12+along*reach+Math.sin(along*Math.PI)*9;
-   const width=Math.sin(along*Math.PI)*10+1.1;
-   const curveY=Math.sin(along*Math.PI*1.1)*width-Math.pow(along,2)*7;
-   const off=Math.sin(idx*17.31)*width*.55;
+   const along=u2,reach=126,curveX=9+along*reach+Math.sin(along*Math.PI)*13;
+   const width=Math.pow(Math.sin(along*Math.PI),.72)*12+1;
+   const curveY=Math.sin(along*Math.PI*1.08)*25-Math.pow(along,2)*19;
+   const off=Math.sin(idx*17.31)*width*.62;
    const xx=curveX,yy=curveY+off;
    return{x:cx+(xx*Math.cos(ang)-yy*Math.sin(ang))*S*.94,y:h*.405+(xx*Math.sin(ang)+yy*Math.cos(ang))*S*.94};
   }
@@ -287,28 +287,34 @@ function targetFor(shape,i,n,t,w,h){
  }
  if(shape==="heart"){const p=heartPoint(a),fill=Math.sqrt(v);return{x:cx+p.x*2.9*S*fill,y:cy+p.y*2.9*S*fill}}
  if(shape==="moon"){
-  const ang=u*Math.PI*2,outer=82,inner=68;
-  const onOuter=(i%5)!==0;
-  const rr=onOuter?outer:inner;
-  return{x:cx+Math.cos(ang)*rr*S,y:cy+Math.sin(ang)*rr*S};
+  let xx=0,yy=0;
+  for(let k=0;k<16;k++){
+   const uu=(u+k*.137)%1,vv=(v+k*.271)%1,rr=Math.sqrt(vv)*78,ang=uu*Math.PI*2;
+   xx=Math.cos(ang)*rr;yy=Math.sin(ang)*rr;
+   if((xx-31)*(xx-31)+yy*yy>65*65)break;
+  }
+  return{x:cx+xx*S,y:cy+yy*S};
  }
  if(shape==="rose"){
-  const layer=i%8,turn=Math.floor(i/8),z=(turn%Math.ceil(n/8))/Math.ceil(n/8);
-  const ang=layer*Math.PI/4+z*1.8+t*.025,rr=(12+z*74)*S;
-  return{x:cx+Math.cos(ang)*rr,y:cy+Math.sin(ang)*rr*.72};
+  const ang=u*Math.PI*2+t*.018,petal=Math.abs(Math.sin(2.5*ang)),rr=(12+18*petal+34*Math.pow(petal,2))*S;
+  const inner=1+.08*Math.sin(ang*5+t);
+  return{x:cx+Math.cos(ang)*rr*inner,y:cy+Math.sin(ang)*rr*.78*inner};
  }
  if(shape==="galaxy"){
   const arm=i%5,rr=Math.sqrt(u)*Math.min(w,h)*.43,ang=rr*.052+arm*Math.PI*2/5+t*.12;
   return{x:cx+Math.cos(ang)*rr,y:cy+Math.sin(ang)*rr*.64};
  }
  if(shape==="birds"){
-  const bird=Math.floor(i/28)%7,feather=i%28,wing=feather/27-.5,flap=Math.sin(t*4+bird)*.18;
-  return{x:cx+(bird-3)*Math.min(w,h)*.105+wing*36*S,y:cy+Math.sin(t*1.5+bird)*17*S+(Math.abs(wing)*32+flap*22)*S};
+  const bird=Math.floor(i/48)%7,local=i%48,half=local<24?0:1,q=(local%24)/23,wing=half===0?q:1-q,flap=Math.sin(t*4+bird)*.16;
+  const span=48*S,baseX=cx+(bird-3)*Math.min(w,h)*.105;
+  const lift=Math.sin(wing*Math.PI)*30*S+Math.sin(t*1.5+bird)*8*S;
+  const body=local%24===0?0:Math.sin(wing*Math.PI)*3*S;
+  return{x:baseX+(half===0?1:-1)*wing*span*.48,y:cy+Math.sin(t*1.5+bird)*13*S-lift+flap*18*S+body};
  }
  if(shape==="fireworks"){
-  const burst=Math.floor(i/130)%5,local=i%130,ang=local/130*Math.PI*2+burst*.35;
-  const pulse=.75+.25*Math.sin(t*3+burst),rr=(10+Math.sqrt((local%37)/37)*Math.min(w,h)*(.16+burst*.035))*pulse;
-  const bx=cx+Math.cos(burst*1.3)*Math.min(w,h)*.18,by=h*.32+Math.sin(burst*2)*Math.min(w,h)*.13;
+  const burst=Math.floor(i/156)%5,local=i%156,ray=local%26,band=Math.floor(local/26),ang=ray/26*Math.PI*2+burst*.31;
+  const pulse=.82+.18*Math.sin(t*3.2+burst),rr=(16+band*8+Math.sin(ray*2.4)*2)*S*pulse;
+  const bx=cx+Math.cos(burst*1.3)*Math.min(w,h)*.19,by=h*.31+Math.sin(burst*2)*Math.min(w,h)*.13;
   return{x:bx+Math.cos(ang)*rr,y:by+Math.sin(ang)*rr};
  }
  if(shape==="name"){
