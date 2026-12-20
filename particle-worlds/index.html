@@ -346,7 +346,7 @@ function animateParticles(now=performance.now()){if(!active||active.kind!=="part
  // atmospheric star field
  for(let i=0;i<180;i++){const x=(i*83.17%w),y=(i*47.31%h);ctx.globalAlpha=.12+.35*(.5+.5*Math.sin(t*.7+i));ctx.fillStyle=i%7===0?"#ffb6c8":"#fff";ctx.fillRect(x,y,i%13===0?1.8:1,i%13===0?1.8:1)}ctx.globalAlpha=1;
  if(active.shape==="flower")drawLilyScaffold(w,h,t);
- const color=active.color,cycle=(t%18)/18,forming=Math.min(1,Math.max(0,(cycle-.06)*2.15)),dissolve=cycle>.78?Math.min(1,(cycle-.78)/.16):0;
+ const color=active.color,cycle=(t%15)/15,forming=Math.min(1,Math.max(0,(cycle-.06)*2.15)),dissolve=cycle>.78?Math.min(1,(cycle-.78)/.16):0;
  for(let i=0;i<particles.length;i++){const p=particles[i],target=targetFor(active.shape,i,particles.length,t,w,h);let tx=target.x,ty=target.y;
   if(active.shape==="butterfly"){tx+=Math.sin(t*2.4+p.phase)*5;ty+=Math.sin(t*4+p.phase)*4}
   if(active.shape==="tree")tx+=Math.sin(t+p.seed)*2;
@@ -366,13 +366,13 @@ function drawWater(w,h,t,color){const horizon=active&&active.shape==="flower"?h*
 let lastAsciiFrame=-1;
 function animateAscii(){if(!active||active.kind!=="ascii")return;const frame=Math.floor((performance.now()-start)/360);if(frame!==lastAsciiFrame){lastAsciiFrame=frame;let lines=asciiArt[active.shape].slice(),sceneColor=active.color;
  if(active.shape==="swing"){
-  const season=Math.floor(frame/22)%4;sceneColor=["#b6d9a7","#e8a06b","#d9eafa","#cbb9e8"][season];
+  const season=Math.floor(frame/15)%4;sceneColor=["#b6d9a7","#e8a06b","#d9eafa","#cbb9e8"][season];
   const leaves=["✿","❧","❄","✦"][season],water=["≈","∿","≈","~"][season];
   lines=lines.map((line,i)=>{if(i<15)return line.replace(/[✿❧❄✦]/g,leaves);if(i>=25)return line.replace(/[~≈∿]/g,water);return line});
   if(season===1){for(let k=0;k<4;k++){const row=2+(frame*3+k*5)%13,col=4+(frame*7+k*11)%48;if(lines[row])lines[row]=lines[row].slice(0,col)+"❧"+lines[row].slice(col+1)}}
   if(season===2){for(let k=0;k<10;k++){const row=1+(frame*5+k*3)%23,col=2+(frame*13+k*7)%55;if(lines[row])lines[row]=lines[row].slice(0,col)+"❄"+lines[row].slice(col+1)}}
   if(season===3&&frame%2===0){lines[0]="  ✦      .         ✧       .       ✦"}
-  const sway=Math.sin(frame*.16)*2,seatRow=21;if(lines[seatRow])lines[seatRow]=lines[seatRow].replace(/[-_]{5,}/,sway>0?"\\\\\\\\\\\\\\\\\\\\":"////////////");
+  const sway=Math.sin(frame*.16),backslash=String.fromCharCode(92),leanA=sway>0?"/":backslash,leanB=sway>0?backslash:"/";for(let row=9;row<24;row++){const chars=lines[row].split(""),a=chars.indexOf("|",4),b=chars.indexOf("|",a+1);if(a>=0)chars[a]=leanA;if(b>=0)chars[b]=leanB;lines[row]=chars.join("")}if(lines[25])lines[25]=sway>0?" ||                   "+backslash+"_________/":" ||                   /_________"+backslash;
  }
  if(active.shape==="rain")lines=lines.map((line,i)=>i<13?line.replace(/[:|.]/g,(m,j)=>((j+frame+i)%5===0?"/":m)):line);
  if(active.shape==="ocean")lines=lines.map((line,i)=>i>0?line.replace(/[~∿]/g,(m,j)=>((j+frame)%4===0?"∿":m)):line);
