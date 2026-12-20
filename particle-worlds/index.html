@@ -343,6 +343,16 @@ function drawLilyScaffold(w,h,t){
  // floating pollen in the air
  for(let i=0;i<42;i++){const x=(i*67.7%w)+Math.sin(t*.5+i)*3,y=(i*41.3%horizon);ctx.globalAlpha=.18+.2*(.5+.5*Math.sin(t*2+i));ctx.fillStyle=i%3?"#f6a2b5":"#ffe0a0";ctx.beginPath();ctx.arc(x,y,1+(i%3)*.35,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
 }
+function drawButterflyScaffold(w,h,t){
+ const S=Math.min(w,h)/430,cx=w*.5,cy=h*.43;
+ ctx.save();ctx.strokeStyle="#8bdcf1";ctx.shadowColor="#75d9f4";ctx.shadowBlur=10;ctx.lineWidth=2*S;
+ ctx.beginPath();ctx.moveTo(cx,cy-31*S);ctx.bezierCurveTo(cx-5*S,cy-8*S,cx+5*S,cy+14*S,cx,cy+34*S);ctx.stroke();
+ for(const side of [-1,1]){
+  ctx.beginPath();ctx.moveTo(cx,cy-25*S);ctx.quadraticCurveTo(cx+side*14*S,cy-49*S,cx+side*30*S,cy-52*S);ctx.moveTo(cx,cy-19*S);ctx.quadraticCurveTo(cx+side*9*S,cy-50*S,cx+side*22*S,cy-63*S);ctx.stroke();
+  ctx.lineWidth=.8*S;ctx.beginPath();ctx.moveTo(cx,cy-4*S);ctx.quadraticCurveTo(cx+side*55*S,cy-37*S,cx+side*85*S,cy-22*S);ctx.moveTo(cx,cy+5*S);ctx.quadraticCurveTo(cx+side*53*S,cy+38*S,cx+side*82*S,cy+24*S);ctx.stroke();ctx.lineWidth=2*S;
+ }
+ ctx.restore()
+}
 function drawTreeScaffold(w,h,t){
  const S=Math.min(w,h)/430,cx=w*.5,base=h*.82;
  ctx.save();ctx.strokeStyle="#b48b4c";ctx.shadowColor="#e8c58d";ctx.shadowBlur=10;ctx.lineWidth=2.1*S;
@@ -366,7 +376,7 @@ function drawRoseScaffold(w,h,t){
 function animateParticles(now=performance.now()){if(!active||active.kind!=="particle")return;const w=canvas.clientWidth,h=canvas.clientHeight,t=(now-start)/1000;if(!particles.length)initParticles();ctx.clearRect(0,0,w,h);ctx.fillStyle="#050509";ctx.fillRect(0,0,w,h);
  // atmospheric star field
  for(let i=0;i<180;i++){const x=(i*83.17%w),y=(i*47.31%h);ctx.globalAlpha=.12+.35*(.5+.5*Math.sin(t*.7+i));ctx.fillStyle=i%7===0?"#ffb6c8":"#fff";ctx.fillRect(x,y,i%13===0?1.8:1,i%13===0?1.8:1)}ctx.globalAlpha=1;
- if(active.shape==="flower")drawLilyScaffold(w,h,t);if(active.shape==="rose")drawRoseScaffold(w,h,t);if(active.shape==="tree")drawTreeScaffold(w,h,t);
+ if(active.shape==="flower")drawLilyScaffold(w,h,t);if(active.shape==="rose")drawRoseScaffold(w,h,t);if(active.shape==="tree")drawTreeScaffold(w,h,t);if(active.shape==="butterfly")drawButterflyScaffold(w,h,t);
  const color=active.color,cycle=(t%15)/15,forming=Math.min(1,Math.max(0,(cycle-.06)*2.15)),dissolve=cycle>.78?Math.min(1,(cycle-.78)/.16):0;
  for(let i=0;i<particles.length;i++){const p=particles[i],target=targetFor(active.shape,i,particles.length,t,w,h);let tx=target.x,ty=target.y;
   if(active.shape==="butterfly"){tx+=Math.sin(t*2.4+p.phase)*5;ty+=Math.sin(t*4+p.phase)*4}
