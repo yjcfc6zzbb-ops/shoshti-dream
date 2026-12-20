@@ -281,10 +281,10 @@ function targetFor(shape,i,n,t,w,h){
   return{x:cx+p.x*2.35*S*fill,y:cy+p.y*2.35*S*fill};
  }
  if(shape==="moon"){
-  const angle=u*Math.PI*2,r=Math.sqrt(v)*Math.min(w,h)*.19;
-  const x=Math.cos(angle)*r,y=Math.sin(angle)*r;
-  if(x>r*.18 && Math.abs(y)<Math.sqrt(Math.max(0,r*r-Math.pow(x-r*.42,2))))return{x:cx+x,y:cy+y};
-  return{x:cx+x,y:cy+y};
+  const r=Math.min(w,h)*.19;
+  if(u<.66){const angle=Math.PI/2+(u/.66)*Math.PI;return{x:cx+Math.cos(angle)*r,y:cy+Math.sin(angle)*r};}
+  const angle=-Math.PI/2+((u-.66)/.34)*Math.PI;
+  return{x:cx+r*.43+Math.cos(angle)*r*.72,y:cy+Math.sin(angle)*r*.72};
  }
  if(shape==="rose"){
   const petal=i%12,q=Math.floor(i/12),rad=Math.sqrt((q%Math.ceil(n/12))/Math.ceil(n/12));
