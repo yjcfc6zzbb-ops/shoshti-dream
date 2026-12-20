@@ -2,6 +2,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const assert = require("node:assert/strict");
 const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+const python = fs.readFileSync(path.join(__dirname, "../python/ascii_preview.py"), "utf8");
 const script = html.match(/<script>([\s\S]*?)<\/script>/);
 assert.ok(script, "main script exists");
 new Function(script[1]);
@@ -14,4 +15,14 @@ assert.match(script[1], /active\.id===20\?1:active\.id\+1/, "next wraps after sc
 assert.match(script[1], /canvas\.width!==pw\|\|canvas\.height!==ph/, "canvas dimensions only reset on change");
 assert.match(script[1], /"ResizeObserver"\s+in window/, "single observer is created only when absent");
 assert.match(script[1], /function closeScene\(\)[\s\S]*?resizeObserver=null/, "close disconnects observer");
-console.log("PASS: syntax, 10+10 catalogs, navigation, guarded canvas sizing, observer lifecycle, cleanup");
+
+assert.match(script[1], /if\(heroRaf\)\{cancelAnimationFrame\(heroRaf\);heroRaf=0\}/, "hero animation pauses while a scene opens");
+assert.match(script[1], /if\(frame!==lastAsciiFrame\)/, "ASCII DOM updates only when the logical frame changes");
+for (const shape of ["rose","butterfly","cat","galaxy","rain","swing","heart","castle","ocean","house"]) {
+  const artPattern = new RegExp("^\\s*['\"]" + shape + "['\"]\\s*:\\s*\\[", "m");
+  const colorPattern = new RegExp("['\"]" + shape + "['\"]\\s*:");
+  assert.match(python, artPattern, "Python art includes " + shape);
+  assert.match(python, colorPattern, "Python color map includes " + shape);
+}
+
+console.log("PASS: syntax, 10+10 catalogs, Python art/colors, navigation, canvas sizing, observer and animation lifecycle");
