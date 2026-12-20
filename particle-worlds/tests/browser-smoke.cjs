@@ -26,6 +26,7 @@ const server = http.createServer((req, res) => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
+  page.on("console", msg => { if (msg.type() === "error") errors.push("console: " + msg.text()); });
   try {
     await page.goto("http://127.0.0.1:4173", { waitUntil: "networkidle" });
     await page.screenshot({ path: "test-results/home-mobile.png", fullPage: true });
@@ -36,7 +37,7 @@ const server = http.createServer((req, res) => {
     for (let i = 0; i < 10; i++) {
       await particleCards.nth(i).click();
       await page.waitForTimeout(1900);
-      assert(await page.locator("#modal.open").count(), "particle scene " + (i + 1) + " opens");
+      assert(await page.locator("#modal.open").count(), "particle scene " + (i + 1) + " opens; errors=" + errors.join(" | "));
       const canvasState = await page.locator("#sceneCanvas").evaluate(canvas => ({
         width: canvas.width, height: canvas.height,
         cssWidth: canvas.getBoundingClientRect().width,
