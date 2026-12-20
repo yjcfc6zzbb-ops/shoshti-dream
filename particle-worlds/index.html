@@ -295,11 +295,11 @@ function targetFor(shape,i,n,t,w,h){
  if(shape==="flower"){
   const group=i%12,idx=Math.floor(i/12),u2=(idx%Math.ceil(n/12))/Math.ceil(n/12);
   if(group<6){
-   const pet=group,side=(u2-.5)*2,ang=pet*Math.PI/3-Math.PI/2;
-   const r=side,reach=112,curveX=Math.sin(r*1.35)*22+r*reach;
-   const curveY=-Math.cos(r*1.05)*reach*.82+Math.sin(r*2.6)*9;
-   const width=Math.sin((u2)*Math.PI)*9+1.2;
-   const off=(Math.sin(idx*17.31)*width);
+   const pet=group,ang=pet*Math.PI/3-Math.PI/2;
+   const along=u2,reach=124,curveX=12+along*reach+Math.sin(along*Math.PI)*9;
+   const width=Math.sin(along*Math.PI)*10+1.1;
+   const curveY=Math.sin(along*Math.PI*1.1)*width-Math.pow(along,2)*7;
+   const off=Math.sin(idx*17.31)*width*.55;
    const xx=curveX,yy=curveY+off;
    return{x:cx+(xx*Math.cos(ang)-yy*Math.sin(ang))*S*.94,y:h*.405+(xx*Math.sin(ang)+yy*Math.cos(ang))*S*.94};
   }
