@@ -179,7 +179,7 @@ function makeCard(scene){
  const meta=document.createElement("div");meta.className="card-meta";
  const left=document.createElement("div");left.innerHTML='<div class="card-title"></div><div class="card-sub"></div>';left.querySelector(".card-title").textContent=scene.title;left.querySelector(".card-sub").textContent=scene.name;
  const type=document.createElement("span");type.className="card-type";type.textContent=scene.kind==="ascii"?"ASCII ART":"PARTICLE ART";
- meta.append(left,type);card.append(thumb,meta);card.addEventListener("click",()=>openScene(scene.id));return card;
+ meta.append(left,type);card.append(thumb,meta);if(scene.kind==="particle")requestAnimationFrame(()=>drawThumb(thumb.querySelector("canvas"),scene.shape,scene.color));card.addEventListener("click",()=>openScene(scene.id));return card;
 }
 particleScenes.forEach(s=>$("#particleGrid").appendChild(makeCard(s)));
 asciiScenes.forEach(s=>$("#asciiGrid").appendChild(makeCard(s)));
