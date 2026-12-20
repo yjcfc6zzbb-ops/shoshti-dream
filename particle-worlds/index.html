@@ -204,9 +204,10 @@ let active=null,raf=0,start=0,particles=[],ctx=null,canvas=null,resizeObserver=n
 const modal=$("#modal"),asciiStage=$("#asciiStage"),asciiOutput=$("#asciiOutput");
 function openScene(id){
  const scene=all.find(s=>s.id===id);if(!scene)return;
+ if(heroRaf){cancelAnimationFrame(heroRaf);heroRaf=0}
  cancelAnimationFrame(raf);raf=0;
  if(resizeObserver){resizeObserver.disconnect();resizeObserver=null}
- active=scene;particles=[];ctx=null;start=performance.now();
+ active=scene;particles=[];ctx=null;lastAsciiFrame=-1;start=performance.now();
  modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
  modal.scrollTop=0;$("#stage").scrollTop=0;
  $("#modalTitle").textContent=String(scene.id).padStart(2,"0")+" / "+scene.name;
@@ -225,7 +226,7 @@ function openScene(id){
   });
  }
 }
-function closeScene(){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.style.overflow="";cancelAnimationFrame(raf);raf=0;if(resizeObserver){resizeObserver.disconnect();resizeObserver=null}active=null;particles=[];ctx=null}
+function closeScene(){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.style.overflow="";cancelAnimationFrame(raf);raf=0;if(resizeObserver){resizeObserver.disconnect();resizeObserver=null}active=null;particles=[];ctx=null;drawHero()}
 $("#closeModal").addEventListener("click",closeScene);modal.addEventListener("click",e=>{if(e.target===modal)closeScene()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&active)closeScene()});
 $("#restart").addEventListener("click",()=>{if(active)openScene(active.id)});
 $("#nextScene").addEventListener("click",()=>{if(active)openScene(active.id===20?1:active.id+1)});
@@ -261,9 +262,10 @@ const drift=progress>.78?Math.sin((progress-.78)*Math.PI*4+p.seed)*18:0;tx+=drif
 if(active.shape==="flower"||active.shape==="tree"||active.shape==="heart"){ctx.globalAlpha=.18;ctx.strokeStyle=color;ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(w*.5,h*.58);ctx.lineTo(w*.5,h*.9);ctx.stroke();ctx.globalAlpha=1}
 drawWater(w,h,t,color);raf=requestAnimationFrame(animateParticles)}
 function drawWater(w,h,t,color){const horizon=h*.72;ctx.save();ctx.beginPath();ctx.rect(0,horizon,w,h-horizon);ctx.clip();for(let i=0;i<particles.length;i+=5){const p=particles[i],y=horizon+((p.y*.45+t*13)%(h-horizon));const dx=Math.sin(t*2+p.seed)*8;ctx.globalAlpha=.12*(1-(y-horizon)/(h-horizon));ctx.fillStyle=color;ctx.fillRect(p.x+dx,y,rand(2,9),.7)}ctx.globalAlpha=1;ctx.restore();const g=ctx.createLinearGradient(0,horizon,0,h);g.addColorStop(0,"#15101b88");g.addColorStop(1,"#030307");ctx.fillStyle=g;ctx.fillRect(0,horizon,w,h-horizon)}
-function animateAscii(){if(!active||active.kind!=="ascii")return;const frame=Math.floor((performance.now()-start)/800);let lines=asciiArt[active.shape].slice();if(active.shape==="rain"){lines=lines.map((line,i)=>i<13?line.replace(/[:|.]/g,(m,j)=>((j+frame+i)%5===0?"/":m)):line)}if(active.shape==="ocean"){lines=lines.map((line,i)=>i>0?line.replace(/~/g,(m,j)=>((j+frame)%4===0?"∿":m)):line)}if(active.shape==="swing"&&frame%2)lines[0]="      *                 .       .";if(active.shape==="galaxy"&&frame%2){lines=lines.map((l,i)=>i%3===0?l.replace(/\./g,"*"):l)}if(active.shape==="rose"&&frame%2){lines[0]="                      *  .";lines[1]="                    .:::::.  ."}if(active.shape==="cat"&&frame%4===2){lines[1]="              ( -.- )";lines[2]="               > ^ <"}if(active.shape==="heart"&&frame%2)lines[0]="       .-******-.   .-******-.";asciiOutput.textContent=lines.join("\n");asciiOutput.style.color=active.color;raf=requestAnimationFrame(animateAscii)}
+let lastAsciiFrame=-1;
+function animateAscii(){if(!active||active.kind!=="ascii")return;const frame=Math.floor((performance.now()-start)/800);if(frame!==lastAsciiFrame){lastAsciiFrame=frame;let lines=asciiArt[active.shape].slice();if(active.shape==="rain"){lines=lines.map((line,i)=>i<13?line.replace(/[:|.]/g,(m,j)=>((j+frame+i)%5===0?"/":m)):line)}if(active.shape==="ocean"){lines=lines.map((line,i)=>i>0?line.replace(/~/g,(m,j)=>((j+frame)%4===0?"∿":m)):line)}if(active.shape==="swing"&&frame%2)lines[0]="      *                 .       .";if(active.shape==="galaxy"&&frame%2){lines=lines.map((l,i)=>i%3===0?l.replace(/\./g,"*"):l)}if(active.shape==="rose"&&frame%2){lines[0]="                      *  .";lines[1]="                    .:::::.  ."}if(active.shape==="cat"&&frame%4===2){lines[1]="              ( -.- )";lines[2]="               > ^ <"}if(active.shape==="heart"&&frame%2)lines[0]="       .-******-.   .-******-.";asciiOutput.textContent=lines.join("\n");asciiOutput.style.color=active.color}raf=requestAnimationFrame(animateAscii)}
 let heroRaf=0;
-function drawHero(){const c=$("#heroCanvas"),dpr=Math.min(devicePixelRatio||1,2),r=c.getBoundingClientRect();if(!r.width||!r.height)return;c.width=Math.round(r.width*dpr);c.height=Math.round(r.height*dpr);const x=c.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);let dots=Array.from({length:150},()=>({x:Math.random()*r.width,y:Math.random()*r.height,s:Math.random()*1.5+.3,p:Math.random()*6.28}));if(heroRaf)cancelAnimationFrame(heroRaf);function frame(t){if(!document.body.contains(c))return;x.clearRect(0,0,r.width,r.height);dots.forEach((p,i)=>{x.globalAlpha=.15+.35*(.5+.5*Math.sin(t*.0007+p.p));x.fillStyle=i%5===0?"#ff83a6":"#cbbbdc";x.beginPath();x.arc(p.x,p.y+Math.sin(t*.0002+p.p)*8,p.s,0,7);x.fill()});x.globalAlpha=1;heroRaf=requestAnimationFrame(frame)}heroRaf=requestAnimationFrame(frame)}
+function drawHero(){if(modal.classList.contains("open"))return;const c=$("#heroCanvas"),dpr=Math.min(devicePixelRatio||1,2),r=c.getBoundingClientRect();if(!r.width||!r.height)return;c.width=Math.round(r.width*dpr);c.height=Math.round(r.height*dpr);const x=c.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);let dots=Array.from({length:150},()=>({x:Math.random()*r.width,y:Math.random()*r.height,s:Math.random()*1.5+.3,p:Math.random()*6.28}));if(heroRaf)cancelAnimationFrame(heroRaf);function frame(t){if(!document.body.contains(c))return;x.clearRect(0,0,r.width,r.height);dots.forEach((p,i)=>{x.globalAlpha=.15+.35*(.5+.5*Math.sin(t*.0007+p.p));x.fillStyle=i%5===0?"#ff83a6":"#cbbbdc";x.beginPath();x.arc(p.x,p.y+Math.sin(t*.0002+p.p)*8,p.s,0,7);x.fill()});x.globalAlpha=1;heroRaf=requestAnimationFrame(frame)}heroRaf=requestAnimationFrame(frame)}
 drawHero();window.addEventListener("resize",drawHero,{passive:true});
 })();
 </script>
