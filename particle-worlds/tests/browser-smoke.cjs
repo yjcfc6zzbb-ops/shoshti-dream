@@ -47,6 +47,7 @@ const server = http.createServer((req, res) => {
         "particle scene " + (i + 1) + " has a sized canvas");
       await page.locator("#stage").screenshot({ path: "test-results/particle-" + String(i + 1).padStart(2, "0") + ".png" });
       if (i === 0) await page.locator("#modal").screenshot({ path: "test-results/particle-01-full-modal.png" });
+      if (i === 0) { const scroll = await page.locator(".code-panel").evaluate(el => ({ overflow: el.scrollHeight > el.clientHeight, top: el.scrollTop })); assert(scroll.overflow && scroll.top > 0, "flower source panel auto-scrolls"); }
       await page.locator("#closeModal").click();
     }
 
