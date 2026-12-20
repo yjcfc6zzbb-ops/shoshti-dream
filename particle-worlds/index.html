@@ -215,6 +215,7 @@ function openScene(id){
  $("#codeSample").textContent=scene.code||asciiCode(scene.shape);
  if(scene.kind==="ascii"){
   canvas=$("#sceneCanvas");canvas.hidden=true;asciiStage.hidden=false;asciiOutput.textContent="";
+  const art=asciiArt[scene.shape]||[],maxLine=Math.max(1,...art.map(line=>line.length)),availableW=Math.max(250,asciiStage.clientWidth-28),availableH=Math.max(280,asciiStage.clientHeight-42),fontByWidth=availableW/(maxLine*.61),fontByHeight=availableH/(Math.max(1,art.length)*1.08);asciiOutput.style.fontSize=Math.max(8,Math.min(19,fontByWidth,fontByHeight))+"px";
   raf=requestAnimationFrame(animateAscii);
  }else{
   asciiStage.hidden=true;canvas=$("#sceneCanvas");canvas.hidden=false;
