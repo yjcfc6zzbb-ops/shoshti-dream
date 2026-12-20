@@ -21,7 +21,7 @@ assert.match(script[1], /function closeScene\(\)[\s\S]*?resizeObserver=null/, "c
 
 assert.match(script[1], /if\(heroRaf\)\{cancelAnimationFrame\(heroRaf\);heroRaf=0\}/, "hero animation pauses while a scene opens");
 assert.match(script[1], /if\(frame!==lastAsciiFrame\)/, "ASCII DOM updates only when the logical frame changes");
-assert.match(script[1], /const season=Math\.floor\(frame\/8\)%4/, "ASCII swing cycles through four seasons");
+assert.match(script[1], /const season=Math\.floor\(frame\/12\)%4/, "ASCII swing cycles through four seasons");
 assert.match(script[1], /if\(shape==="moon"\)/, "moon has a dedicated crescent particle target");
 assert.doesNotMatch(script[1], /rand\(2,9\)/, "water reflection streak lengths are stable");
 for (const shape of ["rose","butterfly","cat","galaxy","rain","swing","heart","castle","ocean","house"]) {
