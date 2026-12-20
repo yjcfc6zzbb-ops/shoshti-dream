@@ -1,33 +1,33 @@
 # SHOSHO — Particle Worlds
 
-An independent experimental gallery of ten animated scenes:
-- Five particle / generative-canvas scenes
-- Five black-background fixed-width ASCII scenes
-- A Python terminal ASCII preview utility
+A standalone, static generative-art gallery dedicated to Shosho.
+
+## Gallery
+
+- 10 Canvas particle worlds: spider lily, butterfly, wish tree, constellation heart, moon over water, velvet rose, nebula, birds at dusk, fireworks, and SHOSHO in light.
+- 10 fixed-width ASCII worlds: willow swing, rose, butterfly, cat, galaxy, rain, heart, moonlit castle, ocean, and little home.
+- Full-screen scene viewer with restart, next-scene navigation, and close controls.
+- Responsive Canvas sizing, a single ResizeObserver per open particle scene, deterministic particle targets, and animation cleanup when a scene closes.
+- Honors `prefers-reduced-motion`.
 
 ## Preview locally
 
-Open `index.html` in a modern browser, or serve this folder with any static server.
+Open `index.html` in a modern browser, or serve this folder with a static server.
 
-## Python ASCII gallery
+## Smoke test
 
-Requires Python 3.9+ and no third-party packages:
+Run from this folder:
 
 ```bash
-cd python
-python ascii_preview.py rose
-python ascii_preview.py butterfly
-python ascii_preview.py cat
-python ascii_preview.py galaxy
-python ascii_preview.py rain
+node --test tests/smoke.cjs
 ```
+
+The smoke test checks JavaScript syntax, scene catalog counts, navigation wraparound, guarded canvas dimension changes, and observer cleanup. It is a static test, not a substitute for real-device visual testing.
+
+## Python ASCII study
+
+`python/ascii_preview.py` is a separate terminal study utility. It is not executed by the browser and does not power the live page.
 
 ## Hosting
 
-The site is a static page. Publish the `particle-worlds` folder as its own Pages project / project root. No API keys or secrets are required.
-
-## Notes
-
-The browser version uses Canvas 2D for live particle effects and carefully spaced monospace ASCII layouts. The Python script is a separate terminal preview / ASCII study tool. The visible code panel in the browser is an illustrative source excerpt, not a live Python interpreter.
-
-Cloudflare Pages preview project: `shosho-particle-worlds`.
+Publish this folder as the root of a Cloudflare Pages project. No API keys or secrets are required.
