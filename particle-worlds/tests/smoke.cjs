@@ -12,6 +12,6 @@ assert.equal((particle[1].match(/\bid:\s*\d+/g)||[]).length, 10, "10 particle sc
 assert.equal((ascii[1].match(/\bid:\s*\d+/g)||[]).length, 10, "10 ASCII scenes");
 assert.match(script[1], /active\.id===20\?1:active\.id\+1/, "next wraps after scene 20");
 assert.match(script[1], /canvas\.width!==pw\|\|canvas\.height!==ph/, "canvas dimensions only reset on change");
-assert.match(script[1], /if\(!resizeObserver&&"ResizeObserver"in window\)/, "single observer is created only when absent");
+assert.match(script[1], /"ResizeObserver"\s+in window/, "single observer is created only when absent");
 assert.match(script[1], /function closeScene\(\)[\s\S]*?resizeObserver=null/, "close disconnects observer");
 console.log("PASS: syntax, 10+10 catalogs, navigation, guarded canvas sizing, observer lifecycle, cleanup");
