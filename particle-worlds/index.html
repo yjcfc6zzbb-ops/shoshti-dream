@@ -274,10 +274,10 @@ function targetFor(shape,i,n,t,w,h){
   const z=u2;return{x:cx+(u-.5)*w*.88,y:h*.72+z*70*S}
  }
  if(shape==="butterfly"){
-  const side=i%2?1:-1,upper=(Math.floor(i/2)%2)===0,rr=Math.sqrt(u),theta=rr*Math.PI*.5;
-  const x=16+Math.sin(theta)*104,y=(upper?-1:1)*(Math.cos(theta*.82)*60+Math.sin(theta)*18);
-  const edge=(Math.sin(u*42+i)*2.8);
-  return{x:cx+side*(x+edge)*S,y:cy+y*S};
+  const group=i%4,side=group<2?-1:1,upper=group%2===0,local=Math.floor(i/4),along=local/Math.ceil(n/4),ang=along*Math.PI*2,rr=Math.sqrt(v);
+  const wx=upper?51:43,wy=upper?-29:29,rx=upper?51:43,ry=upper?36:29;
+  const scallop=1+.075*Math.sin(ang*5+(upper?0:1));
+  return{x:cx+side*(wx+Math.cos(ang)*rx*rr*scallop)*S,y:cy+(wy+Math.sin(ang)*ry*rr*scallop)*S};
  }
  if(shape==="tree"){
   if(u<.2)return{x:cx+(v-.5)*9*S,y:h*.82-v*h*.43};
@@ -362,6 +362,9 @@ function drawTreeScaffold(w,h,t){
   const y=h*.43+level*18*S,len=(112-level*9)*S;
   ctx.beginPath();ctx.moveTo(cx,y);ctx.bezierCurveTo(cx+side*len*.32,y-8*S,cx+side*len*.72,y-25*S,cx+side*len,y-34*S);ctx.stroke();
   ctx.lineWidth=.85*S;ctx.beginPath();ctx.moveTo(cx+side*len*.58,y-20*S);ctx.lineTo(cx+side*len*.82,y-49*S);ctx.moveTo(cx+side*len*.72,y-25*S);ctx.lineTo(cx+side*len*.95,y-15*S);ctx.stroke();ctx.lineWidth=2.1*S;
+  ctx.fillStyle=level%2?"#a6bf70":"#d2b76b";ctx.shadowColor="#b9d47a";ctx.shadowBlur=7*S;
+  for(let leaf=0;leaf<5;leaf++){const q=.35+leaf*.13,lx=cx+side*len*q,ly=y-q*34*S;ctx.beginPath();ctx.ellipse(lx+side*5*S,ly-5*S,4.5*S,2.1*S,side*.55,0,Math.PI*2);ctx.ellipse(lx-side*4*S,ly+1*S,4*S,1.9*S,-side*.55,0,Math.PI*2);ctx.fill()}
+  ctx.shadowBlur=10;
  }
  ctx.restore()
 }
