@@ -1,0 +1,35 @@
+name: Particle Worlds checks
+
+on:
+  push:
+    branches:
+      - preview/particle-worlds-rebuild
+    paths:
+      - "particle-worlds/**"
+      - ".github/workflows/particle-worlds-check.yml"
+  pull_request:
+    paths:
+      - "particle-worlds/**"
+      - ".github/workflows/particle-worlds-check.yml"
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: particle-worlds
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Check JavaScript and scene catalogs
+        run: node --test tests/smoke.cjs
+      - name: Compile Python ASCII preview
+        run: python -m py_compile python/ascii_preview.py
