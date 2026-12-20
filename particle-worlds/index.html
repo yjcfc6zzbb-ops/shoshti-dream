@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050509">
+<meta name="description" content="Shosho Particle Worlds — living art, particles and precise ASCII scenes.">
+<title>SHOSHO · PARTICLE WORLDS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Mono:wght@400;500&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050509;--panel:#0c0c14;--line:#282735;--muted:#92909f;--white:#f5f1f8;--pink:#ff587e;--gold:#e8c58d;--cyan:#86d8ed}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#211126 0,transparent 48%),var(--bg);color:var(--white);font-family:Manrope,Arial,sans-serif;min-height:100vh}button{font:inherit;color:inherit}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.noise{position:fixed;inset:0;pointer-events:none;z-index:8;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.24'/%3E%3C/svg%3E")}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,70px);border-bottom:1px solid #ffffff0c;position:relative;z-index:2}.brand{font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.2em;direction:ltr}.brand span{color:var(--pink)}.header-note{font-size:10px;color:var(--muted);letter-spacing:.18em;direction:ltr}
+.hero{min-height:590px;height:calc(88svh - 76px);max-height:850px;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;padding:55px 18px 90px}.hero-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.7}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#05050922 0%,#05050918 55%,#050509 100%);pointer-events:none}.hero-inner{position:relative;z-index:1}.eyebrow{font:10px 'IBM Plex Mono',monospace;letter-spacing:.32em;color:#d6b8c8;direction:ltr}.hero h1{font:500 clamp(44px,9vw,104px)/1.04 'IBM Plex Mono',monospace;letter-spacing:-.075em;margin:25px 0 18px;direction:ltr}.hero h1 em{font-style:normal;color:var(--pink);text-shadow:0 0 45px #ff456c55}.hero p{font:22px Amiri,serif;color:#d7cedd;margin:0}.hero .sub{font:10px 'IBM Plex Mono',monospace;color:#898292;letter-spacing:.16em;margin-top:24px;direction:ltr}.scroll-cue{position:absolute;z-index:1;bottom:28px;left:50%;transform:translateX(-50%);font:9px 'IBM Plex Mono';letter-spacing:.2em;color:#aaa1b0;direction:ltr}.scroll-cue:after{content:"";display:block;width:1px;height:32px;background:linear-gradient(var(--pink),transparent);margin:13px auto 0}
+main{position:relative;z-index:1}.intro{max-width:850px;margin:0 auto;padding:62px 22px 35px;text-align:center}.intro h2{font:28px Amiri,serif;margin:0 0 8px}.intro p{font:12px/2 Manrope,sans-serif;color:var(--muted);margin:0}
+.catalog{max-width:1180px;margin:auto;padding:25px clamp(16px,4vw,46px) 110px}.section-top{display:flex;align-items:end;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:24px}.section-top h3{font:11px 'IBM Plex Mono';letter-spacing:.18em;margin:0;direction:ltr}.section-top span{font:10px 'IBM Plex Mono';color:var(--muted);direction:ltr}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.world-card{border:1px solid var(--line);background:linear-gradient(145deg,#10101a,#090910);padding:0;text-align:left;cursor:pointer;min-width:0;transition:border-color .25s,transform .25s;overflow:hidden;position:relative}.world-card:hover{border-color:#8a6179;transform:translateY(-3px)}.thumb{height:clamp(175px,28vw,290px);position:relative;overflow:hidden;background:#07070c;display:grid;place-items:center}.thumb canvas{width:100%;height:100%;display:block}.thumb pre{font:clamp(6px,1.15vw,10px)/1.12 'IBM Plex Mono',monospace;white-space:pre;color:#e9b8c7;text-align:center;direction:ltr;margin:0;transform:scale(.96);text-shadow:0 0 12px #e85e9c66}.thumb .scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,#ffffff08 4px);pointer-events:none}.card-meta{padding:16px 17px 18px;display:flex;justify-content:space-between;gap:10px;align-items:center}.card-title{font:18px Amiri,serif;margin:0 0 3px;text-align:right}.card-sub{font:9px 'IBM Plex Mono';color:var(--muted);letter-spacing:.1em;direction:ltr}.card-type{font:8px 'IBM Plex Mono';color:var(--gold);border:1px solid #e8c58d44;padding:6px 7px;white-space:nowrap;direction:ltr}
+.ascii-section{margin-top:75px}.ascii-section .section-top h3{color:#d6b4e8}.ascii-card .thumb{background:radial-gradient(ellipse at 50% 50%,#171020,#07070b 72%)}.ascii-card .thumb pre{font-size:clamp(6px,1vw,9px);line-height:1.05;color:#d6c6e9;text-shadow:0 0 9px #b38bff55}
+footer{border-top:1px solid var(--line);padding:28px 20px;text-align:center;color:#777382;font:9px 'IBM Plex Mono';letter-spacing:.18em;direction:ltr}
+.modal{position:fixed;inset:0;background:#020207f5;z-index:20;display:none;flex-direction:column;padding:0;overflow:auto}.modal.open{display:flex}.modal-head{height:66px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(14px,4vw,42px);border-bottom:1px solid #ffffff17}.modal-title{font:12px 'IBM Plex Mono';letter-spacing:.13em;direction:ltr}.close{background:transparent;border:1px solid #ffffff33;width:38px;height:38px;border-radius:50%;font-size:20px;cursor:pointer}.stage{flex:1;min-height:440px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#16101b,#030307 72%)}#sceneCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}.ascii-stage{position:relative;z-index:1;width:100%;display:grid;place-items:center;padding:18px 8px;overflow:auto}.ascii-stage pre{font:clamp(6px,1.35vw,13px)/1.12 'IBM Plex Mono',monospace;letter-spacing:0;color:#e5c6f5;text-align:left;white-space:pre;margin:0;direction:ltr;text-shadow:0 0 13px currentColor;max-width:100%;overflow:visible}.scene-caption{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font:9px 'IBM Plex Mono';letter-spacing:.15em;color:#aaa1b0;white-space:nowrap;direction:ltr}.code-panel{background:#08080e;border-top:1px solid #292633;padding:15px clamp(14px,4vw,42px) 18px;max-height:165px;overflow:auto;direction:ltr}.code-top{display:flex;justify-content:space-between;color:#aaa1b0;font:9px 'IBM Plex Mono';letter-spacing:.12em;margin-bottom:9px}.code-panel pre{font:10px/1.65 'IBM Plex Mono';color:#b9b5c6;margin:0;white-space:pre-wrap}.code-panel .kw{color:#d5a5ed}.code-panel .fn{color:#f2bd91}.modal-actions{display:flex;justify-content:center;gap:10px;padding:13px;background:#08080e;border-top:1px solid #ffffff10}.action{background:#11111a;border:1px solid #393443;padding:10px 17px;font:10px 'IBM Plex Mono';letter-spacing:.1em;cursor:pointer}.action:hover{border-color:var(--pink)}
+@media(min-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.ascii-section .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){header{height:62px}.header-note{font-size:8px}.hero{height:75svh;min-height:500px}.intro{padding-top:48px}.grid{gap:11px}.thumb{height:165px}.card-meta{padding:12px}.card-title{font-size:16px}.card-type{font-size:7px;padding:5px}.stage{min-height:52svh}.ascii-stage pre{font-size:clamp(5px,1.65vw,9px)}.code-panel{max-height:145px}.code-panel pre{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<header><a class="brand" href="#"><span>✳</span> SHOSHO / PARTICLE WORLDS</a><div class="header-note">A PRIVATE GALLERY · 2026</div></header>
+<section class="hero">
+<canvas class="hero-canvas" id="heroCanvas"></canvas>
+<div class="hero-inner"><div class="eyebrow">GENERATIVE ART EXPERIENCE</div><h1>PARTICLE <em>WORLDS</em></h1><p>كل عالم هون إله حكاية صغيرة</p><div class="sub">10 EXPERIMENTS · PARTICLES · ASCII · LIGHT</div></div>
+<div class="scroll-cue">SCROLL TO EXPLORE</div>
+</section>
+<main>
+<section class="intro"><h2>اختاري عالمك يا شوشتي</h2><p>مشاهد مرسومة بالحركة والضوء والرموز — افتحي أي عالم وخليه يتكوّن قدام عيونك.</p></section>
+<section class="catalog">
+<div class="section-top"><h3>01 — PARTICLE WORLDS</h3><span>01 / 05 · LIVE CANVAS</span></div>
+<div class="grid" id="particleGrid"></div>
+<section class="ascii-section">
+<div class="section-top"><h3>02 — BLACK ASCII WORLDS</h3><span>06 / 10 · MONOSPACE ART</span></div>
+<div class="grid" id="asciiGrid"></div>
+</section>
+</section>
+</main>
+<footer>BUILT FROM LIGHT, CODE & A LITTLE LOVE · FOR SHOSHO</footer>
+<div class="modal" id="modal" aria-hidden="true">
+<div class="modal-head"><div class="modal-title" id="modalTitle">WORLD 01 / FLOWER</div><button class="close" id="closeModal" aria-label="Close">×</button></div>
+<div class="stage" id="stage"><canvas id="sceneCanvas"></canvas><div class="ascii-stage" id="asciiStage" hidden><pre id="asciiOutput"></pre></div><div class="scene-caption" id="sceneCaption">A FLOWER MADE OF LIGHT</div></div>
+<div class="code-panel"><div class="code-top"><span>SCENE SOURCE / PYTHON-INSPIRED GENERATIVE LOGIC</span><span>LIVE STUDY</span></div><pre id="codeSample"></pre></div>
+<div class="modal-actions"><button class="action" id="restart">↻ RESTART SCENE</button><button class="action" id="nextScene">NEXT WORLD →</button></div>
+</div>
+<script>
+(() => {
+"use strict";
+const $=s=>document.querySelector(s);
+const particleScenes=[
+{id:1,title:"زهرة من الضوء",name:"BLOOM / RED SPIDER LILY",sub:"A FLOWER UNFOLDING IN THE DARK",kind:"particle",shape:"flower",color:"#ff557b",code:"for petal in petals:\n    angle = petal.index * golden_angle\n    bloom = ease_out_cubic(progress)\n    emit_particles(petal, angle, bloom)\n    reflect_on_water(petal.position)"},
+{id:2,title:"فراشة مجرّية",name:"COSMIC BUTTERFLY",sub:"WINGS FORMED FROM DUST",kind:"particle",shape:"butterfly",color:"#83d7f1",code:"for particle in wing_particles:\n    x = sin(t) * wing_curve(particle)\n    y = particle.offset\n    glow(particle, color='ice_blue')\n    drift_into_stars(particle)"},
+{id:3,title:"شجرة الأمنيات",name:"WISH TREE / GOLD",sub:"BRANCHES GROW INTO THE NIGHT",kind:"particle",shape:"tree",color:"#e8c58d",code:"def grow_branch(origin, angle, length):\n    draw_branch(origin, angle, length)\n    if length > threshold:\n        grow_branch(tip, angle - spread, length * .72)\n        grow_branch(tip, angle + spread, length * .72)\n    release_golden_leaves()"},
+{id:4,title:"قلب من نجوم",name:"HEART / CONSTELLATION",sub:"A HEART MADE OF A THOUSAND POINTS",kind:"particle",shape:"heart",color:"#ff668b",code:"for p in heart_cloud:\n    target = heart_curve(p.angle)\n    p.position = lerp(p.position, target, spring)\n    p.glow = pulse(time)\n    draw_reflection(p.position)"},
+{id:5,title:"قمر فوق الماء",name:"MOONRISE / SILVER",sub:"MOONLIGHT BREATHING ON WATER",kind:"particle",shape:"moon",color:"#c6d8f4",code:"moon = sample_circle(radius, phase)\nfor star in sky:\n    twinkle(star, time)\nfor ripple in water:\n    reflect(moon, ripple, distortion)\n    ripple.expand()"}
+];
+const asciiScenes=[
+{id:6,title:"وردة ASCII",name:"ASCII / ROSE",sub:"A BLOOM DRAWN CHARACTER BY CHARACTER",kind:"ascii",shape:"rose",color:"#e9b7d3"},
+{id:7,title:"فراشة ASCII",name:"ASCII / BUTTERFLY",sub:"SYMMETRY IN MONOSPACE",kind:"ascii",shape:"butterfly",color:"#c9c0f0"},
+{id:8,title:"قطة ASCII",name:"ASCII / LITTLE CAT",sub:"A QUIET FRIEND IN THE DARK",kind:"ascii",shape:"cat",color:"#d6d5e9"},
+{id:9,title:"مجرة ASCII",name:"ASCII / GALAXY",sub:"A UNIVERSE MADE OF SYMBOLS",kind:"ascii",shape:"galaxy",color:"#a9d6ed"},
+{id:10,title:"مطر الحروف",name:"ASCII / LETTER RAIN",sub:"LETTERS FALL, THEN SPELL SHOSHO",kind:"ascii",shape:"rain",color:"#9ce5c3"}
+];
+const asciiArt={
+rose:[
+"                         .  .",
+"                    .  .::::.  .",
+"                 .::::::@@@@:::::.",
+"               .::::::@@@@@@@@::::::.",
+"             .::::::@@@@@##@@@@@::::::.",
+"              '::::::@@@@@@@@@@::::::'",
+"                 ':::::@@@@@@:::::'",
+"                    '::@@@@::'",
+"                       ||",
+"                 .-----||-----.",
+"                /      ||      \\",
+"               /       ||       \\",
+"                       ||",
+"                       ||",
+"                  _____||_____",
+"                 /      ||     \\",
+"                /       ||      \\",
+"                       /  \\",
+"                      /____\\",
+""
+],
+butterfly:[
+"             .==-.                 .-==.",
+"          .-'  _  '-.           .-'  _  '-.",
+"        .'   .' '.   '.       .'   .' '.   '.",
+"       /   .'  @  '.   \\     /   .'  @  '.   \\",
+"      ;   /  @@@@@  \\   ;   ;   /  @@@@@  \\   ;",
+"      |  ;  @@@@@@@  ;  |   |  ;  @@@@@@@  ;  |",
+"      ;   \\  @@@@@  /   ;   ;   \\  @@@@@  /   ;",
+"       \\   '.  @  .'   /     \\   '.  @  .'   /",
+"        '.   '---'   .'       '.   '---'   .'",
+"          '-._____.-'           '-._____.-'",
+"                  \\               /",
+"                   \\      |      /",
+"                    '.___|||___.''",
+"                         |||",
+"                         |||",
+"                        / | \\",
+"                       '  |  '",
+""
+],
+cat:[
+"               /\\_/\\\\",
+"              ( o.o )",
+"               > ^ <",
+"          .---.  |  .---.",
+"         /     \\ | /     \\",
+"        /  .-.  \\|/  .-.  \\",
+"        | (   )     (   ) |",
+"        \\  '-'  ___  '-'  /",
+"         '.__.-'   '-.__.'",
+"              /  |  \\",
+"          ___/   |   \\___",
+"         /       |       \\",
+"        /________|________\\",
+"             /       \\",
+"            /_________\\",
+""
+],
+galaxy:[
+"                    .       *",
+"          *                    .",
+"                  .   .",
+"             .-~~~~~~~~~-.",
+"          .-'  .  *   .    '-.",
+"        .'  *    .----.   *    '.",
+"       /    .   / .--. \\    .     \\",
+"      ;   *    | /    \\ |      *   ;",
+"      |   .    ||  @@  ||   .       |",
+"      ;        | \\    / |           ;",
+"       \\   *    \\ '--' /     .     /",
+"        '.   .   '----'   *      .'",
+"          '-.     .   .      .-'",
+"             '~~~~~~~~~~~~~'",
+"       .             *              .",
+"                 .",
+""
+],
+rain:[
+"  |       /       |       \\       |",
+"  .       .       :       .       .",
+"  :       |       .       |       :",
+"  |       :       |       .       |",
+"  .       |       :       |       .",
+"  :       .       |       :       |",
+"  |       |       .       |       :",
+"  .       :       |       .       |",
+"  :       |       :       |       .",
+"  |       .       |       :       |",
+"  .       :       .       |       :",
+"  :       |       :       .       |",
+"  |       .       |       :       .",
+" ",
+"   S H O S H O",
+"  ~~~~~~~~~~~~~~~"
+]
+};
+const all=[...particleScenes,...asciiScenes];
+function makeCard(scene){
+ const card=document.createElement("button");card.className="world-card"+(scene.kind==="ascii"?" ascii-card":"");card.type="button";
+ const thumb=document.createElement("div");thumb.className="thumb";
+ if(scene.kind==="particle"){const c=document.createElement("canvas");thumb.appendChild(c);drawThumb(c,scene.shape,scene.color)}
+ else{const pre=document.createElement("pre");pre.textContent=asciiArt[scene.shape].slice(0,12).join("\n");thumb.appendChild(pre)}
+ const scan=document.createElement("div");scan.className="scan";thumb.appendChild(scan);
+ const meta=document.createElement("div");meta.className="card-meta";
+ const left=document.createElement("div");left.innerHTML='<div class="card-title"></div><div class="card-sub"></div>';left.querySelector(".card-title").textContent=scene.title;left.querySelector(".card-sub").textContent=scene.name;
+ const type=document.createElement("span");type.className="card-type";type.textContent=scene.kind==="ascii"?"ASCII ART":"PARTICLE ART";
+ meta.append(left,type);card.append(thumb,meta);card.addEventListener("click",()=>openScene(scene.id));return card;
+}
+particleScenes.forEach(s=>$("#particleGrid").appendChild(makeCard(s)));
+asciiScenes.forEach(s=>$("#asciiGrid").appendChild(makeCard(s)));
+let active=null,raf=0,start=0,particles=[],ctx=null,canvas=null,resizeObserver=null;
+const modal=$("#modal"),asciiStage=$("#asciiStage"),asciiOutput=$("#asciiOutput");
+function openScene(id){active=all.find(s=>s.id===id);modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";$("#modalTitle").textContent=String(active.id).padStart(2,"0")+" / "+active.name;$("#sceneCaption").textContent=active.sub;$("#codeSample").textContent=active.code||asciiCode(active.shape);start=performance.now();if(active.kind==="ascii"){canvas=$("#sceneCanvas");canvas.hidden=true;asciiStage.hidden=false;animateAscii()}else{asciiStage.hidden=true;canvas=$("#sceneCanvas");canvas.hidden=false;setupCanvas();animateParticles()}}
+function closeScene(){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.style.overflow="";cancelAnimationFrame(raf);if(resizeObserver)resizeObserver.disconnect();active=null}
+$("#closeModal").addEventListener("click",closeScene);modal.addEventListener("click",e=>{if(e.target===modal)closeScene()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&active)closeScene()});
+$("#restart").addEventListener("click",()=>{if(active)openScene(active.id)});
+$("#nextScene").addEventListener("click",()=>{if(active)openScene(active.id===10?1:active.id+1)});
+function asciiCode(shape){return "def render_ascii(frame, width):\n    grid = make_character_grid(width)\n    draw_geometry(grid, scene='"+shape+"')\n    shade_with_glyphs(grid, density='high')\n    print_fixed_width(grid)\n    return frame"}
+function drawThumb(c,shape,color){const dpr=Math.min(devicePixelRatio||1,2),r=c.getBoundingClientRect();c.width=Math.max(1,r.width*dpr);c.height=Math.max(1,r.height*dpr);const x=c.getContext("2d");x.scale(dpr,dpr);const w=r.width,h=r.height;x.fillStyle="#07070c";x.fillRect(0,0,w,h);for(let i=0;i<90;i++){let px=(i*73%w),py=(i*41%h);x.fillStyle="#ffffff";x.globalAlpha=(i%5)/12;x.fillRect(px,py,1,1)}x.globalAlpha=1;x.save();x.translate(w/2,h/2);x.scale(Math.min(w,h)/220,Math.min(w,h)/220);x.strokeStyle=color;x.fillStyle=color;x.shadowColor=color;x.shadowBlur=14;x.lineWidth=1.4;if(shape==="flower"){for(let i=0;i<8;i++){x.save();x.rotate(i*Math.PI/4);x.beginPath();x.ellipse(0,-35,12,29,0,0,Math.PI*2);x.stroke();x.restore()}x.beginPath();x.arc(0,0,7,0,7);x.fill()}else if(shape==="butterfly"){for(let s of [-1,1]){x.save();x.scale(s,1);x.beginPath();x.moveTo(0,0);x.bezierCurveTo(8,-65,75,-72,70,-20);x.bezierCurveTo(65,15,18,18,0,0);x.bezierCurveTo(10,15,35,45,5,47);x.stroke();x.restore()}x.beginPath();x.moveTo(0,-30);x.lineTo(0,35);x.stroke()}else if(shape==="tree"){x.beginPath();x.moveTo(0,70);x.lineTo(0,-15);x.moveTo(0,25);x.lineTo(-38,-10);x.moveTo(0,5);x.lineTo(40,-30);x.moveTo(0,-12);x.lineTo(-18,-48);x.moveTo(0,-12);x.lineTo(22,-55);x.stroke();for(let i=0;i<30;i++){x.beginPath();x.arc(Math.sin(i*5)*65,Math.cos(i*3)*55-20,1.8,0,7);x.fill()}}else if(shape==="heart"){x.beginPath();x.moveTo(0,55);x.bezierCurveTo(-100,-5,-50,-75,0,-28);x.bezierCurveTo(50,-75,100,-5,0,55);x.stroke()}else{x.beginPath();x.arc(0,0,53,-1.1,1.1);x.stroke();x.beginPath();x.arc(-13,0,53,2.1,4.2);x.stroke()}x.restore()}
+function setupCanvas(){const dpr=Math.min(devicePixelRatio||1,2),r=canvas.getBoundingClientRect();canvas.width=Math.max(1,r.width*dpr);canvas.height=Math.max(1,r.height*dpr);ctx=canvas.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);if(resizeObserver)resizeObserver.disconnect();resizeObserver=new ResizeObserver(()=>{if(active&&active.kind==="particle")setupCanvas()});resizeObserver.observe(canvas)}
+function rand(a,b){return a+Math.random()*(b-a)}
+function heartPoint(t){return{x:16*Math.pow(Math.sin(t),3),y:-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))}}
+function targetFor(shape,i,n,t,w,h){const cx=w*.5,cy=h*.45,scale=Math.min(w,h)*.0036;if(shape==="flower"){const petal=i%9,rad=rand(.12,.92),a=petal*Math.PI*2/9+t*.06;return{x:cx+Math.cos(a)*rad*42*scale*3,y:cy+Math.sin(a)*rad*72*scale*2.3}}if(shape==="butterfly"){const a=i/n*Math.PI*2,side=Math.sin(a)>=0?1:-1;return{x:cx+side*(18+Math.abs(Math.sin(a*2))*65)*scale*3,y:cy+Math.cos(a*3)*40*scale*2}}if(shape==="tree"){const y=(i/n)*h*.7;const branch=Math.sin(i*12.989)*.5+.5;return{x:cx+(branch-.5)*y*1.35,y:cy+45*scale-y}}if(shape==="heart"){const p=heartPoint(i/n*Math.PI*2);return{x:cx+p.x*scale*2.1,y:cy+p.y*scale*2.1}}const a=i/n*Math.PI*2;return{x:cx+Math.cos(a)*Math.min(w,h)*.2,y:cy+Math.sin(a)*Math.min(w,h)*.2}}
+function initParticles(){const r=canvas.getBoundingClientRect(),w=r.width,h=r.height;particles=Array.from({length:active.shape==="tree"?950:1300},(_,i)=>({x:rand(0,w),y:rand(0,h),vx:rand(-.3,.3),vy:rand(-.3,.3),size:rand(.45,1.65),seed:Math.random()*100,phase:Math.random()*6.28}))}
+function animateParticles(now=performance.now()){if(!active||active.kind!=="particle")return;const w=canvas.clientWidth,h=canvas.clientHeight,t=(now-start)/1000;if(!particles.length)initParticles();ctx.clearRect(0,0,w,h);ctx.fillStyle="#050509";ctx.fillRect(0,0,w,h);for(let i=0;i<100;i++){let x=(i*83.17%w),y=(i*47.31%h);ctx.fillStyle="#fff";ctx.globalAlpha=.16+.3*(.5+.5*Math.sin(t+i));ctx.fillRect(x,y,1,1)}ctx.globalAlpha=1;
+const color=active.color;const progress=(t%14)/14;for(let i=0;i<particles.length;i++){const p=particles[i],target=targetFor(active.shape,i,particles.length,t,w,h);let reveal=Math.min(1,Math.max(0,(progress-.08)*1.7));let tx=target.x,ty=target.y;if(active.shape==="flower"){const bloom=Math.min(1,Math.max(.05,(progress-.15)*1.7));tx=w*.5+Math.cos(i%9*Math.PI*2/9+t*.08)*(10+bloom*70)*(i%3+1)/2;ty=h*.45+Math.sin(i%9*Math.PI*2/9+t*.08)*(10+bloom*85)*(i%3+1)/2}else if(active.shape==="butterfly"){tx+=Math.sin(t*2+p.phase)*4;ty+=Math.sin(t*3+p.phase)*3}else if(active.shape==="tree"){tx+=Math.sin(t+p.seed)*2}else if(active.shape==="heart"){const pulse=1+.045*Math.sin(t*3.1);tx=w*.5+(tx-w*.5)*pulse;ty=h*.44+(ty-h*.44)*pulse}
+const drift=progress>.78?Math.sin((progress-.78)*Math.PI*4+p.seed)*18:0;tx+=drift;ty+=drift*.4;p.x+=(tx-p.x)*(.012+reveal*.026);p.y+=(ty-p.y)*(.012+reveal*.026);const alpha=.25+.65*(.5+.5*Math.sin(t*2+p.phase));ctx.globalAlpha=alpha;ctx.fillStyle=color;ctx.shadowColor=color;ctx.shadowBlur=3;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();if(i%19===0){ctx.globalAlpha=.22;ctx.fillRect(p.x-10,p.y,20,.55)}}ctx.shadowBlur=0;ctx.globalAlpha=1;
+if(active.shape==="flower"||active.shape==="tree"||active.shape==="heart"){ctx.globalAlpha=.18;ctx.strokeStyle=color;ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(w*.5,h*.58);ctx.lineTo(w*.5,h*.9);ctx.stroke();ctx.globalAlpha=1}
+drawWater(w,h,t,color);raf=requestAnimationFrame(animateParticles)}
+function drawWater(w,h,t,color){const horizon=h*.72;ctx.save();ctx.beginPath();ctx.rect(0,horizon,w,h-horizon);ctx.clip();for(let i=0;i<particles.length;i+=5){const p=particles[i],y=horizon+((p.y*.45+t*13)%(h-horizon));const dx=Math.sin(t*2+p.seed)*8;ctx.globalAlpha=.12*(1-(y-horizon)/(h-horizon));ctx.fillStyle=color;ctx.fillRect(p.x+dx,y,rand(2,9),.7)}ctx.globalAlpha=1;ctx.restore();const g=ctx.createLinearGradient(0,horizon,0,h);g.addColorStop(0,"#15101b88");g.addColorStop(1,"#030307");ctx.fillStyle=g;ctx.fillRect(0,horizon,w,h-horizon)}
+function animateAscii(){if(!active||active.kind!=="ascii")return;const frame=Math.floor((performance.now()-start)/800);let lines=asciiArt[active.shape].slice();if(active.shape==="rain"){const shift=frame%4;lines=lines.map((line,i)=>i<13?line.replace(/[:|.]/g,(m,j)=>((j+shift+i)%4===0?"/":m)):line)}if(active.shape==="galaxy"&&frame%2){lines=lines.map((l,i)=>i%3===0?l.replace(/\./g,"*"):l)}if(active.shape==="rose"&&frame%2){lines[0]="                      *  .";lines[1]="                    .:::::.  ."}if(active.shape==="cat"&&frame%4===2){lines[1]="              ( -.- )";lines[2]="               > ^ <"}asciiOutput.textContent=lines.join("\n");asciiOutput.style.color=active.color;raf=requestAnimationFrame(animateAscii)}
+function drawHero(){const c=$("#heroCanvas"),dpr=Math.min(devicePixelRatio||1,2),r=c.getBoundingClientRect();c.width=r.width*dpr;c.height=r.height*dpr;const x=c.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);let dots=Array.from({length:180},()=>({x:Math.random()*r.width,y:Math.random()*r.height,s:Math.random()*1.5+.3,p:Math.random()*6.28}));function frame(t){if(!document.body.contains(c))return;x.clearRect(0,0,r.width,r.height);dots.forEach((p,i)=>{x.globalAlpha=.15+.35*(.5+.5*Math.sin(t*.0007+p.p));x.fillStyle=i%5===0?"#ff83a6":"#cbbbdc";x.beginPath();x.arc(p.x,p.y+Math.sin(t*.0002+p.p)*8,p.s,0,7);x.fill()});x.globalAlpha=1;requestAnimationFrame(frame)}requestAnimationFrame(frame)}
+drawHero();window.addEventListener("resize",drawHero,{passive:true});
+})();
+</script>
+</body></html>
