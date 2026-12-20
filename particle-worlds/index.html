@@ -322,7 +322,7 @@ function targetFor(shape,i,n,t,w,h){
   if(glyph==="O"){const a2=local*Math.PI*2;return{x:cx+x0+Math.cos(a2)*17*S,y:cy+Math.sin(a2)*25*S}}
   const paths=glyph==="H"?[[-15,-25],[-15,25],[-15,0],[15,0],[15,-25],[15,25]]:[[-15,-25],[15,-25],[15,-5],[-15,5],[-15,25],[15,25]];
   let total=0,lengths=[];for(let q=1;q<paths.length;q++){const dx=paths[q][0]-paths[q-1][0],dy=paths[q][1]-paths[q-1][1],len=Math.hypot(dx,dy);lengths.push(len);total+=len}
-  let d=local*total;for(let q=1;q<paths.length;q++){const a=paths[q-1],b=paths[q],len=lengths[q-1];if(d<=len||q===paths.length-1){const z=Math.max(0,Math.min(1,d/len));return{x:cx+x0+(a[0]+(b[0]-a[0])*z)*S,y:cy+(a[1]+(b[1]-a[1])*z)*S}d-=len}
+  let d=local*total;for(let q=1;q<paths.length;q++){const a=paths[q-1],b=paths[q],len=lengths[q-1];if(d<=len||q===paths.length-1){const z=Math.max(0,Math.min(1,d/len));return{x:cx+x0+(a[0]+(b[0]-a[0])*z)*S,y:cy+(a[1]+(b[1]-a[1])*z)*S}}d-=len}
  }
  return{x:cx+Math.cos(a)*Math.min(w,h)*.2,y:cy+Math.sin(a)*Math.min(w,h)*.2};
 }
