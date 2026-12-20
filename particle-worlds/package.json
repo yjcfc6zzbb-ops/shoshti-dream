@@ -1,0 +1,12 @@
+{
+  "name": "shosho-particle-worlds",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Browser visual smoke tests for SHOSHO Particle Worlds",
+  "scripts": {
+    "test:browser": "node tests/browser-smoke.cjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.57.0"
+  }
+}
