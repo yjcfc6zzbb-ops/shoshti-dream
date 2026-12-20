@@ -5,6 +5,7 @@ const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
 
 const root = path.resolve(__dirname, "..");
+fs.mkdirSync(path.join(root, "test-results"), { recursive: true });
 const mime = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript" };
 const server = http.createServer((req, res) => {
   const pathname = decodeURIComponent(new URL(req.url, "http://127.0.0.1").pathname);
