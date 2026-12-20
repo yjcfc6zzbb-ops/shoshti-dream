@@ -160,9 +160,13 @@ ART = {
 "  /__________\\",
 ],
 }
-COLORS = {"rose":"\033[38;5;211m","butterfly":"\033[38;5;183m",
-          "cat":"\033[38;5;189m","galaxy":"\033[38;5;117m",
-          "rain":"\033[38;5;121m","swing":"\033[38;5;151m",\n          "heart":"\033[38;5;211m","castle":"\033[38;5;183m",\n          "ocean":"\033[38;5;117m","house":"\033[38;5;222m"}
+COLORS = {
+    "rose": "\033[38;5;211m", "butterfly": "\033[38;5;183m",
+    "cat": "\033[38;5;189m", "galaxy": "\033[38;5;117m",
+    "rain": "\033[38;5;121m", "swing": "\033[38;5;151m",
+    "heart": "\033[38;5;211m", "castle": "\033[38;5;183m",
+    "ocean": "\033[38;5;117m", "house": "\033[38;5;222m",
+}
 RESET = "\033[0m"
 
 def render(name: str, frame: int) -> str:
@@ -177,6 +181,15 @@ def render(name: str, frame: int) -> str:
         lines[1:3] = ["              ( -.- )", "               > ^ <"]
     elif name == "rose" and frame % 2:
         lines[0] = "                      *  ."
+    elif name == "swing" and frame % 2:
+        lines[0] = "      *                 .       ."
+    elif name == "ocean":
+        lines = [line.replace("~", "∿") if i % 2 == frame % 2 else line
+                 for i, line in enumerate(lines)]
+    elif name == "heart" and frame % 2:
+        lines[0] = "      .-******-.   .-******-."
+    elif name == "house" and frame % 2:
+        lines[5] = "   |  *  *   |"
     return "\n".join(lines)
 
 def main() -> None:
