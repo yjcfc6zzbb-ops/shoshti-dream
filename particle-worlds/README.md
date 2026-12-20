@@ -26,7 +26,7 @@ The smoke test checks JavaScript syntax, scene catalog counts, navigation wrapar
 
 ## Python ASCII study
 
-`python/ascii_preview.py` is a separate terminal study utility. It is not executed by the browser and does not power the live page.
+`python/ascii_preview.py` is a separate terminal study utility with all ten ASCII compositions. Example: `python python/ascii_preview.py swing`. It is not executed by the browser and does not power the live page.
 
 ## Hosting
 
