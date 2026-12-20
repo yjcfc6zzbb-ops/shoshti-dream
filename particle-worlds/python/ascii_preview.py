@@ -104,17 +104,39 @@ ART = {
 "  ~~~~~~~~~~~~~~~",
 ],
 "swing": [
-"       .                 .       *",
-"          _/\\_",
-"       _/     \\____",
-"     _/   .        \\___",
-"    /  .     .         \\",
-"   /_____________________\\",
-"       ||          ||",
-"       ||    ___   ||",
-"       ||   /   \\  ||",
-" ~~~~~~||~~~~~~~~~~~~~~~~~~~~",
-"  ~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+" .      ✿        .       ✿       .       ✿      .",
+"      _/\\_          .       .",
+"  _.-'    '-._              ✿",
+" /  ✿   .     \\____",
+"/      .           \\____",
+"\\  .      ✿          __\\",
+" \\___________________/  \\",
+"   \\                 /",
+"    \\   .       .   /",
+"     \\             /",
+"      \\           /",
+"       \\         /",
+"        \\       /",
+"         \\     /",
+"          |     |",
+"          |     |",
+"          |     |",
+"          |     |",
+"          |     |",
+"          |     |",
+"          |     |",
+"          |     |",
+"          |_____ |",
+"          /______\\",
+"         /________\\",
+"    .       /    \\       .",
+"           /      \\",
+"          /________\\",
+"~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+" ~~~~~~~  ~~~~~~~~~~  ~~~~~~~~~~  ~~~~~~~~~  ~~~~~~~",
+"    ~~~~~~~~~   ~~~~~~~~~~   ~~~~~~~~~   ~~~~~~~~~",
+" .       *         .        *       .        ✦",
+"        .       .       .        .",
 ],
 "heart": [
 "      .-******-.   .-******-.",
@@ -181,8 +203,22 @@ def render(name: str, frame: int) -> str:
         lines[1:3] = ["              ( -.- )", "               > ^ <"]
     elif name == "rose" and frame % 2:
         lines[0] = "                      *  ."
-    elif name == "swing" and frame % 2:
-        lines[0] = "      *                 .       ."
+    elif name == "swing":
+        season = (frame // 22) % 4
+        glyph = ("✿", "❧", "❄", "✦")[season]
+        wave = ("≈", "∿", "≈", "~")[season]
+        lines = [line.replace("✿❧❄✦"[0], glyph) for line in lines]
+        lines = [line.replace("~", wave) if i >= 28 else line for i, line in enumerate(lines)]
+        if season == 1:
+            for k in range(4):
+                row, col = 2 + (frame * 3 + k * 5) % 13, 4 + (frame * 7 + k * 11) % 48
+                if row < len(lines):
+                    lines[row] = lines[row][:col] + "❧" + lines[row][col + 1:]
+        elif season == 2:
+            for k in range(8):
+                row, col = 1 + (frame * 5 + k * 3) % 23, 2 + (frame * 13 + k * 7) % 55
+                if row < len(lines):
+                    lines[row] = lines[row][:col] + "❄" + lines[row][col + 1:]
     elif name == "ocean":
         lines = [line.replace("~", "∿") if i % 2 == frame % 2 else line
                  for i, line in enumerate(lines)]
