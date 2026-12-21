@@ -466,147 +466,148 @@ function drawRoseScaffold(w,h,t){
 }
 
 function drawSpiderLilyCinematic(w,h,t){
- const S=Math.min(w/390,h/520),cx=w*.5,fy=h*.365,horizon=h*.685;
- const phase=((t%15)+15)%15;
- const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
- const bloom=phase<1?0:phase<3?ease((phase-1)/2):phase<8.8?1:phase<10.8?1-ease((phase-8.8)/2):0;
- const reveal=phase<1?0:phase<3?ease((phase-1)/2):phase<8.8?1:phase<10.8?1-ease((phase-8.8)/2):0;
- const bud=phase<1?ease(phase):phase<11.8?0:phase<13.8?1:1-ease((phase-13.8)/1.2);
- const dissolve=phase>=8.8&&phase<10.8?ease((phase-8.8)/2):phase>=10.8&&phase<11.8?1-ease(phase-10.8):0;
- const haze=ctx.createRadialGradient(cx,fy,2,cx,fy,Math.min(w,h)*.62);
- haze.addColorStop(0,"#a51e4a42");haze.addColorStop(.45,"#51152c24");haze.addColorStop(1,"#05050a00");
- ctx.fillStyle=haze;ctx.fillRect(0,0,w,h);
- const sky=ctx.createLinearGradient(0,0,0,horizon);
- sky.addColorStop(0,"#080812");sky.addColorStop(.58,"#17101d");sky.addColorStop(1,"#3a172b");
- ctx.fillStyle=sky;ctx.fillRect(0,0,w,horizon);
- for(let i=0;i<125;i++){const sx=(i*83.17%w),sy=(i*47.31%Math.max(1,horizon));ctx.globalAlpha=.12+.34*(.5+.5*Math.sin(t*.7+i));ctx.fillStyle=i%9===0?"#ffb4c8":"#e8e4f0";ctx.fillRect(sx,sy,i%17===0?1.7:.8,i%17===0?1.7:.8)}ctx.globalAlpha=1;
- // distant garden silhouettes and a low veil of mist
- for(let layer=0;layer<3;layer++){
-  ctx.beginPath();ctx.moveTo(0,horizon+layer*7*S);
-  for(let x=0;x<=w+4;x+=5)ctx.lineTo(x,horizon+layer*7*S+Math.sin(x*.012+layer*2.1)*5*S+Math.sin(x*.031+layer)*2*S);
-  ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.closePath();ctx.fillStyle=["#201020","#130d19","#080810"][layer];ctx.fill();
+ const S=Math.min(w/390,h/560),cx=w*.5,horizon=h*.665,flowerY=h*.345,phase=((t%15)+15)%15;
+ const clamp=v=>Math.max(0,Math.min(1,v)),ease=v=>{v=clamp(v);return v*v*(3-2*v)};
+ const opening=ease((phase-.45)/1.75),full=phase<2.2?opening:phase<9.1?1:1-ease((phase-9.1)/1.75);
+ const bud=phase<.65?1:phase<2.15?1-opening:phase<13.1?0:phase<14.6?ease((phase-13.1)/1.5):1;
+ const dissolve=phase<9.1?0:phase<11.1?ease((phase-9.1)/2):phase<12?1-ease((phase-11.1)/.9):0;
+ const field=ease((phase-4.7)/1.7);
+ ctx.save();
+ // Deep black star field and a very thin violet horizon.
+ ctx.fillStyle="#030308";ctx.fillRect(0,0,w,h);
+ for(let i=0;i<175;i++){
+  const x=(i*83.17%w),y=(i*47.31%(horizon+30*S));
+  ctx.globalAlpha=.12+.34*(.5+.5*Math.sin(t*.72+i*1.7));
+  ctx.fillStyle=i%13===0?"#ff9b9d":"#d8d8e6";
+  ctx.beginPath();ctx.arc(x,y,(i%19===0?1.25:.55)*S,0,Math.PI*2);ctx.fill();
  }
- ctx.globalAlpha=.12;ctx.fillStyle="#eaa1b5";ctx.filter="blur(12px)";
- ctx.fillRect(0,horizon-10*S,w,24*S);ctx.filter="none";ctx.globalAlpha=1;
- // water, with a broken moonlit horizon
+ ctx.globalAlpha=1;
+ const band=ctx.createLinearGradient(0,horizon-18*S,0,horizon+15*S);
+ band.addColorStop(0,"#100a17");band.addColorStop(.48,"#4a1a35");band.addColorStop(1,"#140b19");
+ ctx.fillStyle=band;ctx.fillRect(0,horizon-18*S,w,34*S);
+ ctx.globalAlpha=.55;ctx.fillStyle="#9c3154";ctx.filter="blur(8px)";
+ ctx.fillRect(0,horizon-5*S,w,7*S);ctx.filter="none";ctx.globalAlpha=1;
+ // Red grass and distant flower-like sparks grow along the far bank.
+ for(let i=0;i<260;i++){
+  const x=(i*37.71%w),base=horizon-3*S,ht=(5+(i*17%29))*S*field;
+  const sway=Math.sin(t*1.8+i*.7)*2.2*S;
+  ctx.globalAlpha=field*(.24+(i%5)*.075);
+  ctx.strokeStyle=i%4===0?"#ff654e":i%3===0?"#a91e3d":"#e83b4c";
+  ctx.lineWidth=(.55+i%3*.22)*S;ctx.beginPath();ctx.moveTo(x,base);
+  ctx.quadraticCurveTo(x+sway,base-ht*.7,x+sway*1.5,base-ht);ctx.stroke();
+  if(i%11===0){ctx.fillStyle="#ff7658";ctx.shadowColor="#ff3d4f";ctx.shadowBlur=5*S;ctx.beginPath();ctx.arc(x+sway*1.5,base-ht,1.4*S,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0}
+ }
+ ctx.globalAlpha=1;
+ // Dark water pool with broken, moving red reflections.
  const water=ctx.createLinearGradient(0,horizon,0,h);
- water.addColorStop(0,"#351528");water.addColorStop(.25,"#1b101f");water.addColorStop(1,"#05060b");
+ water.addColorStop(0,"#160b19");water.addColorStop(.35,"#090811");water.addColorStop(1,"#020207");
  ctx.fillStyle=water;ctx.fillRect(0,horizon,w,h-horizon);
- for(let i=0;i<38;i++){
-  const y=horizon+((i*17+t*8)%(h-horizon)),span=(12+(i%8)*11)*S;
-  ctx.globalAlpha=.05+(i%4)*.012;ctx.strokeStyle=i%3?"#d77b9b":"#f4bdc0";ctx.lineWidth=.7*S;
-  ctx.beginPath();ctx.moveTo(cx-span,y);ctx.quadraticCurveTo(cx,y+Math.sin(t+i)*2*S,cx+span,y);ctx.stroke();
+ for(let i=0;i<90;i++){
+  const y=horizon+((i*13.7+t*10)%(h-horizon)),x=(i*71.3%w)+Math.sin(t*.8+i)*8*S;
+  ctx.globalAlpha=.035+.075*(1-(y-horizon)/(h-horizon));
+  ctx.fillStyle=i%4===0?"#ff8a86":"#a93652";
+  ctx.fillRect(x,y,(5+i%13*2)*S,.7*S);
  }
- ctx.globalAlpha=1;
- // reeds frame the reflection pool
- for(let i=0;i<52;i++){
-  const side=i%2?1:-1,x=i%2?w-(i*19%Math.max(1,w*.22)):i*19%Math.max(1,w*.22);
-  const y=horizon+(i*23%(h-horizon)),len=(12+i%7*5)*S;
-  ctx.strokeStyle=i%3?"#4c5947":"#927052";ctx.globalAlpha=.25;
-  ctx.lineWidth=.8*S;ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+side*4*S,y-len*.5,x+side*7*S,y-len);ctx.stroke();
- }
- ctx.globalAlpha=1;
- // stem and two blade-like leaves
- const sway=Math.sin(t*.9)*2.5*S;
- ctx.save();ctx.strokeStyle="#728d60";ctx.lineWidth=2.6*S;ctx.shadowColor="#a3bd78";ctx.shadowBlur=7*S;
- ctx.beginPath();ctx.moveTo(cx,horizon+8*S);ctx.bezierCurveTo(cx-8*S+sway,h*.64,cx+8*S-sway,fy+130*S,cx,fy+35*S);ctx.stroke();
+ // Slender curved stem and two narrow leaves.
+ const stemSway=Math.sin(t*1.05)*2.4*S;
+ ctx.globalAlpha=1;ctx.strokeStyle="#697c4d";ctx.lineWidth=2.2*S;ctx.shadowColor="#91a76a";ctx.shadowBlur=4*S;
+ ctx.beginPath();ctx.moveTo(cx,horizon+5*S);ctx.bezierCurveTo(cx-5*S+stemSway,h*.61,cx+7*S-stemSway,flowerY+100*S,cx+stemSway,flowerY+22*S);ctx.stroke();ctx.shadowBlur=0;
  for(const side of [-1,1]){
-  ctx.save();ctx.translate(cx,fy+108*S);ctx.scale(side,1);
-  const lg=ctx.createLinearGradient(0,0,112*S,-23*S);lg.addColorStop(0,"#1b332b");lg.addColorStop(.58,"#587c54");lg.addColorStop(1,"#a4ad70");
-  ctx.fillStyle=lg;ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(42*S,-35*S,112*S,-27*S);ctx.quadraticCurveTo(75*S,12*S,0,0);ctx.fill();
-  ctx.strokeStyle="#a7bd7d";ctx.globalAlpha=.55;ctx.lineWidth=.8*S;ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(54*S,-20*S,108*S,-27*S);ctx.stroke();
+  ctx.save();ctx.translate(cx,flowerY+98*S);ctx.scale(side,1);
+  const leaf=ctx.createLinearGradient(0,0,74*S,-20*S);leaf.addColorStop(0,"#203529");leaf.addColorStop(.6,"#536d48");leaf.addColorStop(1,"#8b9660");
+  ctx.fillStyle=leaf;ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(27*S,-29*S,78*S,-22*S);ctx.quadraticCurveTo(48*S,8*S,0,0);ctx.fill();ctx.restore();
+ }
+ // Closed upright red bud at the beginning and at the end of the loop.
+ if(bud>.005){
+  ctx.save();ctx.translate(cx+stemSway,flowerY+7*S);ctx.globalAlpha=bud;
+  const bg=ctx.createLinearGradient(-8*S,-27*S,10*S,24*S);bg.addColorStop(0,"#ff5c51");bg.addColorStop(.45,"#e82c32");bg.addColorStop(1,"#8d172d");
+  ctx.fillStyle=bg;ctx.shadowColor="#ff3d42";ctx.shadowBlur=12*S;
+  ctx.beginPath();ctx.moveTo(-5*S,24*S);ctx.quadraticCurveTo(-10*S,0,-4*S,-29*S);ctx.quadraticCurveTo(0,-35*S,4*S,-29*S);ctx.quadraticCurveTo(11*S,0,5*S,24*S);ctx.closePath();ctx.fill();
   ctx.restore();
  }
- ctx.restore();
- // a real six-petal spider-lily silhouette, unfurling from the center
- const petalPath=(a,scale,alpha)=>{
-  ctx.save();ctx.translate(cx,fy);ctx.rotate(a);ctx.scale(scale,scale);
-  const g=ctx.createLinearGradient(0,-48*S,126*S,16*S);
-  g.addColorStop(0,"#861437");g.addColorStop(.25,"#c91f50");g.addColorStop(.58,"#fa557b");g.addColorStop(.82,"#ff91a5");g.addColorStop(1,"#a71849");
-  ctx.globalAlpha=alpha;ctx.fillStyle=g;ctx.strokeStyle="#ff9caf";ctx.lineWidth=1.05*S;
-  ctx.shadowColor="#ff356b";ctx.shadowBlur=15*S;
+ // Spider-lily petals: thin recurved ribbons, not round flower discs.
+ const petal=(angle,index,alpha,mirror=false)=>{
+  const open=ease((phase-.55-index*.055)/1.65);
+  const len=(70+(index%4)*9)*S*(.16+.84*open);
+  const curl=(index%2?1:-1);
+  ctx.save();ctx.translate(cx,flowerY);ctx.rotate(angle+Math.sin(t*.8+index)*.018);
+  ctx.globalAlpha=alpha;ctx.lineCap="round";ctx.lineJoin="round";
+  const width=(1.7+(index%3)*.35)*S;
+  const grad=ctx.createLinearGradient(0,0,len,-len*.48);
+  grad.addColorStop(0,"#a91b38");grad.addColorStop(.42,index%3===0?"#ff493f":"#ed303b");grad.addColorStop(.78,"#ff715b");grad.addColorStop(1,"#b51d3a");
+  ctx.strokeStyle=grad;ctx.lineWidth=width;ctx.shadowColor="#ff3b48";ctx.shadowBlur=8*S;
   ctx.beginPath();ctx.moveTo(0,0);
-  ctx.bezierCurveTo(27*S,-10*S,52*S,-66*S,94*S,-58*S);
-  ctx.bezierCurveTo(119*S,-53*S,132*S,-28*S,119*S,-7*S);
-  ctx.bezierCurveTo(111*S,7*S,96*S,14*S,84*S,8*S);
-  ctx.bezierCurveTo(105*S,2*S,111*S,-17*S,94*S,-31*S);
-  ctx.bezierCurveTo(67*S,-49*S,35*S,-9*S,0,0);
-  ctx.closePath();ctx.fill();ctx.shadowBlur=0;
-  ctx.globalAlpha=alpha*.7;ctx.strokeStyle="#ffb7c4";ctx.lineWidth=.8*S;
-  ctx.beginPath();ctx.moveTo(3*S,-1*S);ctx.bezierCurveTo(39*S,-17*S,73*S,-55*S,106*S,-39*S);ctx.stroke();
+  ctx.bezierCurveTo(len*.28,-len*.12,len*.66,-len*.83,len*.91,-len*.56);
+  ctx.bezierCurveTo(len*1.13,-len*.31,len*.91,-len*.02,len*.73,len*.08);
+  ctx.stroke();
+  ctx.strokeStyle="#ff8b79";ctx.lineWidth=.55*S;ctx.shadowBlur=2*S;
+  ctx.beginPath();ctx.moveTo(2*S,-1*S);ctx.bezierCurveTo(len*.3,-len*.18,len*.72,-len*.72,len*.91,-len*.56);ctx.stroke();
   ctx.restore();
  };
- // Each petal opens a fraction later than the previous one.
- for(let k=0;k<6;k++){
-  const stagger=ease((phase-1-k*.13)/1.45);
-  const scale=(.12+.88*stagger)*(.985+.015*Math.sin(t*1.4+k));
-  const angle=k*Math.PI/3-Math.PI/2+Math.sin(t*.55+k)*.018;
-  petalPath(angle,scale,reveal);
- }
- // eighteen arching filaments with warm pollen anthers
- if(reveal>.02){
-  for(let k=0;k<18;k++){
-   const a=k*Math.PI/9-Math.PI/2,extension=(.15+.85*ease((phase-1.15-(k%3)*.08)/1.2));
-   const len=(68+(k%4)*9)*S*extension,lean=Math.sin(t*1.7+k*.8)*3*S;
-   const x=Math.cos(a)*len+lean,y=Math.sin(a)*len-7*S;
-   ctx.save();ctx.translate(cx,fy);ctx.globalAlpha=reveal;ctx.strokeStyle=k%3===0?"#ffc0a4":"#ff7998";
-   ctx.shadowColor="#ff547d";ctx.shadowBlur=7*S;ctx.lineWidth=(.8+(k%3)*.13)*S;
-   ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(Math.cos(a)*len*.55+lean,Math.sin(a)*len*.62-12*S,x,y);ctx.stroke();
-   ctx.strokeStyle="#ffe0ad";ctx.lineWidth=.7*S;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+Math.cos(a)*9*S,y+Math.sin(a)*9*S);ctx.stroke();
-   ctx.fillStyle="#ffe4aa";ctx.shadowColor="#ffd06c";ctx.shadowBlur=10*S;ctx.beginPath();ctx.arc(x+Math.cos(a)*9*S,y+Math.sin(a)*9*S,1.8*S,0,Math.PI*2);ctx.fill();ctx.restore();
+ const flowerAlpha=full*(1-dissolve*.82);
+ if(flowerAlpha>.005){
+  // Eight curved petals at staggered angles create the characteristic spidery silhouette.
+  for(let i=0;i<8;i++)petal(i*Math.PI/4-Math.PI/2,i,flowerAlpha);
+  // Fine arching stamens with tiny glowing pollen tips.
+  for(let i=0;i<22;i++){
+   const a=i*Math.PI/11-Math.PI/2,len=(62+(i%5)*8)*S*opening;
+   const sway=Math.sin(t*1.9+i*.73)*2.6*S;
+   const x=Math.cos(a)*len+sway,y=Math.sin(a)*len-5*S;
+   ctx.save();ctx.translate(cx,flowerY);ctx.globalAlpha=flowerAlpha;
+   ctx.strokeStyle=i%4===0?"#ffb18b":"#ff6c69";ctx.lineWidth=.75*S;ctx.shadowColor="#ff4b53";ctx.shadowBlur=5*S;
+   ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(Math.cos(a)*len*.62+sway,Math.sin(a)*len*.72-8*S,x,y);ctx.stroke();
+   ctx.fillStyle="#ffd49a";ctx.shadowColor="#ffb45e";ctx.shadowBlur=8*S;
+   ctx.beginPath();ctx.arc(x+Math.cos(a)*5*S,y+Math.sin(a)*5*S,1.35*S,0,Math.PI*2);ctx.fill();ctx.restore();
+  }
+  // Fine red dust hangs around the flower and drifts upward.
+  for(let i=0;i<340;i++){
+   const a=i*2.39996,rad=(8+(i*19%74))*S;
+   const x=cx+Math.cos(a)*rad+Math.sin(t*1.3+i)*3*S;
+   const y=flowerY+Math.sin(a)*rad*.68+Math.cos(t+i*.4)*3*S;
+   ctx.globalAlpha=flowerAlpha*(.12+(i%7)*.035);
+   ctx.fillStyle=i%5===0?"#ffc18e":"#ff4d50";ctx.beginPath();ctx.arc(x,y,(i%4===0?1.1:.55)*S,0,Math.PI*2);ctx.fill();
   }
  }
- // closed red bud before the bloom, and again after the dust settles
- if(bud>.01){
-  ctx.save();ctx.translate(cx,fy+8*S);ctx.globalAlpha=bud;
-  ctx.strokeStyle="#789365";ctx.lineWidth=2*S;ctx.beginPath();ctx.moveTo(0,80*S);ctx.quadraticCurveTo(2*S,36*S,0,8*S);ctx.stroke();
-  const bg=ctx.createLinearGradient(-18*S,-8*S,18*S,25*S);bg.addColorStop(0,"#ff8298");bg.addColorStop(.4,"#c21d4b");bg.addColorStop(1,"#64132f");
-  ctx.fillStyle=bg;ctx.shadowColor="#ff416d";ctx.shadowBlur=12*S;
-  ctx.beginPath();ctx.moveTo(0,27*S);ctx.bezierCurveTo(-27*S,12*S,-20*S,-22*S,-5*S,-43*S);ctx.quadraticCurveTo(0,-54*S,5*S,-43*S);ctx.bezierCurveTo(20*S,-22*S,27*S,12*S,0,27*S);ctx.fill();
-  ctx.strokeStyle="#ff9aac";ctx.lineWidth=1*S;ctx.beginPath();ctx.moveTo(0,23*S);ctx.quadraticCurveTo(-7*S,-9*S,0,-48*S);ctx.quadraticCurveTo(7*S,-9*S,0,23*S);ctx.stroke();ctx.restore();
+ // Dissolve the complete flower into a rising/falling cloud of red particles.
+ if(dissolve>.001){
+  for(let i=0;i<520;i++){
+   const a=i*2.39996,rad=(12+(i*31%116))*S;
+   const spread=dissolve;
+   const x=cx+Math.cos(a)*rad*spread+Math.sin(t*1.6+i)*12*S*spread;
+   const y=flowerY+Math.sin(a)*rad*.7*spread+Math.cos(t*1.15+i*.7)*16*S*spread;
+   ctx.globalAlpha=(.42*(1-dissolve*.55))*(.35+.65*(.5+.5*Math.sin(t*2+i)));
+   ctx.fillStyle=i%6===0?"#ffad7a":"#ff3e4d";ctx.shadowColor="#ff3e4d";ctx.shadowBlur=5*S;
+   ctx.beginPath();ctx.arc(x,y,(.5+i%3*.28)*S,0,Math.PI*2);ctx.fill();
+  }
  }
- // particle dust is the transition itself, not an overlay around a static drawing
- const count=particles.length||1300;
- for(let i=0;i<count;i++){
-  const p=particles[i],pet=i%6,z=((i*0.61803398875)%1),a=pet*Math.PI/3-Math.PI/2;
-  const px= (8+z*116)*S,py=(-9-49*z*z+Math.sin(z*Math.PI)*13+Math.sin(i*12.3)*2.2)*S;
-  const rx=px*Math.cos(a)-py*Math.sin(a),ry=px*Math.sin(a)+py*Math.cos(a);
-  const targetX=cx+rx,targetY=fy+ry;
-  const scatter=dissolve*(34+((i*37)%112))*S;
-  const driftX=Math.sin(i*8.17+t*1.4)*scatter,driftY=Math.cos(i*5.31+t*1.15)*scatter;
-  const form=phase<1?0:phase<3?ease((phase-1)/2):phase<8.8?1:phase<10.8?1-ease((phase-8.8)/2):phase<11.8?0:phase<13.8?0:0;
-  let x=targetX+(driftX),y=targetY+driftY;
-  if(phase<1||phase>=11.8){x=cx+Math.sin(i*2.1+t*.5)*2*S;y=fy+30*S+((i%19)-9)*1.2*S}
-  if(phase>=10.8&&phase<11.8){x=cx+Math.sin(i*8.17+t)*scatter;y=fy+Math.cos(i*5.31+t)*scatter}
-  const alpha=(phase>=8.8&&phase<11.8)?(.72*(phase<10.8?1:1-ease(phase-10.8))):phase<1?.04:phase<3?(.2+.5*ease((phase-1)/2)):.42;
-  if(phase>=11.8&&phase<13.8)continue;
-  ctx.globalAlpha=alpha*(.55+.45*(.5+.5*Math.sin(t*3+i)));
-  ctx.fillStyle=i%9<6?"#ff557b":i%9<8?"#ff9aaa":"#ffd49a";
-  ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=4*S;ctx.beginPath();ctx.arc(x,y,(.55+(i%4)*.22)*S,0,Math.PI*2);ctx.fill();
- }
- ctx.globalAlpha=1;ctx.shadowBlur=0;
- // mirrored, horizontally broken reflection of the flower on the lake
- if(reveal>.01){
+ ctx.shadowBlur=0;ctx.globalAlpha=1;
+ // Soft, fragmented mirrored flower on the water surface.
+ if(flowerAlpha>.01){
   ctx.save();ctx.beginPath();ctx.rect(0,horizon,w,h-horizon);ctx.clip();
-  ctx.translate(0,horizon*1.31);ctx.scale(1,-.31);
-  ctx.globalAlpha=.18*reveal;ctx.filter="blur(1.2px)";
-  for(let k=0;k<6;k++)petalPath(k*Math.PI/3-Math.PI/2,.94,.18*reveal);
-  ctx.filter="none";ctx.restore();
-  // ripples cut the reflected light into moving horizontal fragments
-  for(let i=0;i<95;i++){
-   const y=horizon+((i*7.7+t*12)%(h-horizon)),x=cx+Math.sin(i*1.9+t*.6)*(12+i%9*12)*S;
-   ctx.globalAlpha=.05+.09*(1-(y-horizon)/(h-horizon));ctx.fillStyle=i%3?"#ff7899":"#ffd6a5";
-   ctx.fillRect(x-(2+i%7)*S,y,(4+i%7*2)*S,.7*S);
+  for(let i=0;i<170;i++){
+   const a=i*2.39996,rad=(8+(i*17%108))*S;
+   const x=cx+Math.cos(a)*rad*.78+Math.sin(t+i)*2*S;
+   const y=horizon+Math.abs(Math.sin(a)*rad*.5)+((i*7+t*8)%(h-horizon))*.025;
+   ctx.globalAlpha=.10*flowerAlpha*(1-(y-horizon)/(h-horizon));
+   ctx.fillStyle=i%4===0?"#ff9a86":"#e83c55";
+   ctx.fillRect(x,y,(2+i%6)*S,.8*S);
+  }
+  ctx.restore();
+ }
+ // During the empty beat, a small red particle flare settles near the waterline.
+ if(phase>10.5&&phase<13.2){
+  const q=phase<11.7?1-ease((phase-10.5)/1.2):ease((phase-11.7)/1.5);
+  for(let i=0;i<115;i++){
+   const a=i*2.39996,rad=(3+(i*11%37))*S*q;
+   ctx.globalAlpha=.34*q;ctx.fillStyle=i%4?"#ff454e":"#ffb27c";
+   ctx.beginPath();ctx.arc(cx+Math.cos(a)*rad,horizon-8*S+Math.sin(a)*rad*.32,(.5+i%3*.25)*S,0,Math.PI*2);ctx.fill();
   }
  }
- ctx.globalAlpha=1;ctx.filter="none";ctx.shadowBlur=0;
- // floating pollen and a soft vignette finish the shot
- for(let i=0;i<42;i++){
-  const x=(i*71.3+t*4)%w,y=(i*43.7+Math.sin(t*.5+i)*13*S)%(horizon+25*S);
-  ctx.globalAlpha=.14+.28*(.5+.5*Math.sin(t*2+i));ctx.fillStyle=i%4?"#ff9caf":"#ffe0a4";
-  ctx.beginPath();ctx.arc(x,y,(i%3?0.7:1.3)*S,0,Math.PI*2);ctx.fill();
- }
- ctx.globalAlpha=1;
+ // Final vignette keeps the flower isolated against the black.
+ const vignette=ctx.createRadialGradient(cx,flowerY,Math.min(w,h)*.12,cx,flowerY,Math.max(w,h)*.78);
+ vignette.addColorStop(0,"#00000000");vignette.addColorStop(1,"#00000088");
+ ctx.fillStyle=vignette;ctx.fillRect(0,0,w,h);
+ ctx.restore();
 }
 function animateParticles(now=performance.now()){if(!active||active.kind!=="particle")return;const w=canvas.clientWidth,h=canvas.clientHeight,t=(now-start)/1000;if(!particles.length)initParticles();ctx.clearRect(0,0,w,h);ctx.fillStyle="#050509";ctx.fillRect(0,0,w,h);if(active.shape==="flower"){drawSpiderLilyCinematic(w,h,t);const codePanel=$("#codeSample").parentElement;if(codePanel.scrollHeight>codePanel.clientHeight){const span=codePanel.scrollHeight-codePanel.clientHeight,position=(t*9)%(span*2);codePanel.scrollTop=position<=span?position:span*2-position}raf=requestAnimationFrame(animateParticles);return;}
  // atmospheric star field
