@@ -261,22 +261,23 @@ function setupCanvas(){
 function rand(a,b){return a+Math.random()*(b-a)}
 function heartPoint(t){return{x:16*Math.pow(Math.sin(t),3),y:-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))}}
 function targetFor(shape,i,n,t,w,h){
- const cx=w*.5,cy=h*.43,S=Math.min(w,h)/430,u=((i*.61803398875)%1),v=((i*.754877666)%1),a=i/n*Math.PI*2;
+ const cx=w*.5,cy=h*.405,S=Math.min(w,h)/430,u=((i*.61803398875)%1),v=((i*.754877666)%1),a=i/n*Math.PI*2;
  const radial=Math.sqrt(v),j=i%Math.max(1,Math.floor(n/6)),q=j/Math.max(1,Math.floor(n/6));
  if(shape==="flower"){
-  const group=i%12,idx=Math.floor(i/12),u2=(idx%Math.ceil(n/12))/Math.ceil(n/12);
+  const group=i%12,idx=Math.floor(i/12),z=(idx%Math.ceil(n/12))/Math.ceil(n/12);
   if(group<6){
-   const pet=group,ang=pet*Math.PI/3-Math.PI/2;
-   const along=u2,reach=126,curveX=9+along*reach+Math.sin(along*Math.PI)*13;
-   const width=Math.pow(Math.sin(along*Math.PI),.72)*12+1;
-   const curveY=Math.sin(along*Math.PI*1.08)*25-Math.pow(along,2)*19;
-   const off=Math.sin(idx*17.31)*width*.62;
+   const pet=group,ang=pet*Math.PI/3-Math.PI/2+t*.012,reach=116;
+   const along=z,curveX=along*reach,curveY=-12*Math.sin(along*Math.PI)-25*along*along+7*Math.sin(along*Math.PI*2);
+   const width=(1.2+8*Math.pow(Math.sin(along*Math.PI),.8))*(.55+.45*Math.sin(t*1.1+pet));
+   const off=Math.sin(idx*17.31)*width*.55;
    const xx=curveX,yy=curveY+off;
-   return{x:cx+(xx*Math.cos(ang)-yy*Math.sin(ang))*S*.94,y:h*.405+(xx*Math.sin(ang)+yy*Math.cos(ang))*S*.94};
+   return{x:cx+(xx*Math.cos(ang)-yy*Math.sin(ang))*S,y:cy+(xx*Math.sin(ang)+yy*Math.cos(ang))*S};
   }
-  if(group<9){const z=u2;return{x:cx+(group-7)*3*S+Math.sin(z*1.4)*7*S,y:h*.405+z*190*S}}
-  if(group<11){const z=u2,side=group===9?-1:1;return{x:cx+side*(z*105+8)*S,y:h*.405+78*S+Math.sin(z*Math.PI)*19*S}}
-  const z=u2;return{x:cx+(u-.5)*w*.88,y:h*.72+z*70*S}
+  if(group<12){
+   const filament=group-6,ang=filament*Math.PI/3-Math.PI/2+(z-.5)*.22;
+   const reach=24+z*77,curve=-z*29+Math.sin(z*Math.PI)*9;
+   return{x:cx+Math.cos(ang)*reach*S,y:cy+Math.sin(ang)*reach*S+curve*S};
+  }
  }
  if(shape==="butterfly"){
   const group=i%4,side=group<2?-1:1,upper=group%2===0,local=Math.floor(i/4),along=local/Math.ceil(n/4),ang=along*Math.PI*2,rr=Math.sqrt(v);
@@ -326,28 +327,88 @@ function targetFor(shape,i,n,t,w,h){
   if(glyph==="O"){const a2=local*Math.PI*2;return{x:cx+x0+Math.cos(a2)*17*S,y:cy+Math.sin(a2)*25*S}}
   const paths=glyph==="H"?[[-15,-25],[-15,25],[-15,0],[15,0],[15,-25],[15,25]]:[[15,-25],[-7,-25],[-15,-17],[-15,-6],[-7,0],[8,0],[15,7],[15,17],[7,25],[-15,25]];
   let total=0,lengths=[];for(let q=1;q<paths.length;q++){const dx=paths[q][0]-paths[q-1][0],dy=paths[q][1]-paths[q-1][1],len=Math.hypot(dx,dy);lengths.push(len);total+=len}
-  let d=local*total;for(let q=1;q<paths.length;q++){const a=paths[q-1],b=paths[q],len=lengths[q-1];if(d<=len||q===paths.length-1){const z=Math.max(0,Math.min(1,d/len));return{x:cx+x0+(a[0]+(b[0]-a[0])*z)*S,y:cy+(a[1]+(b[1]-a[1])*z)*S}}d-=len}
+  let d=local*total;for(let q=1;q<paths.length;q++){const aa=paths[q-1],bb=paths[q],len=lengths[q-1];if(d<=len||q===paths.length-1){const z=Math.max(0,Math.min(1,d/len));return{x:cx+x0+(aa[0]+(bb[0]-aa[0])*z)*S,y:cy+(aa[1]+(bb[1]-aa[1])*z)*S}}d-=len}
  }
  return{x:cx+Math.cos(a)*Math.min(w,h)*.2,y:cy+Math.sin(a)*Math.min(w,h)*.2};
 }
 function initParticles(){const r=canvas.getBoundingClientRect(),w=r.width,h=r.height;particles=Array.from({length:active.shape==="tree"?950:1300},(_,i)=>({x:rand(0,w),y:rand(0,h),vx:rand(-.3,.3),vy:rand(-.3,.3),size:rand(.45,1.65),seed:Math.random()*100,phase:Math.random()*6.28}))}
 function drawLilyScaffold(w,h,t){
  const S=Math.min(w,h)/430,cx=w*.5,flowerY=h*.405,horizon=h*.72;
- const haze=ctx.createRadialGradient(cx,flowerY,2,cx,flowerY,Math.min(w,h)*.48);haze.addColorStop(0,"#9e214b33");haze.addColorStop(.42,"#45132a20");haze.addColorStop(1,"#05050900");ctx.fillStyle=haze;ctx.fillRect(0,0,w,h);
- const sky=ctx.createLinearGradient(0,0,0,horizon);sky.addColorStop(0,"#080711");sky.addColorStop(.7,"#100b19");sky.addColorStop(1,"#211020");ctx.fillStyle=sky;ctx.fillRect(0,0,w,horizon);
- // layered meadow silhouette
- for(let layer=0;layer<3;layer++){ctx.beginPath();ctx.moveTo(0,horizon+layer*8);for(let x=0;x<=w+8;x+=8)ctx.lineTo(x,horizon+layer*8+Math.sin(x*.014+layer*2.4)*5+Math.sin(x*.039+layer)*2);ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.closePath();ctx.fillStyle=["#170d1b","#100a16","#08070e"][layer];ctx.fill()}
- ctx.strokeStyle="#bd718733";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,horizon);ctx.lineTo(w,horizon);ctx.stroke();
- // distant stems and tiny flowers
- for(let i=0;i<110;i++){const x=(i*83.17%w),y=horizon+5+(i*31.7%(h-horizon-5)),height=8+(i%9)*2;ctx.globalAlpha=.16+(i%4)*.035;ctx.strokeStyle=i%3?"#8a536e":"#d99a9f";ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+Math.sin(i)*3,y-height*.5,x+Math.sin(i*2)*5,y-height);ctx.stroke();if(i%4===0){ctx.fillStyle="#e9a1b0";ctx.beginPath();ctx.arc(x+Math.sin(i*2)*5,y-height,1.4,0,Math.PI*2);ctx.fill()}}ctx.globalAlpha=1;
- // stem, leaves and curved veins
- ctx.save();ctx.translate(cx,horizon);ctx.strokeStyle="#78956c";ctx.shadowColor="#9cba78";ctx.shadowBlur=9;ctx.lineWidth=2.5*S;ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(-5*S,-75*S,7*S,-125*S,0,-190*S);ctx.stroke();
- for(const side of [-1,1]){ctx.beginPath();ctx.moveTo(0,-45*S);ctx.bezierCurveTo(side*40*S,-60*S,side*78*S,-104*S,side*115*S,-95*S);ctx.bezierCurveTo(side*82*S,-62*S,side*34*S,-42*S,0,-45*S);ctx.stroke();ctx.lineWidth=.7*S;ctx.beginPath();ctx.moveTo(0,-45*S);ctx.quadraticCurveTo(side*55*S,-72*S,side*105*S,-94*S);ctx.stroke();ctx.lineWidth=2.5*S}ctx.restore();
- // six spider-lily filaments and pollen beads
- for(let j=0;j<6;j++){const a=j*Math.PI/3-Math.PI/2;ctx.save();ctx.translate(cx,flowerY);ctx.rotate(a);ctx.strokeStyle="#ff879e";ctx.shadowColor="#ff426e";ctx.shadowBlur=12;ctx.lineWidth=1.25*S;ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(9*S,-34*S,36*S,-63*S,76*S,-91*S);ctx.stroke();ctx.strokeStyle="#ffc6a0";ctx.lineWidth=.65*S;ctx.beginPath();ctx.moveTo(76*S,-91*S);ctx.lineTo(88*S,-102*S);ctx.stroke();ctx.fillStyle="#ffd18a";ctx.shadowColor="#ffc15d";ctx.beginPath();ctx.arc(89*S,-103*S,2.4*S,0,Math.PI*2);ctx.fill();ctx.restore()}
- const core=ctx.createRadialGradient(cx,flowerY,1,cx,flowerY,22*S);core.addColorStop(0,"#fff0b8");core.addColorStop(.3,"#ff8290");core.addColorStop(1,"#9e1c49");ctx.fillStyle=core;ctx.shadowColor="#ff456e";ctx.shadowBlur=25;ctx.beginPath();ctx.arc(cx,flowerY,8*S,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
- // floating pollen in the air
- for(let i=0;i<42;i++){const x=(i*67.7%w)+Math.sin(t*.5+i)*3,y=(i*41.3%horizon);ctx.globalAlpha=.18+.2*(.5+.5*Math.sin(t*2+i));ctx.fillStyle=i%3?"#f6a2b5":"#ffe0a0";ctx.beginPath();ctx.arc(x,y,1+(i%3)*.35,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
+ // Deep dusk atmosphere and a quiet, layered lakeside.
+ const haze=ctx.createRadialGradient(cx,flowerY,2,cx,flowerY,Math.min(w,h)*.55);
+ haze.addColorStop(0,"#b3265538");haze.addColorStop(.42,"#55172d22");haze.addColorStop(1,"#05050900");
+ ctx.fillStyle=haze;ctx.fillRect(0,0,w,h);
+ const sky=ctx.createLinearGradient(0,0,0,horizon);
+ sky.addColorStop(0,"#080711");sky.addColorStop(.68,"#160d1b");sky.addColorStop(1,"#291322");
+ ctx.fillStyle=sky;ctx.fillRect(0,0,w,horizon);
+ for(let layer=0;layer<3;layer++){
+  ctx.beginPath();ctx.moveTo(0,horizon+layer*8);
+  for(let x=0;x<=w+8;x+=8)ctx.lineTo(x,horizon+layer*8+Math.sin(x*.014+layer*2.4)*5+Math.sin(x*.039+layer)*2);
+  ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.closePath();ctx.fillStyle=["#170d1b","#100a16","#08070e"][layer];ctx.fill();
+ }
+ // Fine grass silhouettes frame the flower without competing with it.
+ for(let i=0;i<95;i++){
+  const x=(i*83.17%w),y=horizon+4+(i*31.7%(h-horizon-4)),height=8+(i%9)*2;
+  ctx.globalAlpha=.15+(i%4)*.035;ctx.strokeStyle=i%3?"#8a536e":"#d99a9f";
+  ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+Math.sin(i)*3,y-height*.5,x+Math.sin(i*2)*5,y-height);ctx.stroke();
+  if(i%4===0){ctx.fillStyle="#e9a1b0";ctx.beginPath();ctx.arc(x+Math.sin(i*2)*5,y-height,1.4,0,Math.PI*2);ctx.fill()}
+ }
+ ctx.globalAlpha=1;
+ // One elegant stem, with two long basal leaves.
+ const breeze=Math.sin(t*.85)*2.5*S;
+ ctx.save();ctx.strokeStyle="#718b62";ctx.shadowColor="#9cba78";ctx.shadowBlur=8*S;ctx.lineWidth=3*S;
+ ctx.beginPath();ctx.moveTo(cx,horizon+4);ctx.bezierCurveTo(cx-8*S+breeze,h*.64,cx+7*S-breeze,flowerY+95*S,cx,flowerY+54*S);ctx.stroke();
+ for(const side of [-1,1]){
+  ctx.save();ctx.translate(cx,flowerY+90*S);ctx.scale(side,1);
+  const leaf=ctx.createLinearGradient(0,0,105*S,-18*S);leaf.addColorStop(0,"#263d32");leaf.addColorStop(.55,"#77976a");leaf.addColorStop(1,"#b2bd77");
+  ctx.fillStyle=leaf;ctx.strokeStyle="#9bb47c";ctx.lineWidth=1*S;
+  ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(34*S,-28*S,108*S,-30*S);ctx.quadraticCurveTo(72*S,7*S,0,0);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.globalAlpha=.55;ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(53*S,-17*S,103*S,-29*S);ctx.stroke();ctx.globalAlpha=1;ctx.restore();
+ }
+ ctx.restore();
+ // Six recurved, ribbon-like crimson petals: the unmistakable spider-lily silhouette.
+ for(let pet=0;pet<6;pet++){
+  const angle=pet*Math.PI/3-Math.PI/2+Math.sin(t*.8+pet*.7)*.018;
+  const open=.96+.04*Math.sin(t*1.15+pet*.5);
+  ctx.save();ctx.translate(cx,flowerY);ctx.rotate(angle);ctx.scale(open,open);
+  const grad=ctx.createLinearGradient(0,-48*S,116*S,18*S);
+  grad.addColorStop(0,"#8d173d");grad.addColorStop(.28,"#d92d61");grad.addColorStop(.62,"#ff6485");grad.addColorStop(1,"#a51b4c");
+  ctx.fillStyle=grad;ctx.strokeStyle="#ff9aae";ctx.lineWidth=.9*S;ctx.shadowColor="#ff386d";ctx.shadowBlur=12*S;
+  ctx.beginPath();
+  ctx.moveTo(0,0);
+  ctx.bezierCurveTo(24*S,-17*S,56*S,-61*S,91*S,-52*S);
+  ctx.bezierCurveTo(116*S,-45*S,125*S,-17*S,111*S,1*S);
+  ctx.bezierCurveTo(103*S,15*S,91*S,15*S,83*S,8*S);
+  ctx.bezierCurveTo(101*S,2*S,108*S,-15*S,94*S,-27*S);
+  ctx.bezierCurveTo(67*S,-43*S,35*S,-8*S,0,0);
+  ctx.closePath();ctx.fill();ctx.stroke();
+  // A bright central vein makes each narrow petal read clearly on mobile.
+  ctx.shadowBlur=0;ctx.strokeStyle="#ffb0bd";ctx.globalAlpha=.72;ctx.lineWidth=.8*S;
+  ctx.beginPath();ctx.moveTo(3*S,-1*S);ctx.bezierCurveTo(35*S,-16*S,72*S,-52*S,103*S,-35*S);ctx.stroke();
+  ctx.restore();
+ }
+ // Eighteen fine arching stamens with warm pollen tips.
+ for(let k=0;k<18;k++){
+  const a=k*Math.PI/9-Math.PI/2,phase=t*1.45+k*.8;
+  const length=(72+(k%4)*8)*S,lean=Math.sin(phase)*4*S;
+  const x1=Math.cos(a)*length,y1=Math.sin(a)*length-9*S;
+  ctx.save();ctx.translate(cx,flowerY);ctx.strokeStyle=k%3===0?"#ffb5a4":"#ff7895";
+  ctx.shadowColor="#ff527c";ctx.shadowBlur=8*S;ctx.lineWidth=(.85+(k%3)*.12)*S;
+  ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(Math.cos(a)*length*.55+lean,Math.sin(a)*length*.62-15*S,x1+lean,y1);ctx.stroke();
+  ctx.strokeStyle="#ffd6a0";ctx.lineWidth=.7*S;ctx.beginPath();ctx.moveTo(x1+lean,y1);ctx.lineTo(x1+lean+Math.cos(a)*8*S,y1+Math.sin(a)*8*S);ctx.stroke();
+  ctx.fillStyle="#ffe3a4";ctx.shadowColor="#ffd06b";ctx.shadowBlur=10*S;ctx.beginPath();ctx.arc(x1+lean+Math.cos(a)*9*S,y1+Math.sin(a)*9*S,2*S,0,Math.PI*2);ctx.fill();
+  ctx.restore();
+ }
+ // Golden pollen and firefly motes drift around the bloom.
+ for(let i=0;i<54;i++){
+  const x=cx+Math.sin(i*2.17+t*.32)*((22+i%7*15)*S),y=flowerY+Math.cos(i*1.71+t*.42)*((15+i%5*13)*S);
+  ctx.globalAlpha=.16+.32*(.5+.5*Math.sin(t*2.2+i));ctx.fillStyle=i%4===0?"#ffe2a0":"#ff9db5";
+  ctx.beginPath();ctx.arc(x,y,(i%3===0?1.5:0.8)*S,0,Math.PI*2);ctx.fill();
+ }
+ ctx.globalAlpha=1;
+ // A soft halo isolates the flower from the dark horizon.
+ const halo=ctx.createRadialGradient(cx,flowerY,4*S,cx,flowerY,132*S);
+ halo.addColorStop(0,"#ff557b12");halo.addColorStop(1,"#ff557b00");ctx.fillStyle=halo;ctx.fillRect(cx-140*S,flowerY-140*S,280*S,280*S);
 }
 function drawButterflyScaffold(w,h,t){
  const S=Math.min(w,h)/430,cx=w*.5,cy=h*.43;
