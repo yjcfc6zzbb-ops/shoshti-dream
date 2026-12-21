@@ -588,7 +588,7 @@ function drawSpiderLilyCinematic(w,h,t){
  // mirrored, horizontally broken reflection of the flower on the lake
  if(reveal>.01){
   ctx.save();ctx.beginPath();ctx.rect(0,horizon,w,h-horizon);ctx.clip();
-  ctx.translate(0,horizon*2+fy*.18);ctx.scale(1,-.31);
+  ctx.translate(0,horizon*1.31);ctx.scale(1,-.31);
   ctx.globalAlpha=.18*reveal;ctx.filter="blur(1.2px)";
   for(let k=0;k<6;k++)petalPath(k*Math.PI/3-Math.PI/2,.94,.18*reveal);
   ctx.filter="none";ctx.restore();
