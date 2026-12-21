@@ -351,36 +351,57 @@ function drawLilyScaffold(w,h,t){
 }
 function drawButterflyScaffold(w,h,t){
  const S=Math.min(w,h)/430,cx=w*.5,cy=h*.43;
- ctx.save();ctx.strokeStyle="#8bdcf1";ctx.shadowColor="#75d9f4";ctx.shadowBlur=10;ctx.lineWidth=2*S;
- ctx.beginPath();ctx.moveTo(cx,cy-31*S);ctx.bezierCurveTo(cx-5*S,cy-8*S,cx+5*S,cy+14*S,cx,cy+34*S);ctx.stroke();
+ // Living wings: broad filled upper/lower lobes, hinged at the body.
+ const flap=Math.sin(t*5.2)*.23,beat=.5+.5*Math.sin(t*5.2);
+ ctx.save();ctx.translate(cx,cy);
  for(const side of [-1,1]){
-  ctx.beginPath();ctx.moveTo(cx,cy-25*S);ctx.quadraticCurveTo(cx+side*14*S,cy-49*S,cx+side*30*S,cy-52*S);ctx.moveTo(cx,cy-19*S);ctx.quadraticCurveTo(cx+side*9*S,cy-50*S,cx+side*22*S,cy-63*S);ctx.stroke();
-  ctx.lineWidth=.8*S;ctx.beginPath();ctx.moveTo(cx,cy-4*S);ctx.quadraticCurveTo(cx+side*55*S,cy-37*S,cx+side*85*S,cy-22*S);ctx.moveTo(cx,cy+5*S);ctx.quadraticCurveTo(cx+side*53*S,cy+38*S,cx+side*82*S,cy+24*S);ctx.stroke();ctx.lineWidth=2*S;
+  ctx.save();ctx.scale(side,1);
+  ctx.translate(0,-5*S);ctx.rotate(flap);
+  const grad=ctx.createLinearGradient(0,-65*S,95*S,45*S);
+  grad.addColorStop(0,"#d7f8ff");grad.addColorStop(.28,"#72d8f2");grad.addColorStop(.72,"#3979b9");grad.addColorStop(1,"#171b49");
+  ctx.fillStyle=grad;ctx.strokeStyle="#b9f4ff";ctx.lineWidth=1.35*S;ctx.shadowColor="#62d9ff";ctx.shadowBlur=18*S;
+  ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(8*S,-44*S,34*S,-79*S,75*S,-73*S);ctx.bezierCurveTo(111*S,-68*S,105*S,-20*S,65*S,-7*S);ctx.bezierCurveTo(38*S,3*S,20*S,4*S,0,0);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.globalAlpha=.82;ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(13*S,13*S,30*S,53*S,62*S,48*S);ctx.bezierCurveTo(93*S,43*S,90*S,9*S,65*S,-7*S);ctx.bezierCurveTo(36*S,-4*S,15*S,-1*S,0,0);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.shadowBlur=0;ctx.globalAlpha=.55;ctx.strokeStyle="#d9faff";ctx.lineWidth=.75*S;
+  for(let vein=0;vein<5;vein++){const q=vein/4;ctx.beginPath();ctx.moveTo(3*S,0);ctx.quadraticCurveTo((28+q*30)*S,(-45+q*70)*S,(70-q*7)*S,(-66+q*110)*S);ctx.stroke()}
+  ctx.globalAlpha=.8;ctx.fillStyle="#fff0c6";ctx.beginPath();ctx.ellipse(59*S,-35*S,8*S,4*S,-.5,0,Math.PI*2);ctx.fill();
+  ctx.restore();
  }
- ctx.restore()
+ // body and antennae stay centered while the wings beat
+ ctx.globalAlpha=1;ctx.strokeStyle="#d8fbff";ctx.fillStyle="#b8f4ff";ctx.shadowColor="#7be5ff";ctx.shadowBlur=12*S;ctx.lineWidth=2*S;
+ ctx.beginPath();ctx.moveTo(0,-25*S);ctx.quadraticCurveTo(-4*S,0,0,32*S);ctx.stroke();ctx.beginPath();ctx.ellipse(0,-19*S,4*S,8*S,0,0,Math.PI*2);ctx.fill();
+ ctx.beginPath();ctx.moveTo(-1*S,-23*S);ctx.quadraticCurveTo(-19*S,-47*S,-26*S,-50*S);ctx.moveTo(1*S,-23*S);ctx.quadraticCurveTo(19*S,-47*S,26*S,-50*S);ctx.stroke();
+ ctx.restore();
+ // drifting luminous dust around the moving butterfly
+ for(let i=0;i<18;i++){const a=i*2.4+t*(i%2?-.35:.28),r=(65+(i%5)*13)*S;ctx.globalAlpha=.22+.25*(.5+.5*Math.sin(t*3+i));ctx.fillStyle="#a8efff";ctx.beginPath();ctx.arc(cx+Math.cos(a)*r,cy+Math.sin(a)*r*.7,1.1*S,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
 }
 function drawTreeScaffold(w,h,t){
- const S=Math.min(w,h)/430,cx=w*.5,base=h*.82;
- ctx.save();ctx.strokeStyle="#b48b4c";ctx.shadowColor="#e8c58d";ctx.shadowBlur=10;ctx.lineWidth=2.1*S;
+ const S=Math.min(w,h)/430,cx=w*.5,base=h*.82,sway=Math.sin(t*.8)*3*S;
+ ctx.save();ctx.translate(sway,0);ctx.strokeStyle="#b48b4c";ctx.shadowColor="#e8c58d";ctx.shadowBlur=10;ctx.lineWidth=3*S;
  ctx.beginPath();ctx.moveTo(cx,base);ctx.bezierCurveTo(cx-8*S,h*.67,cx+8*S,h*.49,cx,h*.38);ctx.stroke();
  for(let level=0;level<6;level++)for(const side of [-1,1]){
-  const y=h*.43+level*18*S,len=(112-level*9)*S;
-  ctx.beginPath();ctx.moveTo(cx,y);ctx.bezierCurveTo(cx+side*len*.32,y-8*S,cx+side*len*.72,y-25*S,cx+side*len,y-34*S);ctx.stroke();
-  ctx.lineWidth=.85*S;ctx.beginPath();ctx.moveTo(cx+side*len*.58,y-20*S);ctx.lineTo(cx+side*len*.82,y-49*S);ctx.moveTo(cx+side*len*.72,y-25*S);ctx.lineTo(cx+side*len*.95,y-15*S);ctx.stroke();ctx.lineWidth=2.1*S;
+  const y=h*.43+level*18*S,len=(112-level*9)*S,wind=Math.sin(t*1.1+level*.7+side)*4*S;
+  ctx.beginPath();ctx.moveTo(cx,y);ctx.bezierCurveTo(cx+side*len*.32,y-8*S,cx+side*len*.72+wind,y-25*S,cx+side*len+wind,y-34*S);ctx.stroke();
+  ctx.lineWidth=.85*S;ctx.beginPath();ctx.moveTo(cx+side*len*.58,y-20*S);ctx.lineTo(cx+side*len*.82+wind,y-49*S);ctx.moveTo(cx+side*len*.72,y-25*S);ctx.lineTo(cx+side*len*.95+wind,y-15*S);ctx.stroke();ctx.lineWidth=3*S;
   ctx.fillStyle=level%2?"#a6bf70":"#d2b76b";ctx.shadowColor="#b9d47a";ctx.shadowBlur=7*S;
-  for(let leaf=0;leaf<5;leaf++){const q=.35+leaf*.13,lx=cx+side*len*q,ly=y-q*34*S;ctx.beginPath();ctx.ellipse(lx+side*5*S,ly-5*S,4.5*S,2.1*S,side*.55,0,Math.PI*2);ctx.ellipse(lx-side*4*S,ly+1*S,4*S,1.9*S,-side*.55,0,Math.PI*2);ctx.fill()}
+  for(let leaf=0;leaf<5;leaf++){const q=.35+leaf*.13,lx=cx+side*len*q+wind*q,ly=y-q*34*S,flutter=Math.sin(t*2.2+leaf+level)*2*S;ctx.save();ctx.translate(lx+side*5*S,ly-5*S);ctx.rotate(flutter*.025);ctx.beginPath();ctx.ellipse(0,0,5*S,2.4*S,side*.55,0,Math.PI*2);ctx.ellipse(-9*S,6*S,4.5*S,2*S,-side*.55,0,Math.PI*2);ctx.fill();ctx.restore()}
   ctx.shadowBlur=10;
  }
- ctx.restore()
+ // individual falling leaves travel on looping curved paths
+ for(let i=0;i<14;i++){const p=(t*.12+i/14)%1,x=cx+Math.sin(t*.7+i*2.1)*w*.28+p*18*S,y=h*.25+p*h*.52;ctx.globalAlpha=.7*(1-p*.45);ctx.fillStyle=i%2?"#d5b76e":"#9dbb72";ctx.save();ctx.translate(x,y);ctx.rotate(t*1.7+i);ctx.beginPath();ctx.ellipse(0,0,4*S,2*S,.4,0,Math.PI*2);ctx.fill();ctx.restore()}
+ ctx.restore();ctx.globalAlpha=1;
 }
 function drawRoseScaffold(w,h,t){
  const S=Math.min(w,h)/430,cx=w*.5,cy=h*.43;
  ctx.save();ctx.strokeStyle="#78956c";ctx.shadowColor="#8dbd78";ctx.shadowBlur=8;ctx.lineWidth=2*S;
- ctx.beginPath();ctx.moveTo(cx,cy+18*S);ctx.bezierCurveTo(cx-7*S,cy+70*S,cx+12*S,h*.69,cx,h*.82);ctx.stroke();
- for(const side of [-1,1]){ctx.beginPath();ctx.moveTo(cx,cy+92*S);ctx.bezierCurveTo(cx+side*35*S,cy+72*S,cx+side*70*S,cy+90*S,cx+side*100*S,cy+80*S);ctx.bezierCurveTo(cx+side*67*S,cy+112*S,cx+side*25*S,cy+113*S,cx,cy+92*S);ctx.stroke()}
- ctx.strokeStyle="#d98eae";ctx.lineWidth=1*S;ctx.shadowColor="#f06a9c";ctx.shadowBlur=9;
- for(let k=0;k<5;k++){const a=k*Math.PI*2/5;ctx.beginPath();ctx.ellipse(cx+Math.cos(a)*20*S,cy+Math.sin(a)*15*S,17*S,27*S,a,0,Math.PI*2);ctx.stroke()}
- ctx.restore()
+ // stem flexes gently in the breeze
+ const sway=Math.sin(t*1.35)*5*S;
+ ctx.beginPath();ctx.moveTo(cx,cy+18*S);ctx.bezierCurveTo(cx-7*S+sway,cy+70*S,cx+12*S-sway,h*.69,cx+sway,h*.82);ctx.stroke();
+ for(const side of [-1,1]){ctx.save();ctx.translate(cx+sway*.5,cy+92*S);ctx.scale(side,1);ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(35*S,-20*S,70*S,-2*S,100*S,-12*S);ctx.bezierCurveTo(67*S,20*S,25*S,21*S,0,0);ctx.stroke();ctx.restore()}
+ // five layered petals breathe open and turn slightly
+ ctx.translate(cx,cy);const bloom=.94+.06*Math.sin(t*1.1);
+ for(let layer=0;layer<3;layer++){for(let k=0;k<5;k++){const a=k*Math.PI*2/5+t*.035*(layer%2?1:-1);ctx.save();ctx.rotate(a);ctx.scale(bloom*(1-layer*.09),bloom*(1-layer*.09));ctx.fillStyle=["#9f2454","#d94d83","#f49ab8"][layer];ctx.globalAlpha=.25+layer*.13;ctx.strokeStyle=["#ff9abd","#ffc0d4","#ffe1e9"][layer];ctx.lineWidth=1.1*S;ctx.shadowColor="#f06a9c";ctx.shadowBlur=12*S;ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(-20*S,-12*S,-31*S,-47*S,-8*S,-58*S);ctx.bezierCurveTo(12*S,-66*S,28*S,-37*S,11*S,-13*S);ctx.quadraticCurveTo(6*S,-4*S,0,0);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore()}}
+ const core=ctx.createRadialGradient(0,0,1,0,0,17*S);core.addColorStop(0,"#fff4c9");core.addColorStop(.35,"#ff9ab9");core.addColorStop(1,"#a52358");ctx.globalAlpha=1;ctx.fillStyle=core;ctx.beginPath();ctx.arc(0,0,13*S,0,Math.PI*2);ctx.fill();ctx.restore();
 }
 function animateParticles(now=performance.now()){if(!active||active.kind!=="particle")return;const w=canvas.clientWidth,h=canvas.clientHeight,t=(now-start)/1000;if(!particles.length)initParticles();ctx.clearRect(0,0,w,h);ctx.fillStyle="#050509";ctx.fillRect(0,0,w,h);
  // atmospheric star field
