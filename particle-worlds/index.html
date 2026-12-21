@@ -18,11 +18,18 @@ canvas{display:block;width:100%;aspect-ratio:3/4;touch-action:none;max-height:68
 .row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0}
 pre{direction:ltr;text-align:left;font:11px/1.5 monospace;border:1px solid var(--line);border-radius:10px;padding:8px;overflow:auto;max-height:170px;background:#1c1f26;color:#b9c4d6}
 pre b{color:var(--rose)}
+.musicbox{margin:12px 0 16px;padding:14px;border:1px solid #55436e;border-radius:18px;background:linear-gradient(135deg,#24102c,#10152b);box-shadow:0 8px 28px #0005}
+.musicbox #tracktitle{font:600 16px/1.6 system-ui,sans-serif;color:#ffe1ef}
+.musicbox #musicstatus{font-size:12px;color:#b9accb;margin-top:4px}
+.musicbox .row{margin:8px 0 0}
+.musicbox button{min-height:40px;padding:4px 14px;border-color:#75516f;background:#ffffff08}
+#youtube-player{position:fixed;left:0;bottom:0;width:1px;height:1px;overflow:hidden;opacity:.01;pointer-events:none}
+
 </style></head><body>
 <section id="home" class="on"><h1>SHOSHO UNIVERSE</h1><p>لحبيبتي شوشو ♡</p><p>كل شكل هنا عنده حكاية، وكل حركة فيها شيء من الخيال.</p><canvas id="hc"></canvas><button id="enter">ENTER THE WORLDS ♡</button></section>
 <section id="menu"><h2>Particle Worlds</h2><p>عوالم مرسومة بالجزيئات والضوء</p><div class="list" id="l0"></div><h2>ASCII Worlds</h2><p>عوالم مرسومة بالحروف والرموز</p><div class="list" id="l1"></div></section>
 <section id="view"><h2 id="name"></h2><p id="stage"></p><canvas id="vc"></canvas>
-<div class="row"><button id="back">العوالم</button><button id="pause">إيقاف</button><button id="replay">إعادة</button><button id="next">التالي</button></div><pre id="code"></pre></section>
+<div class="row"><button id="back">العوالم</button><button id="pause">إيقاف</button><button id="replay">إعادة</button><button id="next">التالي</button></div><div id="musicbox" class="musicbox"><div id="tracktitle">قائمة أغاني شوشو ♡</div><div class="row"><button id="prevsong">السابق</button><button id="playsong">تشغيل الأغاني ♡</button><button id="nextsong">التالي</button></div><p id="musicstatus">عربي وأجنبي · اختاري تشغيل من هنا</p></div><div id="youtube-player" aria-hidden="true"></div><pre id="code"></pre></section>
 <script>
 const isA=i=>i>=10&&i<20||i>=30,no=i=>i>=40?i-39:i%10+(i<20?1:11),kind=i=>i>=40?2:isA(i)?1:0;
 const $=id=>document.getElementById(id),TAU=Math.PI*2,S=Math.sin,C=Math.cos;
@@ -205,10 +212,32 @@ add('ASCII Whale',t=>{stars(t,20,45);const y=S(t)*6;oval(55,95+y,42,27,0,'#4f8fe
 
 const order=c=>W.map((_,i)=>i).filter(i=>kind(i)==c);
 $('next').onclick=()=>{const o=order(kind(cur));open_(o[(o.indexOf(cur)+1)%o.length])};
-let tour=false,au=null,timer=0,n=0;
+let tour=false;
 const btn=(label,f)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>f(b);$('back').parentNode.append(b)};
 btn('جولة تلقائية',b=>{tour=!tour;b.textContent=tour?'إيقاف الجولة':'جولة تلقائية'});
-btn('موسيقى ♪',b=>{if(timer){clearInterval(timer);timer=0;b.textContent='موسيقى ♪';return}au=au||new AudioContext();au.resume();b.textContent='كتم الصوت';timer=setInterval(()=>{const o=au.createOscillator(),v=au.createGain(),s=au.currentTime;o.frequency.value=[262,294,330,392,440,523,587][[0,3,5,2,4,6,3,1][n++%8]];v.gain.setValueAtTime(0,s);v.gain.linearRampToValueAtTime(.08,s+.1);v.gain.exponentialRampToValueAtTime(.001,s+2.4);o.connect(v).connect(au.destination);o.start(s);o.stop(s+2.5)},750)});
+const songs=[
+ {title:'Until I Found You',artist:'Stephen Sanchez',id:'gxldq9ex2wo'},
+ {title:'Those Eyes',artist:'New West',id:'GDND88fqt1o'},
+ {title:'Perfect',artist:'Ed Sheeran',id:'2Vv-BfVoq4g'},
+ {title:'A Thousand Years',artist:'Christina Perri',id:'rtOvBOTyX00'},
+ {title:"Can't Help Falling in Love",artist:'Elvis Presley',id:'qsB2S4cuVOA'},
+ {title:'Die With A Smile',artist:'Lady Gaga & Bruno Mars',id:'kPa7bsKwL-c'},
+ {title:'تملي معاك',artist:'عمرو دياب',id:'EgmXTmj62ic'},
+ {title:'من أول دقيقة',artist:'إليسا وسعد لمجرد',id:'O--o-O-ABBw'},
+ {title:'كلام عينيه',artist:'شيرين',id:'R8I3FOX7aZY'},
+ {title:'حبيبي يا نور العين',artist:'عمرو دياب',id:'KLJA-srM_yM'},
+ {title:'أحبك',artist:'حسين الجسمي',id:'tXaVr1yTrQo'}
+];
+let songIndex=0,ytPlayer=null,ytReady=false,ytLoading=false,shouldPlay=false,playing=false;
+function loadYouTubeAPI(){if(ytLoading||ytReady)return;ytLoading=true;window.onYouTubeIframeAPIReady=()=>{ytPlayer=new YT.Player('youtube-player',{height:'1',width:'1',videoId:songs[songIndex].id,playerVars:{autoplay:0,controls:0,playsinline:1,rel:0,fs:0,disablekb:1},events:{onReady:()=>{ytReady=true;if(shouldPlay)playCurrent()},onStateChange:e=>{if(e.data===YT.PlayerState.ENDED)nextSong();if(e.data===YT.PlayerState.PLAYING){playing=true;$('playsong').textContent='إيقاف مؤقت';$('musicstatus').textContent='تعمل الآن ♡'}if(e.data===YT.PlayerState.PAUSED){playing=false;$('playsong').textContent='متابعة الأغنية';$('musicstatus').textContent='متوقفة مؤقتا'}},onError:()=>{ $('musicstatus').textContent='تعذر تشغيل هذه النسخة، ننتقل للأغنية التالية';setTimeout(nextSong,900)}}})};const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc)}
+function showSong(){const q=songs[songIndex];$('tracktitle').textContent=q.title+' — '+q.artist;$('musicstatus').textContent='الأغنية '+(songIndex+1)+' من '+songs.length+' · اضغطي تشغيل للاستماع'}
+function playCurrent(){if(!ytReady)return;showSong();ytPlayer.loadVideoById(songs[songIndex].id);shouldPlay=false}
+function nextSong(){songIndex=(songIndex+1)%songs.length;showSong();if(ytReady)playCurrent();else shouldPlay=true}
+function prevSong(){songIndex=(songIndex-1+songs.length)%songs.length;showSong();if(ytReady)playCurrent();else shouldPlay=true}
+$('playsong').onclick=()=>{if(!ytReady){shouldPlay=true;showSong();loadYouTubeAPI();$('musicstatus').textContent='جاري تجهيز المشغّل…';return}if(playing){ytPlayer.pauseVideo();return}if(ytPlayer.getPlayerState()===YT.PlayerState.PAUSED){ytPlayer.playVideo();return}playCurrent()};
+$('nextsong').onclick=()=>{if(!ytReady){songIndex=(songIndex+1)%songs.length;showSong();shouldPlay=true;loadYouTubeAPI()}else nextSong()};
+$('prevsong').onclick=()=>{if(!ytReady){songIndex=(songIndex-1+songs.length)%songs.length;showSong();shouldPlay=true;loadYouTubeAPI()}else prevSong()};
+showSong();
 setInterval(()=>{if(tour&&cur>=0&&T>(cur>=40?30:isA(cur)?24:20))$('next').onclick()},500);
 let LT=0,taps=[];
 const F=(s,f='Georgia, serif')=>m.font=s+'px '+f;
