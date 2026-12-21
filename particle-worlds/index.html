@@ -588,7 +588,6 @@ function drawSpiderLilyCinematic(w,h,t){
    ctx.globalAlpha=flowerAlpha*(.12+(i%7)*.035);
    ctx.fillStyle=i%5===0?"#ffc18e":"#ff4d50";ctx.beginPath();ctx.arc(x,y,(i%4===0?1.1:.55)*S,0,Math.PI*2);ctx.fill();
   }
- }
  // Dissolve the complete flower into a rising/falling cloud of red particles.
  if(dissolve>.001){
   for(let i=0;i<520;i++){
