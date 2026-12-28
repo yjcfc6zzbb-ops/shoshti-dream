@@ -31,6 +31,48 @@ footer{text-align:center;padding:20px 12px 40px;color:#77758d;font-size:9px}
 
 @media(max-width:620px){.section{padding:68px 15px}.scene{padding:16px}.bottles{gap:8px}.bottle{min-height:155px}.bottle span{font-size:24px}.bottle small{font-size:9px}.orbs{grid-template-columns:repeat(4,1fr);gap:9px}.clock-wrap{grid-template-columns:1fr;justify-items:center;gap:18px}.clock{width:145px}.timeline{width:100%}.sky{min-height:280px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Five-month visual refinement */
+:focus-visible{outline:2px solid #f4d79f;outline-offset:4px}
+button{ -webkit-tap-highlight-color:transparent; touch-action:manipulation }
+.section-head{transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+.scene{transition:border-color .35s ease,box-shadow .35s ease,transform .35s ease}
+@media(hover:hover){
+ .scene:hover{border-color:#f1d69b42;box-shadow:0 24px 78px #0005,0 0 35px #eebdce0b}
+ .bottle:hover,.orb:hover,.ribbon:hover,.key:hover,.lantern:hover,.sky-star:hover{transform:translateY(-4px) scale(1.025)}
+ .open-gate:hover,.music-toggle:hover,.close:hover{background:#f1d69b20;box-shadow:0 0 32px #f1d69b22;transform:translateY(-2px)}
+}
+.dream-scroll{height:265svh;position:relative;background:#081225;isolation:isolate}
+.dream-sticky{height:100svh;min-height:560px;position:sticky;top:0;overflow:hidden;isolation:isolate;background:#09152b}
+.dream-sticky canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.dream-vignette{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#050b1c66,transparent 25%,transparent 65%,#050b1caa)}
+.dream-copy{position:absolute;z-index:2;top:calc(25px + env(safe-area-inset-top));left:7%;right:7%;text-align:center;pointer-events:none;text-shadow:0 3px 24px #0009}
+.dream-kicker{font:9px ui-monospace,monospace;letter-spacing:.2em;color:#f2d79d;direction:ltr}
+.dream-copy h2{font:400 clamp(34px,8vw,62px)/1.28 Amiri,serif;color:#fff0e8;margin:8px 0}
+.dream-copy p{font-size:11px;line-height:1.9;color:#e8dce3;max-width:36em;margin:0 auto}
+.dream-season{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:7px 14px;border:1px solid #f2d79d66;border-radius:99px;background:#10162c77;backdrop-filter:blur(10px);color:#f8dfb3;font-size:10px}
+.dream-season:before{content:"✦";font-size:9px}
+.dream-progress{position:absolute;z-index:3;bottom:calc(23px + env(safe-area-inset-bottom));left:9%;right:9%;max-width:470px;margin:auto;direction:ltr}
+.dream-progress-label{display:flex;justify-content:space-between;margin-bottom:8px;color:#f4e3c8;font:8px ui-monospace,monospace;letter-spacing:.15em}
+.dream-progress-track{height:2px;background:#ffffff38;overflow:hidden}
+.dream-progress-track i{display:block;width:0;height:100%;background:#f5d89e;box-shadow:0 0 12px #ffe7b8;transition:width .12s linear}
+.dream-scroll-hint{position:absolute;z-index:3;bottom:calc(31px + env(safe-area-inset-bottom));right:4%;writing-mode:vertical-rl;color:#fff9;font:8px ui-monospace,monospace;letter-spacing:.12em;pointer-events:none}
+@media(max-width:620px){
+ .dream-scroll{height:235svh}
+ .dream-sticky{min-height:540px}
+ .dream-copy{top:calc(22px + env(safe-area-inset-top));left:5%;right:5%}
+ .dream-copy h2{font-size:40px}
+ .dream-copy p{font-size:10px}
+ .dream-progress{left:18px;right:18px;bottom:calc(19px + env(safe-area-inset-bottom))}
+ .dream-scroll-hint{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .dream-scroll{height:100svh}
+ .dream-sticky{position:relative;top:auto}
+ .dream-progress-track i{transition:none}
+ .section-head,.scene{transition:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -44,6 +86,25 @@ footer{text-align:center;padding:20px 12px 40px;color:#77758d;font-size:9px}
   <div class="hint">كل لمسة ممكن تخبّي حكاية صغيرة</div>
  </div>
 </header>
+
+<section class="dream-scroll" id="dreamSeasons" aria-label="مشهد الوردة والفصول">
+ <div class="dream-sticky">
+  <canvas id="dreamCanvas" aria-label="مشهد فني متحرك لباقة ورد تتحول إلى شجرة قرب بحيرة تحت ضوء القمر" role="img"></canvas>
+  <div class="dream-vignette"></div>
+  <div class="dream-copy">
+   <div class="dream-kicker">A ROSE · A TREE · FOUR SEASONS</div>
+   <h2 id="dreamSeasonTitle">من أول وردة… بتكبر الحكاية</h2>
+   <p id="dreamSeasonText">كل تفصيلة صغيرة بتترك أثر… ومع الوقت بتصير عالم كامل</p>
+   <span class="dream-season" id="dreamSeasonLabel">الربيع · بداية الحكاية</span>
+  </div>
+  <div class="dream-progress">
+   <div class="dream-progress-label"><span>OUR SEASONS</span><span id="dreamSeasonPct">00%</span></div>
+   <div class="dream-progress-track"><i id="dreamSeasonBar"></i></div>
+  </div>
+  <div class="dream-scroll-hint">SCROLL TO LET IT BLOOM</div>
+ </div>
+</section>
+
 <main id="journey">
  <section class="section" id="letters">
   <div class="section-head"><span class="eyebrow">01 · LITTLE LETTERS</span><h2>قوارير وصلت من قلبي</h2><p>اختاري قارورة… يمكن تلاقي جواها كلمة كنت بدي احكيلك ياها</p></div>
@@ -148,6 +209,144 @@ function resize(){d=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight
 function draw(){raf=0;ctx.clearRect(0,0,w,h);const t=performance.now()*.0005;for(const s of points){ctx.globalAlpha=s.a*(.65+.35*Math.sin(t+s.p));ctx.fillStyle='#f6dfb0';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;if(!document.hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches)raf=requestAnimationFrame(draw)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0}else if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!raf)raf=requestAnimationFrame(draw)});
 addEventListener('resize',resize,{passive:true});resize();
+})();
+</script>
+<script>
+
+(()=>{'use strict';
+const host=document.getElementById('dreamSeasons'),canvas=document.getElementById('dreamCanvas');
+if(!host||!canvas)return;
+const ctx=canvas.getContext('2d',{alpha:false});
+if(!ctx)return;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const title=document.getElementById('dreamSeasonTitle'),copy=document.getElementById('dreamSeasonText');
+const label=document.getElementById('dreamSeasonLabel'),pct=document.getElementById('dreamSeasonPct'),bar=document.getElementById('dreamSeasonBar');
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const mix=(a,b,t)=>Math.round(a+(b-a)*t);
+const hex=(a,b,t)=>{const n=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16));const x=n(a),y=n(b);return '#'+x.map((v,i)=>mix(v,y[i],t).toString(16).padStart(2,'0')).join('')};
+const palettes=[
+ {sky:'#17284a',horizon:'#76516d',water:'#172f50',glow:'#f6c6bd',leaf:'#7eaa7d',bloom:'#f3a9c4',snow:'#f4d9d0'},
+ {sky:'#16385a',horizon:'#d08c79',water:'#17455b',glow:'#ffe0a0',leaf:'#8ebd79',bloom:'#f5d28d',snow:'#f4d9d0'},
+ {sky:'#3b2948',horizon:'#c47c76',water:'#342d4e',glow:'#ffc28f',leaf:'#bd845e',bloom:'#eaa1a0',snow:'#f4d9d0'},
+ {sky:'#101d3b',horizon:'#667eaa',water:'#152b4b',glow:'#d9e8ff',leaf:'#7895aa',bloom:'#dce9f7',snow:'#dcecff'}
+];
+const seasons=[
+ ['من أول وردة… بتكبر الحكاية','كل تفصيلة صغيرة بتترك أثر… ومع الوقت بتصير عالم كامل','الربيع · بداية الحكاية'],
+ ['والأيام الدافية بتلوّنها','مثل ضحكة بتيجي بوقتها… وبتخلّي كل شي حواليها أدفى','الصيف · ضو وفرح'],
+ ['وبكل تغيير… بتضل الجذور ثابتة','حتى لما تتبدل الفصول، في أشياء حلوة بتضل بمكانها','الخريف · تفاصيل بتبقى'],
+ ['وبالليل… بيضل في ضو ما بيغيب','وبين نجمة ونجمة، بتضل الحكاية لاقية طريقها','الشتاء · وعد الربيع']
+];
+let w=1,h=1,dpr=1,progress=0,raf=0,visible=false,last=0,dirty=true;
+const reducedMotion=reduced;
+function resize(){
+ const r=host.getBoundingClientRect();w=Math.max(1,r.width);h=Math.max(1,r.height);
+ dpr=Math.min(devicePixelRatio||1,innerWidth<620?1.2:1.5);
+ canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+ ctx.setTransform(dpr,0,0,dpr,0,0);dirty=true;draw(performance.now()/1000);
+}
+function getProgress(){
+ if(reducedMotion)return 0;
+ const r=host.getBoundingClientRect(),travel=Math.max(1,host.offsetHeight-innerHeight);
+ return clamp(-r.top/travel);
+}
+function flower(x,y,size,color,alpha=1){
+ ctx.save();ctx.globalAlpha=alpha;ctx.translate(x,y);
+ for(let i=0;i<6;i++){ctx.rotate(Math.PI/3);ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(0,-size*.43,size*.24,size*.48,0,0,Math.PI*2);ctx.fill()}
+ ctx.fillStyle='#ffe8b0';ctx.beginPath();ctx.arc(0,0,size*.17,0,Math.PI*2);ctx.fill();ctx.restore();
+}
+function branch(x,y,len,angle,depth,color,t){
+ const sway=Math.sin(t*.32+depth*.9+x*.01)*.025;
+ const ex=x+Math.cos(angle+sway)*len,ey=y+Math.sin(angle+sway)*len;
+ ctx.strokeStyle=color;ctx.lineWidth=Math.max(.7,depth*1.05);ctx.lineCap='round';
+ ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo((x+ex)/2+Math.sin(angle)*len*.08,(y+ey)/2,ex,ey);ctx.stroke();
+ if(depth<=1){
+  const season=Math.min(3,Math.floor(progress*4)),pal=palettes[season];
+  for(let k=0;k<3;k++){const a=k*2.1+t*.12;const lx=ex+Math.cos(a)*7,ly=ey+Math.sin(a)*6;ctx.save();ctx.translate(lx,ly);ctx.rotate(a);ctx.fillStyle=pal.leaf;ctx.globalAlpha=.72;ctx.beginPath();ctx.ellipse(0,0,5,2.3,.2,0,Math.PI*2);ctx.fill();ctx.restore()}
+  if((Math.round(x+ey)%4)===0)flower(ex,ey,5,pal.bloom,.75);
+  return;
+ }
+ const next=len*(.69+(depth%2)*.015);
+ branch(ex,ey,next,angle-.48,depth-1,color,t);
+ branch(ex,ey,next*.91,angle+.43,depth-1,color,t+1.7);
+}
+function draw(p,t){
+ const idx=Math.min(3,Math.floor(p*4)),local=(p*4)-idx,next=Math.min(3,idx+1),blend=idx===3?0:clamp((local-.72)/.28);
+ const a=palettes[idx],b=palettes[next],pal={};
+ for(const k of Object.keys(a))pal[k]=hex(a[k],b[k],blend);
+ const sky=ctx.createLinearGradient(0,0,0,h);sky.addColorStop(0,pal.sky);sky.addColorStop(.62,pal.horizon);sky.addColorStop(1,'#101a31');
+ ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
+ const glow=ctx.createRadialGradient(w*.72,h*.25,2,w*.72,h*.25,Math.max(w,h)*.48);
+ glow.addColorStop(0,pal.glow+'55');glow.addColorStop(1,pal.glow+'00');ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+ // Moon and a quiet constellation.
+ ctx.fillStyle=pal.snow;ctx.globalAlpha=.9;ctx.beginPath();ctx.arc(w*.73,h*.22,Math.min(w,h)*.055,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
+ for(let i=0;i<34;i++){const x=((i*73)%997)/997*w,y=((i*47+19)%521)/521*h*.55;const tw=.35+.5*Math.abs(Math.sin(t*.7+i*1.8));ctx.globalAlpha=tw;ctx.fillStyle='#fff3d9';ctx.fillRect(x,y,1.3,1.3)}
+ ctx.globalAlpha=1;
+ // Distant hills and the lake.
+ ctx.fillStyle='#101b32';ctx.beginPath();ctx.moveTo(0,h*.57);ctx.quadraticCurveTo(w*.2,h*.45,w*.42,h*.58);ctx.quadraticCurveTo(w*.7,h*.48,w,h*.56);ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.fill();
+ const lake=ctx.createLinearGradient(0,h*.58,0,h);lake.addColorStop(0,pal.water);lake.addColorStop(1,'#080f22');ctx.fillStyle=lake;ctx.fillRect(0,h*.58,w,h*.42);
+ for(let i=0;i<15;i++){const yy=h*.62+i*h*.022,ww=(.12+((i*17)%31)/100)*w,x=w*.73-ww/2+Math.sin(t*.35+i)*w*.015;ctx.globalAlpha=.13+(i%3)*.04;ctx.strokeStyle=pal.glow;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,yy);ctx.lineTo(x+ww,yy);ctx.stroke()}
+ ctx.globalAlpha=1;
+ // A rose bouquet slowly gives way to the old willow tree.
+ const bouquet=1-clamp((p-.12)/.34),tree=clamp((p-.08)/.42);
+ if(bouquet>.01){
+  ctx.globalAlpha=bouquet;
+  for(let i=0;i<6;i++){const x=w*(.18+i*.035),y=h*(.59+(i%3)*.025);ctx.strokeStyle='#658b68';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(w*.29,h*.82);ctx.quadraticCurveTo(x-12,h*.7,x,y+5);ctx.stroke();flower(x,y,Math.min(w,h)*(.027+(i%2)*.005),['#f2a9c2','#f7c3d1','#e98fac'][i%3],.94)}
+  ctx.globalAlpha=1;
+  ctx.fillStyle='#d8b6a5';ctx.beginPath();ctx.moveTo(w*.13,h*.73);ctx.quadraticCurveTo(w*.27,h*.68,w*.42,h*.74);ctx.lineTo(w*.34,h*.91);ctx.lineTo(w*.22,h*.91);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='#f4d6c7';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(w*.13,h*.73);ctx.lineTo(w*.22,h*.91);ctx.lineTo(w*.34,h*.91);ctx.stroke();
+ }
+ if(tree>.01){
+  ctx.save();ctx.globalAlpha=tree;
+  const tx=w*.82,base=h*.76,top=h*.28;
+  ctx.strokeStyle='#554052';ctx.lineWidth=Math.max(5,w*.012);ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(tx,base);ctx.bezierCurveTo(tx-w*.035,h*.59,tx+w*.025,h*.43,tx-w*.005,top);ctx.stroke();
+  for(let i=0;i<7;i++){const sx=tx-w*.005,sy=top+h*(i*.012);branch(sx,sy,w*(.11+i*.008),Math.PI+(i-3)*.19,5,'#63475a',t+i)}
+  // Willow tendrils.
+  for(let i=0;i<9;i++){const sx=tx-w*.02+(i%4)*w*.012,sy=top+h*.07+Math.floor(i/4)*h*.04;ctx.strokeStyle='#7d9d83';ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(sx,sy);ctx.bezierCurveTo(sx-w*.05,sy+h*.11,sx+w*.02,sy+h*.16,sx-w*.035,sy+h*.22);ctx.stroke();for(let j=0;j<5;j++){const yy=sy+h*(.06+j*.03),xx=sx-w*.025+Math.sin(j+i)*w*.015;ctx.fillStyle=pal.leaf;ctx.beginPath();ctx.ellipse(xx,yy,4,8,-.3,0,Math.PI*2);ctx.fill()}}
+  // A small hanging swing.
+  ctx.strokeStyle='#d7c3a2';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(tx-w*.12,top+h*.06);ctx.lineTo(tx-w*.12,h*.67);ctx.moveTo(tx-w*.075,top+h*.055);ctx.lineTo(tx-w*.075,h*.67);ctx.stroke();
+  ctx.fillStyle='#a77a66';ctx.fillRect(tx-w*.135,h*.67,w*.085,4);
+  ctx.restore();
+ }
+ // Drifting seasonal details, kept sparse for small screens.
+ const colors=['#f5c5d4','#f5d49a','#d99a72','#dbeaff'];
+ for(let i=0;i<(innerWidth<620?15:24);i++){
+  const x=((i*71)%997)/997*w+Math.sin(t*.4+i)*10;
+  const y=((i*113)/24+t*(.018+(i%4)*.004))%1*h;
+  ctx.globalAlpha=.28+.35*Math.abs(Math.sin(t+i));ctx.fillStyle=colors[idx];ctx.beginPath();ctx.ellipse(x,y,2.2,4.2,t*.4+i,0,Math.PI*2);ctx.fill()
+ }
+ ctx.globalAlpha=1;
+ // A butterfly glides above the lake.
+ const bx=w*(.38+.12*Math.sin(t*.28)),by=h*(.43+.035*Math.sin(t*.8));
+ ctx.save();ctx.translate(bx,by);ctx.fillStyle='#f6d7e6';ctx.shadowColor='#f5c6e0';ctx.shadowBlur=12;
+ const flap=.55+Math.abs(Math.sin(t*7))*.55;ctx.beginPath();ctx.ellipse(-5,-2,6,4*flap,-.4,0,Math.PI*2);ctx.ellipse(5,-2,6,4*flap,.4,0,Math.PI*2);ctx.fill();ctx.fillRect(-.7,-5,1.4,10);ctx.restore();
+}
+function update(){
+ progress=getProgress();const idx=Math.min(3,Math.floor(progress*4));
+ const p=Math.round(progress*100).toString().padStart(2,'0')+'%';
+ if(pct.textContent!==p)pct.textContent=p;
+ bar.style.width=(progress*100)+'%';
+ const data=seasons[idx];if(title.textContent!==data[0]){title.textContent=data[0];copy.textContent=data[1];label.textContent=data[2]}
+ dirty=true;
+}
+function loop(now){
+ raf=0;if(!visible||document.hidden)return;
+ if(now-last<32&&!dirty){raf=requestAnimationFrame(loop);return}
+ last=now;draw(progress,now/1000);dirty=false;
+ if(!reducedMotion)raf=requestAnimationFrame(loop);
+}
+function request(){
+ if(!visible||document.hidden)return;
+ if(!raf)raf=requestAnimationFrame(loop);
+}
+function onScroll(){update();request()}
+const observer=new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);if(visible){update();request()}else if(raf){cancelAnimationFrame(raf);raf=0}});
+observer.observe(host);
+const resizeObserver=new ResizeObserver(resize);resizeObserver.observe(host);
+addEventListener('scroll',onScroll,{passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0}else{update();request()}});
+addEventListener('pagehide',()=>{observer.disconnect();resizeObserver.disconnect();removeEventListener('scroll',onScroll);if(raf)cancelAnimationFrame(raf)},{once:true});
+resize();update();request();
 })();
 </script>
 </body></html>
