@@ -52,3 +52,14 @@ The five-month site now includes an original Canvas 2D seasonal chapter inspired
 - Existing anniversary sections and interactions remain intact. The original site's `main` branch and live site are unchanged.
 
 - GSAP 3.13.0 from the official `greensock/GSAP` project is loaded as an optional progressive enhancement for section reveal motion; the Canvas journey and all core interactions continue to work if the library is unavailable. Reduced-motion settings disable these reveals.
+
+
+## Visual integration update — 2026-12-28 (constellation chapter)
+
+Added a third scroll-led Canvas 2D art chapter to the five-month experience:
+- Five wandering lights converge into a flower-like constellation as the visitor scrolls.
+- A fine orbital path and observatory dome emerge behind the constellation.
+- The completed constellation reveals Shosho's name in a soft central glow.
+- Touching the sky launches a small comet-like particle burst.
+- The chapter is mobile-first, caps canvas pixel density, pauses outside the viewport / when the page is hidden, and respects reduced-motion preferences.
+- The existing seasonal chapter, rose chapter, and all anniversary sections remain in place; this is additive only.
