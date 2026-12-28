@@ -50,3 +50,5 @@ The five-month site now includes an original Canvas 2D seasonal chapter inspired
 - The scene is drawn locally with Canvas 2D and vanilla JavaScript; it adds no animation-library dependency.
 - Rendering is paused when the scene leaves the viewport or the document is hidden, uses a capped device-pixel ratio on mobile, and respects reduced-motion preferences.
 - Existing anniversary sections and interactions remain intact. The original site's `main` branch and live site are unchanged.
+
+- GSAP 3.13.0 from the official `greensock/GSAP` project is loaded as an optional progressive enhancement for section reveal motion; the Canvas journey and all core interactions continue to work if the library is unavailable. Reduced-motion settings disable these reveals.
