@@ -25,12 +25,16 @@ main,header,footer{position:relative;z-index:1}.hero{min-height:100svh;display:g
 .secret{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}.key{width:68px;height:68px;border:1px solid #f1d69b77;border-radius:50%;background:radial-gradient(circle,#f1d69b22,#10172c);color:var(--gold);font-size:30px;cursor:pointer;box-shadow:0 0 28px #f1d69b22}.secret p{font-size:11px;color:var(--muted);max-width:230px;line-height:1.9}
 .finale{min-height:78svh;display:grid;place-items:center;text-align:center;padding:90px 22px;background:radial-gradient(ellipse at 50% 30%,#41304e,#17152d 50%,#090d20)}.finale h2{font:400 clamp(38px,8vw,68px)/1.35 Amiri;margin:15px 0;color:#fff0e7}.finale p{max-width:34em;margin:auto;color:#d8d1e0;font-size:13px;line-height:2.2}.signature{margin-top:30px;color:var(--gold);letter-spacing:.35em;font:14px ui-monospace,monospace;direction:ltr}
 footer{text-align:center;padding:20px 12px 40px;color:#77758d;font-size:9px}
+
+.music-scene{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:center}.music-disc{width:140px;aspect-ratio:1;border-radius:50%;border:1px solid #f1d69b88;background:repeating-radial-gradient(circle,#19182e 0 5px,#28223a 6px 8px);display:grid;place-items:center;box-shadow:0 0 35px #f1d69b1c;position:relative}.music-disc:before{content:"";width:38px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#f1d69b,#805d72);border:5px solid #18172a}.music-disc.playing{animation:spin 5s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.music-copy p{font-size:12px;line-height:2;color:var(--muted)}.music-toggle{border:1px solid #f1d69b77;border-radius:99px;background:#f1d69b12;padding:10px 17px;color:#f5e5c5;font-size:11px;cursor:pointer}.lanterns{min-height:210px;display:flex;align-items:center;justify-content:space-around;gap:10px;overflow:hidden;background:linear-gradient(180deg,#111a35,#18203b 65%,#28213d);border-radius:20px;padding:22px 8px;position:relative}.lantern{width:42px;height:60px;border:1px solid #f4d69b99;border-radius:48% 48% 38% 38%;background:radial-gradient(ellipse,#ffe9b477,#f1b86a25 65%,transparent);box-shadow:0 0 25px #f3d18b55;cursor:pointer;position:relative;animation:float 3.5s ease-in-out infinite alternate}.lantern:before{content:"";position:absolute;top:-7px;left:14px;width:12px;height:7px;border:1px solid #f1d69b99;border-radius:5px 5px 0 0}.lantern:nth-child(2n){animation-delay:-1.4s;transform:scale(.8)}.lantern:nth-child(3n){animation-delay:-2.3s}@keyframes float{to{translate:0 -14px}}.lantern-note{text-align:center;color:#c9bfd2;font-size:10px;margin:13px 0 0}.butterfly{position:fixed;z-index:4;right:8%;top:35%;font-size:27px;color:#f6d5e4;filter:drop-shadow(0 0 12px #f0bfd9);pointer-events:none;animation:butterflyDrift 12s ease-in-out infinite}.butterfly:after{content:"";position:absolute;inset:-5px;background:#f5d9e4;border-radius:50%;filter:blur(14px);opacity:.2;z-index:-1}@keyframes butterflyDrift{0%,100%{translate:0 0;rotate:-12deg}25%{translate:-22px -28px;rotate:12deg}50%{translate:-42px 8px;rotate:-8deg}75%{translate:-18px 35px;rotate:14deg}}
+@media(max-width:620px){.music-scene{grid-template-columns:1fr;justify-items:center;text-align:center}.music-disc{width:120px}.lantern{width:34px;height:50px}.butterfly{font-size:22px}}
+
 @media(max-width:620px){.section{padding:68px 15px}.scene{padding:16px}.bottles{gap:8px}.bottle{min-height:155px}.bottle span{font-size:24px}.bottle small{font-size:9px}.orbs{grid-template-columns:repeat(4,1fr);gap:9px}.clock-wrap{grid-template-columns:1fr;justify-items:center;gap:18px}.clock{width:145px}.timeline{width:100%}.sky{min-height:280px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<canvas class="stars" id="stars" aria-hidden="true"></canvas>
+<canvas class="stars" id="stars" aria-hidden="true"></canvas><div class="butterfly" aria-hidden="true">🦋</div>
 <header class="hero" id="top">
  <div class="hero-content">
   <div class="eyebrow">FIVE MONTHS · A THOUSAND LITTLE WORLDS</div>
@@ -85,6 +89,16 @@ footer{text-align:center;padding:20px 12px 40px;color:#77758d;font-size:9px}
   <div class="scene secret"><button class="key" id="key" aria-label="استخدمي المفتاح">⚿</button><p id="keyHint">المفتاح ما بيفتح باب… بيفتح كلمة إلك انتي</p></div>
  </section>
 </main>
+
+ <section class="section" id="music">
+  <div class="section-head"><span class="eyebrow">07 · OUR LITTLE MELODY</span><h2>صندوق موسيقى حكايتنا</h2><p>لما تفتحيه، بتبدأ نغمة صغيرة من عالمنا… تقدري توقفيها بأي وقت</p></div>
+  <div class="scene music-scene"><div class="music-disc" id="musicDisc" aria-hidden="true"></div><div class="music-copy"><p>لحن هادئ يتولد من الصندوق نفسه، بدون تحميل أو روابط خارجية. الصوت اختياري وما ببدأ إلا لما تضغطي الزر.</p><button class="music-toggle" id="musicToggle" aria-pressed="false">شغلي لحننا ♫</button></div></div>
+ </section>
+ <section class="section" id="lanterns">
+  <div class="section-head"><span class="eyebrow">08 · WISHES ON THE WATER</span><h2>فوانيس أمنياتنا</h2><p>اختاري فانوس وخليه يحمل أمنية صغيرة للسماء</p></div>
+  <div class="scene"><div class="lanterns" id="lanterns"><button class="lantern" aria-label="فانوس أمنية 1"></button><button class="lantern" aria-label="فانوس أمنية 2"></button><button class="lantern" aria-label="فانوس أمنية 3"></button><button class="lantern" aria-label="فانوس أمنية 4"></button><button class="lantern" aria-label="فانوس أمنية 5"></button></div><p class="lantern-note">كل فانوس بيحمل أمنية مختلفة للمستقبل</p></div>
+ </section>
+
 <section class="finale" id="finale">
  <div><div class="eyebrow">TO BE CONTINUED · ALWAYS</div><h2>خمسة شهور<br>وكل يوم فيكي حكاية</h2><p>يا شوشو، بحبك وبحب أبسط تفاصيلك، وبحب إنك صرتي جزء حلو من أيامي. هاي مو نهاية الرحلة… هاي بس صفحة صغيرة من حكاية نفسي تكمل معك.</p><div class="signature">M ♡ S · FIVE MONTHS</div></div>
 </section>
@@ -110,6 +124,16 @@ const starNotes=['نجمة بتذكّرني إن وجودك لحاله نور','
 const sky=$('#sky');for(let i=0;i<starNotes.length;i++){const b=document.createElement('button');b.className='sky-star';b.type='button';b.textContent='✦';b.style.left=(9+i*17)+'%';b.style.top=(17+(i%3)*21)+'%';b.style.animationDelay=(i*.4)+'s';b.setAttribute('aria-label','نجمة '+(i+1));b.addEventListener('click',()=>reveal('نجمة شوشو',starNotes[i]));sky.append(b)}
 let unlocked=false;$('#key').addEventListener('click',()=>{if(!unlocked){unlocked=true;$('#key').textContent='♡';$('#keyHint').textContent='انفتح السر…';reveal('سر صغير','إذا وصلتي لهون، بدي أقولك إنك مش محتاجة تكوني مثالية ولا تعملي أي شي حتى تكوني غالية عندي. بحبك مثل ما انتي، بكل تفاصيلك.')}else reveal('قلب مفتوح','كل مرة ترجعي لهون تذكري إن في قلب بعيد عنك، بس دايما بتمنى لك الخير والفرح.')});
 $('#enter').addEventListener('click',()=>$('#letters').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+
+const lanternWishes=['أتمنى نعيش يوم كامل سوا من غير ما نستعجل الوداع','أتمنى كل تعبك يتحول لفرحة وفخر بنفسك','أتمنى نكتشف أماكن جديدة ونصنع إلها ذكريات','أتمنى تظلي دايما محاطة بالراحة والحب','وأمنيتي الأكبر إن الحكاية تضل تكبر بينا'];
+$('.lantern').forEach((b,i)=>b.addEventListener('click',()=>reveal('أمنية طايرة للسماء',lanternWishes[i])));
+let audioCtx=null,oscillators=[],musicTimer=null,musicOn=false,noteIndex=0;
+const melody=[261.63,329.63,392,329.63,293.66,349.23,440,392,261.63,329.63,392,523.25];
+function playNote(){if(!musicOn||!audioCtx)return;const now=audioCtx.currentTime;const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=melody[noteIndex++%melody.length];gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.055,now+.08);gain.gain.exponentialRampToValueAtTime(.0001,now+.75);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+.8);oscillators.push(osc);osc.onended=()=>{oscillators=oscillators.filter(x=>x!==osc)}}
+function stopMusic(){musicOn=false;clearInterval(musicTimer);musicTimer=null;oscillators.forEach(o=>{try{o.stop()}catch(_){}});oscillators=[];$('#musicDisc').classList.remove('playing');$('#musicToggle').textContent='شغلي لحننا ♫';$('#musicToggle').setAttribute('aria-pressed','false')}
+$('#musicToggle').addEventListener('click',async()=>{if(musicOn){stopMusic();return}try{const AudioContext=window.AudioContext||window.webkitAudioContext;if(!AudioContext){reveal('الصندوق الموسيقي','متصفحك ما بدعم تشغيل النغمات المولدة، بس باقي الحكاية شغالة معك ♡');return}audioCtx=audioCtx||new AudioContext();if(audioCtx.state==='suspended')await audioCtx.resume();musicOn=true;noteIndex=0;playNote();musicTimer=setInterval(playNote,620);$('#musicDisc').classList.add('playing');$('#musicToggle').textContent='أوقفي اللحن';$('#musicToggle').setAttribute('aria-pressed','true')}catch(e){stopMusic();reveal('الصندوق الموسيقي','ما قدرنا نشغل الصوت هالمرة، جربي مرة ثانية ♡')}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&musicOn)stopMusic()});
+
 const canvas=$('#stars'),ctx=canvas.getContext('2d');let w=0,h=0,d=1,points=[],raf=0;
 function seed(){points=Array.from({length:Math.min(130,Math.floor(innerWidth/3))},()=>({x:Math.random()*w,y:Math.random()*h,r:.4+Math.random()*1.3,a:.2+Math.random()*.7,p:Math.random()*6.28}))}
 function resize(){d=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(d,0,0,d,0,0);seed();draw()}
