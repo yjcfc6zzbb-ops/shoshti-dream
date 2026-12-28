@@ -73,6 +73,25 @@ button{ -webkit-tap-highlight-color:transparent; touch-action:manipulation }
  .section-head,.scene{transition:none!important}
 }
 
+
+/* Moonlit rose chapter — additive anniversary scene */
+.rose-chapter{height:230svh;position:relative;background:#080f22;isolation:isolate}
+.rose-sticky{height:100svh;min-height:560px;position:sticky;top:0;overflow:hidden;background:radial-gradient(ellipse at 50% 65%,#24314b,#0a1228 65%,#070d1d)}
+.rose-sticky canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.rose-copy{position:absolute;z-index:2;top:calc(25px + env(safe-area-inset-top));left:7%;right:7%;text-align:center;text-shadow:0 3px 24px #000b;pointer-events:none}
+.rose-copy .eyebrow{color:#f1d69b}
+.rose-copy h2{font:400 clamp(34px,8vw,60px)/1.3 Amiri,serif;margin:8px 0;color:#fff0e8}
+.rose-copy p{max-width:36em;margin:auto;color:#e4dce5;font-size:11px;line-height:2}
+.rose-controls{position:absolute;z-index:3;left:8%;right:8%;bottom:calc(25px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.rose-controls button{border:1px solid #f1d69b77;border-radius:99px;background:#0b142caa;color:#f7e6c8;padding:9px 16px;font-size:10px;backdrop-filter:blur(10px)}
+.rose-controls span{font:8px ui-monospace,monospace;letter-spacing:.12em;color:#fff9;direction:ltr}
+.rose-hotspots{position:absolute;inset:0;z-index:2;pointer-events:none}
+.rose-hotspot{position:absolute;pointer-events:auto;width:42px;height:42px;border:1px solid #f4d9a888;border-radius:50%;background:#f4d9a91a;color:#fff0c8;box-shadow:0 0 24px #f4d9a944;backdrop-filter:blur(8px);font-size:15px;animation:rosePulse 2.8s ease-in-out infinite}
+.rose-hotspot.one{left:27%;top:55%}.rose-hotspot.two{left:69%;top:43%}.rose-hotspot.three{left:50%;top:68%;animation-delay:-1.2s}
+@keyframes rosePulse{50%{transform:scale(1.13);box-shadow:0 0 34px #f4d9a977}}
+@media(max-width:620px){.rose-chapter{height:210svh}.rose-sticky{min-height:540px}.rose-copy{top:calc(20px + env(safe-area-inset-top));left:5%;right:5%}.rose-copy h2{font-size:39px}.rose-copy p{font-size:10px}.rose-hotspot.one{left:17%;top:58%}.rose-hotspot.two{left:75%;top:48%}.rose-hotspot.three{left:48%;top:72%}.rose-controls{left:12px;right:12px;bottom:calc(18px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){.rose-chapter{height:100svh}.rose-sticky{position:relative;top:auto}.rose-hotspot{animation:none}}
+
 </style>
 </head>
 <body>
@@ -102,6 +121,24 @@ button{ -webkit-tap-highlight-color:transparent; touch-action:manipulation }
    <div class="dream-progress-track"><i id="dreamSeasonBar"></i></div>
   </div>
   <div class="dream-scroll-hint">SCROLL TO LET IT BLOOM</div>
+ </div>
+</section>
+
+
+<section class="rose-chapter" id="roseBloom" aria-label="وردة تتفتح تحت ضوء القمر">
+ <div class="rose-sticky">
+  <canvas id="roseCanvas" role="img" aria-label="وردة مضيئة تتفتح تدريجيا تحت سماء مرصعة بالنجوم"></canvas>
+  <div class="rose-copy">
+   <div class="eyebrow">A LITTLE LIGHT THAT KEEPS BLOOMING</div>
+   <h2>كل ما مرّ الوقت… بتزهر الحكاية</h2>
+   <p>خمس بتلات، وخمس شهور، وكل ما تقربي بتنكشف تفصيلة جديدة من الأشياء اللي بحبها فيكي</p>
+  </div>
+  <div class="rose-hotspots">
+   <button class="rose-hotspot one" data-note="بحب ضحكتك" data-copy="لأنها بتقدر تغيّر شكل يوم كامل، حتى لو كانت لحظة صغيرة.">✧</button>
+   <button class="rose-hotspot two" data-note="بحب تفاصيلك" data-copy="الأشياء البسيطة اللي بتعمليها بعفوية إلها مكان كبير بقلبي.">♡</button>
+   <button class="rose-hotspot three" data-note="بحب وجودك" data-copy="مش مطلوب منك تكوني بأي شكل غير نفسك… وجودك لحاله غالي.">❀</button>
+  </div>
+  <div class="rose-controls"><span id="roseProgress">LET THE ROSE BLOOM · 00%</span><button id="roseReplay" type="button">شاهدي التفتح من جديد ↺</button></div>
  </div>
 </section>
 
@@ -368,4 +405,52 @@ const boot=()=>{
 if(document.readyState==='complete')boot();else addEventListener('load',boot,{once:true});
 })();
 </script>
+
+<script>
+(()=>{'use strict';
+const host=document.getElementById('roseBloom'),canvas=document.getElementById('roseCanvas');
+if(!host||!canvas)return;
+const ctx=canvas.getContext('2d');if(!ctx)return;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const progressLabel=document.getElementById('roseProgress');
+let w=1,h=1,dpr=1,p=0,visible=false,raf=0,last=0;
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+function resize(){const r=host.getBoundingClientRect();w=Math.max(1,r.width);h=Math.max(1,r.height);dpr=Math.min(devicePixelRatio||1,innerWidth<620?1.2:1.5);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw(performance.now()/1000)}
+function readProgress(){if(reduced)return 1;const r=host.getBoundingClientRect();return clamp(-r.top/Math.max(1,host.offsetHeight-innerHeight))}
+function petal(x,y,rx,ry,angle,open,color,alpha){
+ ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.scale(.18+open*.82,.18+open*.82);ctx.globalAlpha=alpha;
+ const g=ctx.createLinearGradient(0,-ry,0,ry);g.addColorStop(0,'#fff0e9');g.addColorStop(.35,color);g.addColorStop(1,'#8e536d');
+ ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(-rx,-ry*.15,-rx*.92,-ry,0,-ry);ctx.bezierCurveTo(rx*.92,-ry,rx,-ry*.15,0,0);ctx.closePath();ctx.fill();
+ ctx.strokeStyle='#ffe9e233';ctx.lineWidth=1;ctx.stroke();ctx.restore();
+}
+function draw(t){
+ const q=p,sky=ctx.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#091329');sky.addColorStop(.58,'#27314b');sky.addColorStop(1,'#101a2d');ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
+ const glow=ctx.createRadialGradient(w*.5,h*.49,2,w*.5,h*.49,Math.max(w,h)*.48);glow.addColorStop(0,'#e8b7c533');glow.addColorStop(1,'#e8b7c500');ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+ for(let i=0;i<72;i++){const x=((i*137)%997)/997*w,y=((i*71+19)%613)/613*h*.72;ctx.globalAlpha=.22+.48*Math.abs(Math.sin(t*.45+i));ctx.fillStyle='#fff0d4';ctx.fillRect(x,y,1.2,1.2)}ctx.globalAlpha=1;
+ // Moonlit hills and a ribbon of water.
+ ctx.fillStyle='#111b31';ctx.beginPath();ctx.moveTo(0,h*.68);ctx.quadraticCurveTo(w*.24,h*.53,w*.48,h*.68);ctx.quadraticCurveTo(w*.72,h*.57,w,h*.66);ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.fill();
+ ctx.fillStyle='#172943';ctx.fillRect(0,h*.72,w,h*.28);
+ for(let i=0;i<12;i++){const yy=h*(.76+i*.018),ww=w*(.08+(i%4)*.025);ctx.globalAlpha=.12;ctx.strokeStyle='#f0d9b5';ctx.beginPath();ctx.moveTo(w*.5-ww,yy);ctx.lineTo(w*.5+ww,yy);ctx.stroke()}ctx.globalAlpha=1;
+ // Stem and leaves.
+ const cx=w*.5,base=h*.82,cy=h*.52;ctx.strokeStyle='#66876e';ctx.lineWidth=Math.max(3,w*.008);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(cx,base);ctx.bezierCurveTo(cx-w*.035,h*.7,cx+w*.025,h*.62,cx,cy+25);ctx.stroke();
+ for(let i=0;i<4;i++){const side=i%2?1:-1,yy=h*(.69+i*.035),xx=cx+side*w*.08;ctx.fillStyle=i%2?'#668d78':'#789879';ctx.beginPath();ctx.moveTo(cx,yy+18);ctx.quadraticCurveTo(xx,yy-10,xx+side*8,yy-23);ctx.quadraticCurveTo(xx+side*12,yy+8,cx,yy+18);ctx.fill()}
+ // A five-petal rose unfolds with the visitor's scroll.
+ const bloom=clamp((q-.08)/.78),ease=1-Math.pow(1-bloom,3),size=Math.min(w,h)*.105;
+ for(let i=0;i<5;i++){const a=i*Math.PI*2/5-Math.PI/2;petal(cx+Math.cos(a)*size*.36*ease,cy+Math.sin(a)*size*.36*ease,size*.72,size*1.15,a+Math.PI/2+(1-ease)*.32,ease,['#e8a9c0','#f0c2d0','#d98eac','#f4cbd4','#dba0bb'][i],.96)}
+ petal(cx,cy,size*.68,size*.92,0,ease,'#f4c6d3',1);
+ ctx.fillStyle='#f5dca4';ctx.shadowColor='#f5dca4';ctx.shadowBlur=24;ctx.beginPath();ctx.arc(cx,cy,size*.13,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+ // Fine glowing pollen drifts around the flower.
+ for(let i=0;i<24;i++){const a=i*2.4+t*.12,rr=size*(.9+(i%5)*.22)*(0.3+bloom*.7),x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr;ctx.globalAlpha=.18+.42*Math.abs(Math.sin(t+i));ctx.fillStyle='#f5dba8';ctx.beginPath();ctx.arc(x,y,1.2+(i%3)*.45,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
+}
+function loop(now){raf=0;if(!visible||document.hidden)return;if(now-last<32){raf=requestAnimationFrame(loop);return}last=now;draw(now/1000);if(!reduced)raf=requestAnimationFrame(loop)}
+function update(){p=readProgress();progressLabel.textContent='LET THE ROSE BLOOM · '+String(Math.round(p*100)).padStart(2,'0')+'%';if(visible&&!raf)raf=requestAnimationFrame(loop);else draw(performance.now()/1000)}
+const io=new IntersectionObserver(es=>{visible=es.some(e=>e.isIntersecting);if(visible)update();else if(raf){cancelAnimationFrame(raf);raf=0}});io.observe(host);
+const ro=new ResizeObserver(resize);ro.observe(host);addEventListener('scroll',update,{passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0}else update()});
+document.getElementById('roseReplay').addEventListener('click',()=>{host.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'})});
+host.querySelectorAll('.rose-hotspot').forEach(b=>b.addEventListener('click',()=>{const modal=document.getElementById('modal');document.getElementById('modalTitle').textContent=b.dataset.note;document.getElementById('modalText').textContent=b.dataset.copy;modal.classList.add('show')}));
+resize();update();
+})();
+</script>
+
 </body></html>
