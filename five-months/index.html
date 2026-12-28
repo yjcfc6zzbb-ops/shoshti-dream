@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d20">
+<meta name="description" content="خمسة شهور، وعالم كامل من الأشياء الصغيرة لشوشو">
+<title>Five Months · A Thousand Little Worlds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#080b19;--navy:#101a35;--gold:#f1d69b;--rose:#eebdce;--pearl:#f8eff0;--muted:#c2bfd0;--glass:#ffffff0d}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--ink)}body{margin:0;background:var(--ink);color:var(--pearl);font-family:Cairo,system-ui,sans-serif;overflow-x:hidden}
+button,a{font:inherit}button{color:inherit}.stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.8}
+main,header,footer{position:relative;z-index:1}.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:calc(55px + env(safe-area-inset-top)) 22px 60px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#303052 0,#17172e 35%,#090d20 74%)}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid #f1d69b30;border-radius:50%;width:min(88vw,620px);aspect-ratio:1;box-shadow:0 0 80px #eebdce12,inset 0 0 70px #eebdce0a;animation:orbit 34s linear infinite}.hero:after{width:min(68vw,470px);animation-direction:reverse;animation-duration:27s}
+@keyframes orbit{to{transform:rotate(360deg)}}.hero-content{position:relative;z-index:2;max-width:680px}.eyebrow{font:10px ui-monospace,monospace;letter-spacing:.22em;color:var(--gold);direction:ltr}.hero h1{font:400 clamp(43px,10vw,84px)/1.25 Amiri,serif;margin:18px 0 12px;color:#fff1e8;text-shadow:0 0 40px #edc3d755}.hero p{max-width:34em;margin:auto;color:#d8d2df;font-size:13px;line-height:2.1}.open-gate{margin-top:34px;border:1px solid #f1d69b9c;border-radius:99px;padding:13px 23px;background:#fff0;box-shadow:0 0 35px #f1d69b16;cursor:pointer;transition:.3s}.open-gate:active{transform:scale(.96);background:#f1d69b18}.hint{margin-top:18px;color:#a9a5bc;font-size:10px}
+.section{padding:90px 20px;max-width:1000px;margin:auto}.section-head{text-align:center;margin:0 auto 36px;max-width:620px}.section-head .eyebrow{display:block}.section-head h2{font:400 clamp(32px,7vw,54px)/1.35 Amiri,serif;margin:8px 0;color:#fff0e7}.section-head p{font-size:12px;line-height:2;color:var(--muted);margin:0}
+.scene{border:1px solid #ffffff1b;border-radius:24px;background:linear-gradient(145deg,#ffffff0c,#ffffff04);box-shadow:0 20px 70px #0003;backdrop-filter:blur(12px);padding:24px}
+.bottles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.bottle{min-height:190px;border:1px solid #e9d7e14a;border-radius:48% 48% 24px 24px;background:radial-gradient(ellipse at 50% 40%,#eabedc26,#5b5b9220 60%,#ffffff06);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;cursor:pointer;position:relative;overflow:hidden;transition:.3s}.bottle:before{content:"";position:absolute;top:0;left:40%;width:20%;height:24px;border:1px solid #e9d7e166;border-radius:5px 5px 2px 2px;background:#f3dba52b}.bottle:after{content:"";position:absolute;inset:12px;border:1px solid #ffffff19;border-radius:48% 48% 18px 18px;pointer-events:none}.bottle span{font:28px Amiri;color:#f6d9ad;text-shadow:0 0 18px #f3dba5}.bottle small{font-size:10px;color:#e7dce5}.bottle:active{transform:translateY(-5px);box-shadow:0 0 35px #eebdce30}
+.modal{position:fixed;inset:0;z-index:10;display:none;place-items:center;padding:20px;background:#050714d9;backdrop-filter:blur(12px)}.modal.show{display:grid}.modal-card{max-width:440px;width:100%;padding:30px 24px;text-align:center;border:1px solid #f1d69b66;border-radius:24px;background:linear-gradient(145deg,#29223c,#11182e);box-shadow:0 25px 100px #0009}.modal-card .symbol{font-size:32px;color:var(--gold)}.modal-card h3{font:400 30px Amiri;margin:8px 0;color:#fff0e7}.modal-card p{font-size:13px;line-height:2.1;color:#ded6e2}.close{margin-top:15px;border:1px solid #f1d69b66;border-radius:99px;background:transparent;padding:9px 22px;cursor:pointer}
+.sky{position:relative;min-height:310px;border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 50% 100%,#4b355d,#182447 50%,#090f25);border:1px solid #ffffff1a;touch-action:pan-y}.sky-star{position:absolute;border:0;background:transparent;color:#ffe5a6;font-size:20px;cursor:pointer;text-shadow:0 0 15px #f7d995;animation:twinkle 2.4s ease-in-out infinite alternate;padding:10px}.sky-star:active{transform:scale(1.5)}@keyframes twinkle{to{opacity:.35;filter:blur(.5px)}}.sky-label{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:10px;color:#e1d9e7}
+.orbs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.orb{aspect-ratio:1;border:1px solid #f3d9e14d;border-radius:50%;background:radial-gradient(circle at 36% 30%,#fff8,#edbedb55 14%,#8066a455 48%,#171b36 72%);box-shadow:0 0 25px #eebdce22,inset 0 0 22px #fff2;cursor:pointer;transition:.35s}.orb:nth-child(2n){background:radial-gradient(circle at 36% 30%,#fff8,#f4d99a66 14%,#8d6d8755 48%,#171b36 72%)}.orb:active{transform:scale(1.12);box-shadow:0 0 45px #f1d69b66}
+.clock-wrap{display:grid;grid-template-columns:180px 1fr;align-items:center;gap:28px}.clock{width:170px;aspect-ratio:1;border:1px solid #f1d69b80;border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#f1d69b0c,#0b1025 70%);box-shadow:0 0 40px #f1d69b15}.clock:before,.clock:after{content:"";position:absolute;inset:10px;border:1px dashed #f1d69b50;border-radius:50%}.clock:after{inset:23px;border-style:solid;opacity:.45}.clock strong{font:400 42px Amiri;color:var(--gold)}.timeline{display:grid;gap:13px}.moment{display:flex;gap:12px;align-items:center;border-bottom:1px solid #ffffff18;padding:10px 0}.moment b{color:var(--gold);font:12px ui-monospace,monospace}.moment span{font-size:12px;color:#e5dce6}
+.ribbons{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}.ribbon{padding:13px 18px;border:1px solid #eebdce66;border-radius:7px 22px 7px 22px;background:linear-gradient(110deg,#eebdce20,#f1d69b0b);color:#f8e9e9;font-size:11px;cursor:pointer;transform:rotate(var(--tilt));transition:.25s}.ribbon:active{transform:rotate(0) scale(1.05)}
+.secret{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}.key{width:68px;height:68px;border:1px solid #f1d69b77;border-radius:50%;background:radial-gradient(circle,#f1d69b22,#10172c);color:var(--gold);font-size:30px;cursor:pointer;box-shadow:0 0 28px #f1d69b22}.secret p{font-size:11px;color:var(--muted);max-width:230px;line-height:1.9}
+.finale{min-height:78svh;display:grid;place-items:center;text-align:center;padding:90px 22px;background:radial-gradient(ellipse at 50% 30%,#41304e,#17152d 50%,#090d20)}.finale h2{font:400 clamp(38px,8vw,68px)/1.35 Amiri;margin:15px 0;color:#fff0e7}.finale p{max-width:34em;margin:auto;color:#d8d1e0;font-size:13px;line-height:2.2}.signature{margin-top:30px;color:var(--gold);letter-spacing:.35em;font:14px ui-monospace,monospace;direction:ltr}
+footer{text-align:center;padding:20px 12px 40px;color:#77758d;font-size:9px}
+@media(max-width:620px){.section{padding:68px 15px}.scene{padding:16px}.bottles{gap:8px}.bottle{min-height:155px}.bottle span{font-size:24px}.bottle small{font-size:9px}.orbs{grid-template-columns:repeat(4,1fr);gap:9px}.clock-wrap{grid-template-columns:1fr;justify-items:center;gap:18px}.clock{width:145px}.timeline{width:100%}.sky{min-height:280px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas class="stars" id="stars" aria-hidden="true"></canvas>
+<header class="hero" id="top">
+ <div class="hero-content">
+  <div class="eyebrow">FIVE MONTHS · A THOUSAND LITTLE WORLDS</div>
+  <h1>خمسة شهور<br>منكِ يبدأ الجمال</h1>
+  <p>يا شوشو… مش كل الحكايات بتنحكى بالكلام<br>في حكايات بتنرسم بالضو، وبتنخبّى بين النجوم، وبتستنى لمسة منك حتى تصحى</p>
+  <button class="open-gate" id="enter">افتحي عالمنا ✦</button>
+  <div class="hint">كل لمسة ممكن تخبّي حكاية صغيرة</div>
+ </div>
+</header>
+<main id="journey">
+ <section class="section" id="letters">
+  <div class="section-head"><span class="eyebrow">01 · LITTLE LETTERS</span><h2>قوارير وصلت من قلبي</h2><p>اختاري قارورة… يمكن تلاقي جواها كلمة كنت بدي احكيلك ياها</p></div>
+  <div class="scene bottles">
+   <button class="bottle" data-title="إلى شوشو" data-message="بحب فيكي التفاصيل اللي يمكن انتي ما تنتبهي إلها… طريقتك بالحكي، ضحكتك، وحتى أبسط الأشياء اللي بتعمليها من غير ما تقصدي."><span>♡</span><small>رسالة أولى</small></button>
+   <button class="bottle" data-title="تفاصيلك" data-message="كل تفصيلة منك إلها مكان بقلبي، ومش لازم تعملي شي كبير حتى تفرحيني… وجودك لحاله بيخلّي يومي ألطف."><span>✧</span><small>رسالة ثانية</small></button>
+   <button class="bottle" data-title="خمسة شهور" data-message="خمسة شهور مرقوا، ولسه عندي كلام كثير وحب أكثر، ولسه نفسي نعيش أيام حلوة ونصنع ذكريات جديدة سوا."><span>❀</span><small>رسالة ثالثة</small></button>
+  </div>
+ </section>
+ <section class="section" id="observatory">
+  <div class="section-head"><span class="eyebrow">02 · HER CONSTELLATION</span><h2>مرصد شوشو</h2><p>المسي النجوم واحدة واحدة… كل نجمة إلها معنى صغير</p></div>
+  <div class="sky scene" id="sky"><div class="sky-label">اختاري نجمة من السماء ✦</div></div>
+ </section>
+ <section class="section" id="garden">
+  <div class="section-head"><span class="eyebrow">03 · GLOWING MEMORIES</span><h2>حديقة الأشياء الصغيرة</h2><p>أربع أضواء، وأربع كلمات من الأشياء اللي بحبها فيكي</p></div>
+  <div class="scene orbs">
+   <button class="orb" aria-label="افتحي ضوء"></button><button class="orb" aria-label="افتحي ضوء"></button><button class="orb" aria-label="افتحي ضوء"></button><button class="orb" aria-label="افتحي ضوء"></button>
+  </div>
+ </section>
+ <section class="section" id="clock">
+  <div class="section-head"><span class="eyebrow">04 · OUR LITTLE TIMELINE</span><h2>ساعة حكايتنا</h2><p>مش مهم كيف مر الوقت… المهم قديش في أشياء حلوة لسه قدامنا</p></div>
+  <div class="scene clock-wrap">
+   <div class="clock"><strong>٥</strong></div>
+   <div class="timeline">
+    <div class="moment"><b>29·07</b><span>أول خيط في حكايتنا</span></div>
+    <div class="moment"><b>29·09</b><span>شهرين من القرب رغم المسافات</span></div>
+    <div class="moment"><b>29·11</b><span>أربعة شهور من التفاصيل</span></div>
+    <div class="moment"><b>29·12</b><span>خمسة شهور… ولسه البداية</span></div>
+   </div>
+  </div>
+ </section>
+ <section class="section" id="future">
+  <div class="section-head"><span class="eyebrow">05 · NOTES TO TOMORROW</span><h2>شرائط من المستقبل</h2><p>كل شريط أمنية صغيرة… افتحي اللي قلبك يختاره</p></div>
+  <div class="scene ribbons">
+   <button class="ribbon" data-title="أمنية" data-message="يا رب يجي يوم ما نحتاج فيه نحسب المسافة ولا فرق الوقت… ونكون قريبين ونحكي عن كل هالأيام.">يوم قريب ♡</button>
+   <button class="ribbon" data-title="أمنية" data-message="نفسي نضحك على تفاصيل صغيرة سوا، ونصنع ذكريات عادية تصير أغلى من كل الأشياء الكبيرة.">ضحكة سوا ✧</button>
+   <button class="ribbon" data-title="أمنية" data-message="أتمنى تظلي فخورة بنفسك وبكل خطوة بتعمليها، وتعرفي إنك تستاهلي كل الخير والراحة.">أيام أهدى ❀</button>
+   <button class="ribbon" data-title="أمنية" data-message="لسه في أماكن وأغاني وحكايات كثيرة نفسي تصير إلها ذكرى باسمنا.">حكايات جاية ✦</button>
+  </div>
+ </section>
+ <section class="section" id="secret">
+  <div class="section-head"><span class="eyebrow">06 · A HIDDEN LITTLE THING</span><h2>مفتاح لشي مخبّى</h2><p>في سر صغير هون… جربي المفتاح</p></div>
+  <div class="scene secret"><button class="key" id="key" aria-label="استخدمي المفتاح">⚿</button><p id="keyHint">المفتاح ما بيفتح باب… بيفتح كلمة إلك انتي</p></div>
+ </section>
+</main>
+<section class="finale" id="finale">
+ <div><div class="eyebrow">TO BE CONTINUED · ALWAYS</div><h2>خمسة شهور<br>وكل يوم فيكي حكاية</h2><p>يا شوشو، بحبك وبحب أبسط تفاصيلك، وبحب إنك صرتي جزء حلو من أيامي. هاي مو نهاية الرحلة… هاي بس صفحة صغيرة من حكاية نفسي تكمل معك.</p><div class="signature">M ♡ S · FIVE MONTHS</div></div>
+</section>
+<footer>صُنعت بحب، لشوشو وحدها ✦</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><div class="symbol">✧</div><h3 id="modalTitle"></h3><p id="modalText"></p><button class="close" id="close">ارجعي للحكاية</button></div></div>
+<script>
+(()=>{'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const modal=$('#modal'),title=$('#modalTitle'),message=$('#modalText'),close=$('#close');
+function reveal(t,m){title.textContent=t;message.textContent=m;modal.classList.add('show');close.focus()}
+function hide(){modal.classList.remove('show')}
+close.addEventListener('click',hide);modal.addEventListener('click',e=>{if(e.target===modal)hide()});addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+$$('.bottle').forEach(b=>b.addEventListener('click',()=>reveal(b.dataset.title,b.dataset.message)));
+$$('.ribbon').forEach(b=>b.addEventListener('click',()=>reveal(b.dataset.title,b.dataset.message)));
+const orbMessages=[
+ ['ضحكتك','في ضحكتك شي بيخلّي اليوم أخف وأحلى'],
+ ['صوتك','حتى لو كان بينا ألف كيلو، صوتك قريب من قلبي'],
+ ['عفويتك','بحب عفويتك وتفاصيلك اللي بتطلع منك من غير ترتيب'],
+ ['قلبك','بحب طيبتك وبحب أشوفك مرتاحة ومبسوطة']
+];
+$$('.orb').forEach((b,i)=>b.addEventListener('click',()=>reveal(orbMessages[i][0],orbMessages[i][1])));
+const starNotes=['نجمة بتذكّرني إن وجودك لحاله نور','كل ما أشوف ضو بعيد بتمنى يكون يومنا أقرب','فيكي تفاصيل بتضل تلمع حتى بعد ما يخلص اليوم','هاي النجمة إلها اسمك… شوشو','لسه في سماء كاملة من الحكايات إلنا'];
+const sky=$('#sky');for(let i=0;i<starNotes.length;i++){const b=document.createElement('button');b.className='sky-star';b.type='button';b.textContent='✦';b.style.left=(9+i*17)+'%';b.style.top=(17+(i%3)*21)+'%';b.style.animationDelay=(i*.4)+'s';b.setAttribute('aria-label','نجمة '+(i+1));b.addEventListener('click',()=>reveal('نجمة شوشو',starNotes[i]));sky.append(b)}
+let unlocked=false;$('#key').addEventListener('click',()=>{if(!unlocked){unlocked=true;$('#key').textContent='♡';$('#keyHint').textContent='انفتح السر…';reveal('سر صغير','إذا وصلتي لهون، بدي أقولك إنك مش محتاجة تكوني مثالية ولا تعملي أي شي حتى تكوني غالية عندي. بحبك مثل ما انتي، بكل تفاصيلك.')}else reveal('قلب مفتوح','كل مرة ترجعي لهون تذكري إن في قلب بعيد عنك، بس دايما بتمنى لك الخير والفرح.')});
+$('#enter').addEventListener('click',()=>$('#letters').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+const canvas=$('#stars'),ctx=canvas.getContext('2d');let w=0,h=0,d=1,points=[],raf=0;
+function seed(){points=Array.from({length:Math.min(130,Math.floor(innerWidth/3))},()=>({x:Math.random()*w,y:Math.random()*h,r:.4+Math.random()*1.3,a:.2+Math.random()*.7,p:Math.random()*6.28}))}
+function resize(){d=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(d,0,0,d,0,0);seed();draw()}
+function draw(){raf=0;ctx.clearRect(0,0,w,h);const t=performance.now()*.0005;for(const s of points){ctx.globalAlpha=s.a*(.65+.35*Math.sin(t+s.p));ctx.fillStyle='#f6dfb0';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;if(!document.hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches)raf=requestAnimationFrame(draw)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0}else if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!raf)raf=requestAnimationFrame(draw)});
+addEventListener('resize',resize,{passive:true});resize();
+})();
+</script>
+</body></html>
