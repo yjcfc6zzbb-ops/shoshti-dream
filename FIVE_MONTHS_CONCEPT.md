@@ -38,3 +38,15 @@ A different visual language from the original rose-to-seasons journey: a midnigh
 - Pause decorative animation when the page is hidden; cap particle counts on mobile.
 - Run the repository verification script after source edits.
 - Do not claim visual verification or deployment until the actual preview has been inspected.
+
+
+## Visual integration update — 2026-12-28
+
+The five-month site now includes an original Canvas 2D seasonal chapter inspired by the visual language of the original Shoshti Dream, while remaining a separate experience.
+
+- A rose bouquet gradually gives way to a willow tree beside a moonlit lake.
+- The scene progresses through spring, summer, autumn, and winter as the visitor scrolls.
+- A small butterfly, hanging swing, drifting seasonal details, moonlight, and water reflections complete the scene.
+- The scene is drawn locally with Canvas 2D and vanilla JavaScript; it adds no animation-library dependency.
+- Rendering is paused when the scene leaves the viewport or the document is hidden, uses a capped device-pixel ratio on mobile, and respects reduced-motion preferences.
+- Existing anniversary sections and interactions remain intact. The original site's `main` branch and live site are unchanged.
